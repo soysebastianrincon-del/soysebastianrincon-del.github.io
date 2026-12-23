@@ -26,13 +26,8 @@
     Llevo cerca de dos años y medio trabajando con Since y siento que han sido parte del crecimiento de Camargo & Fonseca. Crearon nuestra página web y manejan nuestras campañas en Google, Facebook y TikTok. Lo que más valoro es sentirme acompañada. Cuando buena parte de tus ventas depende de la pauta, da mucha tranquilidad saber que puedes llamar y que del otro lado hay un equipo que te saca el tiempo y se queda contigo hasta resolver lo que haga falta.
 
     Son organizados, escuchan mis ideas y las llevan a la práctica. Y cuando algo se complica, sé que puedo contar con Sebastián para encontrar una solución. ¡Gracias a Sebastián, Laura, Natalia, Michael y a todo el equipo! Los recomiendo de corazón.
-- nombre: "Belleza Vital"
-  corta: true
-  meta: "4 opiniones"
-  url: "https://maps.app.goo.gl/c9bYuYvv9y6AeMxy8"
-  texto: |
-    Ellos han llevado mi negocio a otro nivel , facturación subió un 35 % ya llevo 2 años trabajando con ellos y seguro que serán más, gracias:)
 - nombre: "AMADA 2025"
+  corta: true
   meta: "1 opinión"
   url: "https://www.google.com/maps?cid=432875832094201644"
   texto: |
@@ -54,3 +49,8 @@
   url: "https://www.google.com/maps?cid=432875832094201644"
   texto: |
     Excelentes! Empáticos y eficaces!
+- nombre: "Belleza Vital"
+  meta: "4 opiniones"
+  url: "https://maps.app.goo.gl/c9bYuYvv9y6AeMxy8"
+  texto: |
+    Ellos han llevado mi negocio a otro nivel , facturación subió un 35 % ya llevo 2 años trabajando con ellos y seguro que serán más, gracias:)
