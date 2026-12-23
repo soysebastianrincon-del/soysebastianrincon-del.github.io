@@ -137,3 +137,6 @@ h3 { font-weight: 800; letter-spacing: -.01em; }
 .paquetes .panel--destacado { background: #17171A; box-shadow: 0 0 0 2px var(--amarillo); }
 /* Botones secundarios de las páginas viejas (blog): contorno claro */
 .btn:not(.btn-primary) { color: var(--claro) !important; border-color: #4A4A4F !important; background: transparent !important; }
+
+/* Título del muro del equipo: la columna amarilla es angosta; el título no se parte a mitad de palabra */
+.muro__campo h2 { font-size: clamp(30px, 1rem + 2.2vw, 46px); hyphens: manual; overflow-wrap: normal; word-break: normal; }
