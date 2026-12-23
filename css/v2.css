@@ -440,3 +440,9 @@ main > section:nth-of-type(even):not(.dif):not(.cie) .faq__item--plegable summar
 .blog-card-image > a { position: absolute; inset: 0; }
 .blog-card-image img { position: absolute; inset: 0; }
 .blog-post-card a.blog-card-link { color: #111; text-decoration: underline; text-decoration-color: #FFC302; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+/* Equipo: fotos a color, sin deriva, recuadro amarillo compacto */
+.retrato__foto { background: #e9e6df; }
+.retrato img, .retrato:is(:hover, :focus-visible) img { filter: none !important; mix-blend-mode: normal !important; animation: none !important; }
+.retrato { transform: none !important; animation-name: aparecer !important; }
+.muro__campo { min-height: 0 !important; align-content: start; }
