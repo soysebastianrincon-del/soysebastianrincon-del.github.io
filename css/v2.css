@@ -274,3 +274,15 @@ main > section:nth-of-type(even):not(.dif):not(.cie) .faq__item--plegable summar
 .portafolio__texto small { color: var(--texto-2); font-size: 14px; }
 @media (max-width: 900px) { .portafolio__rejilla { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .portafolio__item--grande { grid-column: span 2; grid-row: auto; } }
 @media (max-width: 560px) { .portafolio__rejilla { grid-template-columns: minmax(0, 1fr); } .portafolio__item--grande { grid-column: auto; } }
+
+/* ===== Redes: perfiles de Instagram dentro de celulares ===== */
+.celulares { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }
+.celulares a { display: grid; gap: 12px; justify-items: center; text-align: center; color: inherit; text-decoration: none; }
+.celular { position: relative; width: 100%; max-width: 240px; aspect-ratio: 9 / 18.5; padding: 10px; border-radius: 34px; background: #0E0E10; box-shadow: 0 0 0 2px #3A3A40, 0 30px 60px -30px rgba(0,0,0,.7); transition: translate .25s ease, box-shadow .25s ease; }
+.celular::before { content: ""; position: absolute; top: 16px; left: 50%; width: 60px; height: 14px; border-radius: 10px; background: #0E0E10; translate: -50% 0; z-index: 1; }
+.celular img { display: block; width: 100%; height: 100%; border-radius: 26px; object-fit: cover; object-position: top; background: #000; }
+.celulares a:hover .celular { translate: 0 -6px; box-shadow: 0 0 0 2px var(--amarillo), 0 36px 70px -30px rgba(0,0,0,.75); }
+@media (max-width: 1000px) { .celulares { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .celulares { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; padding-bottom: 8px; } .celulares li { flex: 0 0 62%; scroll-snap-align: center; } }
+.celular { aspect-ratio: auto; }
+.celular img { height: auto; aspect-ratio: 398 / 673; object-fit: contain; }

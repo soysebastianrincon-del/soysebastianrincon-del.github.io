@@ -1,0 +1,20 @@
+{%- comment -%} Cuentas de Instagram que maneja Since, en celulares (capturas reales del perfil). Datos: _data/portafolio_redes.yml {%- endcomment -%}
+<section class="banda portafolio" id="{{ include.id | default: 'cuentas' }}" aria-labelledby="{{ include.id | default: 'cuentas' }}-t">
+  <div class="ancho pila">
+    <div class="cabeza">
+      <h2 id="{{ include.id | default: 'cuentas' }}-t">{{ include.titulo | default: "Cuentas que manejamos hoy" }}</h2>
+      <p>{{ include.intro | default: "Perfiles reales de clientes a los que Since les hace el contenido cada mes. Toca cualquiera para verlo en Instagram." }}</p>
+    </div>
+    <ul class="celulares">
+      {%- for c in site.data.portafolio_redes %}
+      {%- assign pr_img = c.usuario | replace: '.', '-' %}
+      <li>
+        <a href="https://www.instagram.com/{{ c.usuario }}/" target="_blank" rel="noopener" title="Ver @{{ c.usuario }} en Instagram">
+          <div class="celular"><img src="{{ '/img/portafolio/ig-' | append: pr_img | append: '.avif' | relative_url }}" width="398" height="673" alt="Perfil de Instagram de {{ c.nombre }} (@{{ c.usuario }}), contenido hecho por Since" loading="lazy" decoding="async"></div>
+          <span class="portafolio__texto"><b>@{{ c.usuario }}</b><small>{{ c.giro }}</small></span>
+        </a>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
