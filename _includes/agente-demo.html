@@ -1,0 +1,92 @@
+{%- comment -%} Demostración del agente de IA (basada en Leadsy, la plataforma de agentes de Since; leadsy.com.co). Conversación de ejemplo, no datos de un cliente. {%- endcomment -%}
+<section class="banda" id="demo" aria-labelledby="demo-t">
+  <div class="ancho pila">
+    <div class="cabeza">
+      <h2 id="demo-t">Así atiende tu agente a las 11 de la noche</h2>
+      <p>Una conversación de ejemplo de una clínica dental en la CDMX: llega un prospecto desde un anuncio, el agente lo califica, entiende su nota de voz y le agenda la cita. Tu equipo solo ve el resultado.</p>
+    </div>
+    <div class="bandeja" role="img" aria-label="Bandeja de conversaciones del agente de IA con un chat de WhatsApp de ejemplo y la ficha del prospecto">
+      <aside class="bandeja__lista" aria-hidden="true">
+        <b class="bandeja__titulo">Conversaciones</b>
+        <div class="bandeja__chat bandeja__chat--activo"><i>MG</i><span><b>Mariana G.</b><small>A las 10, porfa</small></span><em>WhatsApp · ahora</em></div>
+        <div class="bandeja__chat"><i>JL</i><span><b>Jorge L.</b><small>Pásame la cotización</small></span><em>Instagram · 3 min</em></div>
+        <div class="bandeja__chat"><i>SR</i><span><b>Sofía R.</b><small>¿Aceptan tarjeta?</small></span><em>Chat web · 12 min</em></div>
+        <div class="bandeja__chat"><i>LP</i><span><b>Luis P.</b><small>Gracias por la info</small></span><em>WhatsApp · 1 h</em></div>
+        <div class="bandeja__chat"><i>AV</i><span><b>Andrea V.</b><small>¿Cuál es el horario?</small></span><em>Facebook · 3 h</em></div>
+      </aside>
+      <div class="bandeja__conversacion" aria-hidden="true">
+        <div class="bandeja__cabeza"><b>Mariana G.</b><small>WhatsApp · Anuncio «Diseño de sonrisa»</small><span class="bandeja__estado">Agente IA respondiendo</span></div>
+        <div class="msj msj--cliente">Hola, vi su anuncio de diseño de sonrisa. ¿Cuánto cuesta?<small>11:42 p. m.</small></div>
+        <div class="msj msj--agente">¡Hola, Mariana! El precio depende de cuántas piezas necesites, por eso empezamos con una valoración. ¿Es para ti?<small>11:42 p. m.</small></div>
+        <div class="msj msj--cliente msj--voz"><span class="msj__onda"></span>0:07 · «Sí, para mí. ¿Tienen cita este sábado?»<small>11:43 p. m.</small></div>
+        <div class="msj msj--agente">Claro. Tengo el sábado a las 10:00 a. m. o a las 12:30 p. m. ¿Cuál te late más?<small>11:43 p. m.</small></div>
+        <div class="msj msj--cliente">A las 10, porfa<small>11:44 p. m.</small></div>
+        <div class="msj msj--agente">Listo, quedó tu valoración el sábado a las 10:00 a. m. Te mando la ubicación por aquí.<small>11:44 p. m.</small></div>
+      </div>
+      <aside class="bandeja__ficha" aria-hidden="true">
+        <b class="bandeja__titulo">Ficha del prospecto</b>
+        <dl>
+          <div><dt>Estado</dt><dd><span class="pill pill--verde">Cita agendada</span></dd></div>
+          <div><dt>Interés</dt><dd>Diseño de sonrisa</dd></div>
+          <div><dt>Origen</dt><dd>Anuncio de Meta</dd></div>
+          <div><dt>Intención de compra</dt><dd><span class="pill pill--amarillo">Alta</span></dd></div>
+          <div><dt>Siguiente paso</dt><dd>Valoración el sábado 10:00 a. m. Recepción avisada.</dd></div>
+        </dl>
+      </aside>
+    </div>
+    <p class="nota">Conversación de ejemplo. Así trabaja un agente fuera del horario de tu equipo.</p>
+
+    <div class="agente-funciones">
+      <div class="agente-funcion">
+        <h3>Califica y ordena a tus prospectos</h3>
+        <p>Hace las preguntas que haría tu equipo y te entrega primero a quien está listo para comprar.</p>
+        <ul class="mini mini--leads" aria-label="Ejemplo de prospectos ordenados por intención">
+          <li><b>Mariana G.</b><span>Agendó valoración</span><em class="pill pill--amarillo">Alta</em></li>
+          <li><b>Jorge L.</b><span>Pidió cotización</span><em class="pill pill--amarillo">Alta</em></li>
+          <li><b>Sofía R.</b><span>Preguntó por pagos</span><em class="pill">Media</em></li>
+          <li><b>Luis P.</b><span>Solo quería información</span><em class="pill pill--gris">Baja</em></li>
+        </ul>
+      </div>
+      <div class="agente-funcion">
+        <h3>Da el seguimiento que nadie alcanza</h3>
+        <p>Retoma cada conversación en el momento justo, sin que alguien tenga que acordarse.</p>
+        <ol class="mini mini--seguimiento" aria-label="Ejemplo de seguimiento automático">
+          <li><b>Lunes</b><span>Te comparto la cotización que pediste. ¿Te quedó alguna duda?</span></li>
+          <li><b>Miércoles</b><span>Hola, Jorge, ¿pudiste revisarla? Esta semana todavía hay agenda.</span></li>
+          <li><b>Viernes · programado</b><span>Si quieres, te agendo 15 minutos con un asesor.</span></li>
+        </ol>
+      </div>
+      <div class="agente-funcion">
+        <h3>Entiende audios, imágenes y hace tareas</h3>
+        <p>Escucha notas de voz, lee comprobantes y actualiza tu CRM. Si el caso lo pide, pasa la conversación a una persona con un resumen.</p>
+        <ul class="mini mini--tareas" aria-label="Ejemplo de tareas que hizo el agente">
+          <li><b>Nota de voz</b><span>Entendida: «¿La tienen en talla M?»</span></li>
+          <li><b>Imagen</b><span>Comprobante de transferencia leído</span></li>
+          <li><b>CRM</b><span>Prospecto movido a «Pago recibido»</span></li>
+          <li><b>Equipo</b><span>Aviso a bodega: preparar envío</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="agente-tabla">
+      <table>
+        <thead><tr><th scope="col"></th><th scope="col">Sin agente</th><th scope="col">Con agente de IA</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Mensajes de noche y fines de semana</th><td>Se contestan al otro día, cuando el cliente ya compró en otro lado</td><td>Respuesta en segundos, a cualquier hora</td></tr>
+          <tr><th scope="row">Prospectos de tus anuncios</th><td>Se acumulan en el chat sin orden</td><td>Llegan calificados y ordenados por intención de compra</td></tr>
+          <tr><th scope="row">Seguimiento</th><td>Depende de que alguien se acuerde</td><td>Automático, en el momento justo</td></tr>
+          <tr><th scope="row">Tu equipo de ventas</th><td>Contesta las mismas preguntas todo el día</td><td>Se dedica a cerrar las oportunidades de más valor</td></tr>
+          <tr><th scope="row">Canales</th><td>WhatsApp, Instagram y web por separado</td><td>Un solo agente atiende todos</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="agente-canales">
+      <p><b>Dónde trabaja:</b></p>
+      <ul>
+        <li>WhatsApp</li><li>Instagram</li><li>Facebook Messenger</li><li>Chat de tu web</li><li>Llamadas con voz IA</li><li>SMS</li><li>Shopify</li><li>Tu CRM</li>
+      </ul>
+      <p class="nota">Funciona con <a href="https://leadsy.com.co/" target="_blank" rel="noopener" title="Leadsy, plataforma de agentes de IA para ventas">Leadsy</a>, la plataforma de agentes de IA para ventas del equipo de Since.</p>
+    </div>
+  </div>
+</section>

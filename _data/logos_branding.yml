@@ -1,0 +1,10 @@
+# Clientes de branding de Since (lista de Sebastián, 22-dic-2026). Logos en img/logos-branding/.
+- { archivo: habemus-carne, nombre: "Habemus Carne", w: 182, h: 199 }
+- { archivo: amara, nombre: "Amara Nutrition", w: 400, h: 121 }
+- { archivo: sr-expertos, nombre: "SR Expertos en Piel", w: 79, h: 37 }
+- { archivo: since, nombre: "Since Marketing", w: 232, h: 260 }
+- { archivo: cumbre, nombre: "Cumbre Café Gourmet", w: 357, h: 260 }
+- { archivo: medipro, nombre: "Medipro", w: 168, h: 54 }
+- { archivo: dr-daniel-cardona, nombre: "Dr. Daniel Cardona", w: 242, h: 200 }
+- { archivo: dr-edgar-chavez, nombre: "Dr. Edgar Chávez", w: 335, h: 200 }
+- { archivo: brava, nombre: "Brava Hair Lab", w: 560, h: 205, oscuro: true }

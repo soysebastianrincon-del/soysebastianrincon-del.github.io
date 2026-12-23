@@ -1,6 +1,6 @@
-# Ventas mensuales 2026 de Por el Planeta en COP, tomadas del resumen de su hoja «VENTAS 2026» (Drive, 22-dic-2026).
-cliente: "Por el Planeta"
-giro: "Tienda de productos de limpieza ecológicos"
+# Ventas mensuales 2026 de un cliente ecommerce (no se publica el nombre por decisión de Sebastián) en COP, tomadas del resumen de su hoja «VENTAS 2026» (Drive, 22-dic-2026).
+cliente: "Cliente del sector ecommerce"
+giro: "Tienda en línea de productos para el hogar · Colombia"
 moneda: "COP"
 meses:
   - { mes: "Ene", ventas: 8849000 }

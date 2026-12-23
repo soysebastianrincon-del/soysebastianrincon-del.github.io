@@ -1,4 +1,4 @@
-{%- comment -%} Branding real hecho por Since: manual de marca de Amara Nutrition (20 páginas) y logo de Atemporal Arquitectura. Imágenes en img/portafolio/marca-*.avif (Drive de Since, dic 2026). {%- endcomment -%}
+{%- comment -%} Branding real hecho por Since: manual de marca de Amara Nutrition (20 páginas) y logos de los clientes de branding (lista de Sebastián, 22-dic-2026). Imágenes en img/portafolio/marca-*.avif (Drive de Since, dic 2026). {%- endcomment -%}
 <section class="banda portafolio" id="marcas" aria-labelledby="marcas-t">
   <div class="ancho pila">
     <div class="cabeza">
@@ -19,13 +19,12 @@
     </div>
     <div class="marca-caso">
       <div class="marca-caso__texto">
-        <h3>Atemporal Arquitectura</h3>
-        <p>Estudio de arquitectura. Logo con una «O» que se abre como un espacio, en versión positiva, negativa y sobre el color de la marca.</p>
+        <h3>Otras marcas con identidad de Since</h3>
+        <p>Tiendas, clínicas, médicos y nuestra propia marca. Cada una con su logo, sus colores y su forma de comunicarse.</p>
       </div>
-      <ul class="marca-caso__logos">
-        {%- assign mc_versiones = "negro,claro,verde" | split: "," %}
-        {%- for v in mc_versiones %}
-        <li><img src="{{ '/img/portafolio/marca-atemporal-' | append: v | append: '.avif' | relative_url }}" width="700" height="700" alt="Logo de Atemporal Arquitectura hecho por Since, versión {{ v }}" loading="lazy" decoding="async"></li>
+      <ul class="logos-marca">
+        {%- for lm in site.data.logos_branding %}
+        <li{% if lm.oscuro %} class="logos-marca--oscuro"{% endif %}><img src="{{ '/img/logos-branding/' | append: lm.archivo | append: '.avif' | relative_url }}" width="{{ lm.w }}" height="{{ lm.h }}" alt="Logo de {{ lm.nombre }}, branding hecho por Since" loading="lazy" decoding="async"><span>{{ lm.nombre }}</span></li>
         {%- endfor %}
       </ul>
     </div>

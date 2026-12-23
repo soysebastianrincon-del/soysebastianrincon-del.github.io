@@ -1,0 +1,22 @@
+{%- comment -%} Casos reales de SEO (Search Console) con captura de la web y enlace al caso completo en juli.com.co. Datos: _data/casos_seo.yml {%- endcomment -%}
+<section class="banda portafolio" id="casos-seo" aria-labelledby="casos-seo-t">
+  <div class="ancho pila">
+    <div class="cabeza">
+      <h2 id="casos-seo-t">Resultados reales en Google</h2>
+      <p>Tres sitios del sector salud que posiciona el equipo de SEO de Since, con cifras de Google Search Console. Ocultamos los nombres de los clientes.</p>
+    </div>
+    <ul class="casos-seo">
+      {%- for c in site.data.casos_seo %}
+      <li class="caso-seo">
+        <div class="caso-seo__datos">
+          <small>{{ c.nombre }} · {{ c.giro }}</small>
+          <b>{{ c.titular }}</b>
+          <p><span>{{ c.antes }}</span> <span aria-hidden="true">→</span> <strong>{{ c.despues }}</strong></p>
+          <p class="caso-seo__pos">{{ c.posicion }}</p>
+        </div>
+      </li>
+      {%- endfor %}
+    </ul>
+    <p class="nota">Fuente: Google Search Console de cada sitio.</p>
+  </div>
+</section>

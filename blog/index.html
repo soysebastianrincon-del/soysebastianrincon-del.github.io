@@ -1,5 +1,9 @@
 ---
 layout: general
+tema: componentes
+css:
+- portada
+- secciones
 title: Blog de marketing digital en México | Since Marketing
 description: "Descubre estrategias avanzadas de marketing digital, casos de éxito reales y herramientas profesionales. Contenido exclusivo para empresarios que buscan resultados."
 hero: img/blog-since.avif
@@ -21,36 +25,11 @@ redirect_from:
   - /blog/welcome-to-jekyll-copy-12/
   - /blog/categoria/optimizacion-resultados/
 ---
+{% include tema/hero.html h1="Blog de marketing digital" h1_marca="escrito por quienes lo ejecutan" texto="Guías prácticas de Google, Meta, SEO y WhatsApp para negocios en México. Sin teoría de relleno: lo que aplicamos en las cuentas de nuestros clientes." boton="Escribir por WhatsApp" mensaje="Hola, leí el blog de Since México y quiero platicar sobre mi negocio." ubicacion="hero-blog" garantia="Tus cuentas quedan a tu nombre desde el primer día." pantalla="seo" %}
 
-<!-- Hero Section con CTA Principal -->
-<section class="wrapper">
-  <div class="two_columns">
-    <div class="highlighted-title">
-      <h2>Blog de marketing digital escrito por especialistas</h2>
-      <p>No encontrarás contenido genérico aquí. Cada artículo está basado en nuestra experiencia directa ayudando a más de 100 empresas a crecer en el mundo digital.</p>
-      <p>Estrategias probadas, casos reales, herramientas evaluadas por profesionales.</p>
-      {% include button.html text="Hablemos de tu proyecto" %}
-    </div>
-    <div class="blog-stats">
-      <div class="stat-item">
-        <p class="h3">+57</p>
-        <p>Clientes han implementado nuestras estrategias</p>
-      </div>
-      <div class="stat-item">
-        <p class="h3">6+</p>
-        <p>Años de experiencia documentada</p>
-      </div>
-      <div class="stat-item">
-        <p class="h3">100%</p>
-        <p>Estrategias probadas en campo</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Filtros dinámicos por categoría y grid de artículos: una sola sección -->
-{% assign all_categories = site.posts | map: "category" | uniq | compact %}
-<section class="wrapper">
+<section class="banda blog-banda" id="articulos" aria-labelledby="articulos-t">
+  <div class="ancho pila">
+    <div class="cabeza"><h2 id="articulos-t">Artículos recientes</h2><p>Guías escritas por el equipo que maneja las cuentas de nuestros clientes en México.</p></div>
   <div class="blog-filters">
     <button class="blog-filter-btn active" data-filter="all">Todos <span class="filter-count">{{ site.posts | size }}</span></button>
     {% for cat in all_categories %}
@@ -95,13 +74,13 @@ redirect_from:
       {% endif %}
       <div class="blog-card-body">
         <div class="blog-card-meta">
-          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d %b %Y" }}</time>
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d/%m/%Y" }}</time>
           <span>·</span>
           <span>{{ post.content | number_of_words | divided_by: 200 }} min lectura</span>
         </div>
-        <h2 class="blog-card-title">
+        <h3 class="blog-card-title">
           <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-        </h2>
+        </h3>
         <p class="blog-card-desc">{{ post.description | truncate: 130 }}</p>
         <div class="blog-card-footer">
           <img
@@ -121,33 +100,12 @@ redirect_from:
   </div>
 
   <div class="blog-load-more-wrap" id="blog-load-more-wrap">
-    <button id="btn-cargar-mas" class="btn btn-secondary" type="button">Cargar más artículos</button>
+    <button id="btn-cargar-mas" class="boton boton--contorno" type="button">Cargar más artículos</button>
+  </div>
   </div>
 </section>
 
-<!-- Newsletter y CTA Final -->
-<section class="wrapper">
-  <div class="blog-newsletter-cta">
-    <div class="newsletter-content">
-      <h2>Implementa estas estrategias de marketing con Since</h2>
-      <p class="text_center">No necesitas más contenido teórico. Necesitas a alguien que implemente estas estrategias en tu empresa y genere resultados medibles.</p>
-
-      <div class="cta-options">
-        <div class="cta-option">
-          <h3>Consultoría de marketing digital</h3>
-          <p>Análisis personalizado de tu situación actual y plan de acción específico</p>
-          <a href="{{ '/contacto/' | relative_url }}" class="cta-btn primary">Solicitar consultoría</a>
-        </div>
-
-        <div class="cta-option">
-          <h3>Ejecución completa de tu estrategia digital</h3>
-          <p>Nosotros ejecutamos la estrategia mientras tú te enfocas en dirigir tu empresa</p>
-          <a href="{{ '/servicios/' | relative_url }}" class="cta-btn secondary">Ver servicios</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+{% include tema/cierre.html titulo="¿Prefieres que lo hagamos por ti?" texto="Leer ayuda, pero ejecutar es otra cosa. Cuéntanos qué vendes y te decimos por dónde empezar." boton="Escribir por WhatsApp" mensaje="Hola, quiero que Since me ayude a aplicar estas estrategias en mi negocio." ubicacion="cierre-blog" garantia="Tus cuentas quedan a tu nombre desde el primer día." sello=true %}
 
 <script>
 (function () {

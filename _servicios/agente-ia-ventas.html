@@ -82,13 +82,13 @@ otros:
   enlace: Ver el branding
   texto: Logo, colores, tipografías y manual de marca para verte igual en todos lados.
 ---
-{% include tema/hero.html h1="Agente de IA para ventas por WhatsApp" h1_marca="que atiende a cualquier hora" texto="Un asistente entrenado con la información de tu negocio que contesta por WhatsApp, filtra a quien de verdad quiere comprar y agenda citas, también de noche y en fin de semana." boton="Cotizar por WhatsApp" mensaje=page.wa_mensaje ubicacion="hero" garantia="Tus cuentas quedan a tu nombre desde el primer día." pantalla="plan" %}
+{% include tema/hero.html h1="Agente de IA para ventas por WhatsApp" h1_marca="que atiende a cualquier hora" texto="Un asistente entrenado con la información de tu negocio que contesta por WhatsApp, filtra a quien de verdad quiere comprar y agenda citas, también de noche y en fin de semana." boton="Cotizar por WhatsApp" mensaje=page.wa_mensaje ubicacion="hero" garantia="Tus cuentas quedan a tu nombre desde el primer día." pantalla="ia" %}
 
 <section class="banda" aria-labelledby="que-hacemos">
   <div class="ancho columnas">
     <div class="cabeza columnas__fija aparece">
       <h2 id="que-hacemos">Qué hace el agente de IA por tu equipo de ventas</h2>
-      {% include tema/pantalla.html tipo="plan" %}
+      {% include tema/grupo.html tipo="ia" %}
     </div>
     <div class="pila aparece">
       <p>Muchos negocios pierden clientes porque contestan tarde. Quien escribe a las 10 de la noche y no recibe respuesta, al día siguiente ya le compró a otro.</p>
@@ -97,6 +97,8 @@ otros:
     </div>
   </div>
 </section>
+
+{% include agente-demo.html %}
 
 <section class="banda banda--plata" aria-labelledby="incluye">
   <div class="ancho columnas">

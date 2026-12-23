@@ -5,10 +5,11 @@
   <div class="ancho pila">
     <div class="cabeza">
       <h2 id="resultados-t">Del peor mes al mejor mes del año</h2>
-      <p>Ventas reales de {{ rp.cliente }}, cliente de anuncios de Since, tomadas de su propia hoja de ventas. En octubre vendió $5.823.000 y en noviembre $13.162.000 pesos colombianos: un 126&nbsp;% más.</p>
+      <p>Ventas reales de un cliente del sector ecommerce en Colombia al que Since le maneja la pauta, tomadas de su propia hoja de ventas. En octubre vendió $5.823.000 y en noviembre $13.162.000 pesos colombianos: un 126&nbsp;% más.</p>
     </div>
+    <div class="resultado-grid">
     <figure class="tablero">
-      <div class="tablero__barra"><b>{{ rp.cliente }}</b><span>Ventas por mes · 2026 · {{ rp.moneda }}</span></div>
+      <div class="tablero__barra"><b>{{ rp.cliente }}</b><span>{{ rp.giro }}</span><span>Ventas por mes · 2026 · {{ rp.moneda }}</span></div>
       <div class="tablero__kpis">
         <div class="tablero__kpi tablero__kpi--malo"><small>Octubre</small><b>$5.823.000</b><span>Mes más bajo del año</span></div>
         <div class="tablero__flecha" aria-hidden="true">→</div>
@@ -22,5 +23,10 @@
       </ol>
       <figcaption>Fuente: resumen mensual de la hoja de ventas del cliente. Cifras en pesos colombianos, sin IVA desglosado.</figcaption>
     </figure>
+    <figure class="excel">
+      <img src="{{ '/img/portafolio/excel-ventas-ecommerce.avif' | relative_url }}" width="620" height="732" alt="Captura real del resumen mensual de ventas 2026 en la hoja de cálculo del cliente, con noviembre resaltado" loading="lazy" decoding="async">
+      <figcaption>Captura real de su hoja de ventas. Ocultamos el nombre del cliente.</figcaption>
+    </figure>
+    </div>
   </div>
 </section>
