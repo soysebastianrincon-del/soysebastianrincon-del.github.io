@@ -286,3 +286,17 @@ main > section:nth-of-type(even):not(.dif):not(.cie) .faq__item--plegable summar
 @media (max-width: 560px) { .celulares { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; padding-bottom: 8px; } .celulares li { flex: 0 0 62%; scroll-snap-align: center; } }
 .celular { aspect-ratio: auto; }
 .celular img { height: auto; aspect-ratio: 398 / 673; object-fit: contain; }
+
+/* ===== Branding: manual de marca y logos ===== */
+.marca-caso { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: clamp(20px, 3vw, 40px); align-items: start; padding-top: 28px; border-top: 1px solid var(--linea); }
+.marca-caso__texto { display: grid; gap: 10px; position: sticky; top: 140px; }
+.marca-caso__texto p { color: var(--texto-2); }
+.marca-caso__paginas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.marca-caso__paginas li { display: grid; gap: 6px; }
+.marca-caso__grande { grid-column: span 3; }
+.marca-caso__paginas img, .marca-caso__logos img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 0 0 1px rgba(127,127,127,.22), 0 18px 40px -26px rgba(0,0,0,.6); }
+.marca-caso__paginas span { font-size: 13px; color: var(--texto-2); }
+.marca-caso__logos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+@media (max-width: 800px) { .marca-caso { grid-template-columns: minmax(0, 1fr); } .marca-caso__texto { position: static; } .marca-caso__paginas { grid-template-columns: repeat(2, minmax(0, 1fr)); } .marca-caso__grande { grid-column: span 2; } }
+.marca-caso__grande { grid-column: span 2; grid-row: span 2; }
+@media (max-width: 800px) { .marca-caso__grande { grid-column: span 2; grid-row: auto; } }
