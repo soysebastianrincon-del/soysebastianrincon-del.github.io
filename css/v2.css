@@ -58,7 +58,7 @@ h3 { font-weight: 800; letter-spacing: -.01em; }
 .cif__placa { background: var(--carta); box-shadow: 0 0 0 1.5px var(--plata); }
 
 /* Logos de partners: claros sobre negro */
-.logos img { filter: grayscale(1) invert(1) brightness(1.15); mix-blend-mode: screen; opacity: .85; }
+/* (logos: ver bloque de fondos alternos) */
 .avatares img { box-shadow: 0 0 0 3px var(--negro); }
 
 /* Bandas: la plata pasa a un negro apenas más claro; las secciones se separan con una línea */
@@ -154,3 +154,37 @@ h3 { font-size: clamp(18px, 1.5vw, 21px); }
 .columnas__fija h2, .cas__tarjeta h2, .muro__campo h2 { font-size: clamp(24px, 1rem + 1.2vw, 34px); }
 .dif__num { font-stretch: 100%; }
 .dif__item p, .hero__texto > p:not(.cta__garantia) { font-size: 17px; }
+
+/* ===== Fondos alternos (22-dic-2026): negro, blanco roto y amarillo =====
+   Las secciones de <main> se alternan: impares negras y pares claras; cifras y cierre van en amarillo.
+   Cada tono redefine los colores del tema dentro de su sección, así el contraste se cuida solo. */
+main > section:nth-of-type(even):not(.dif):not(.cie) {
+  --blanco: #F4F2EC; --carta: #FFFFFF; --claro: #0E0E10;
+  --plata-xl: #EEEBE3; --plata-l: #E6E2D8; --plata: #D9D4C7; --plata-d: #8A877F;
+  --texto-2: #4A4842; --texto-d: #4A4842; --linea: rgba(9, 9, 10, .12);
+  background: #F4F2EC; color: #0E0E10;
+}
+main > section:nth-of-type(even):not(.dif):not(.cie) .grupo { --c1: #0E0E10; --fondo: #FFFFFF; }
+main > section:nth-of-type(even):not(.dif):not(.cie) .boton--contorno { color: #0E0E10; box-shadow: 0 0 0 1.5px #0E0E10 inset; }
+main > section:nth-of-type(even):not(.dif):not(.cie) .marca { color: #0E0E10; box-shadow: 0 -.32em 0 #FFC302 inset; }
+main > section:nth-of-type(even):not(.dif):not(.cie) :is(.srv__n, .v2-precio__n, .paso__n) { color: #8A6A00; }
+
+/* Amarillo: cifras y cierre */
+main > section:is(.dif, .cie) {
+  --blanco: #FFC302; --carta: #FFD54D; --claro: #0E0E10; --plata: rgba(9, 9, 10, .25); --plata-l: rgba(9, 9, 10, .1);
+  --texto-2: #2B2612; --texto-d: #2B2612; --linea: rgba(9, 9, 10, .2);
+  background: #FFC302; color: #0E0E10; border-top: 0;
+}
+main > section:is(.dif, .cie) :is(.dif__num, .cif__placa b, h2, h3, .marca) { color: #0E0E10; }
+main > section:is(.dif, .cie) .boton:not(.boton--contorno) { background: #0E0E10; color: #FFC302; }
+main > section:is(.dif, .cie) .boton--contorno { color: #0E0E10; box-shadow: 0 0 0 1.5px #0E0E10 inset; }
+main > section.cie::before, main > section.cie::after { display: none; }
+main > section:is(.dif, .cie) .cie__caja { background: transparent; }
+
+/* Logos de partners a color y más grandes, sobre fondo claro */
+.logos img { filter: none; mix-blend-mode: normal; opacity: 1; height: 52px; width: auto; max-width: 190px; object-fit: contain; }
+@media (max-width: 700px) { .logos img { height: 40px; max-width: 140px; } }
+/* D'Noir es un logo blanco: sobre fondo claro se invierte a negro */
+.logos img[src*="dnoir"] { filter: invert(1); }
+/* Ilustraciones dentro de la franja amarilla: en negro */
+main > section.dif .grupo { --c1: #0E0E10; --fondo: #FFD54D; --amarillo: #0E0E10; }
