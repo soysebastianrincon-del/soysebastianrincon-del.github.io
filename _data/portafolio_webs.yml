@@ -1,8 +1,15 @@
 # Webs y tiendas hechas por Since, capturadas en vivo el 22-dic-2026 (img/portafolio/web-*.avif).
-- { clave: servicios-dentales-personalizados, nombre: "Servicios Dentales Personalizados", tipo: "Sitio de consultorio dental · Nezahualcóyotl, México", url: "https://serviciosdentalespersonalizados.mx/", dominio: "serviciosdentalespersonalizados.mx" }
-- { clave: haskell-colombia, nombre: "Haskell Colombia", tipo: "Tienda Shopify de cuidado capilar", url: "https://haskellcolombia.com/", dominio: "haskellcolombia.com" }
-- { clave: cumbre-cafe-gourmet, nombre: "Cumbre Café Gourmet", tipo: "Tienda Shopify de café de especialidad", url: "https://cumbrecafegourmet.com/", dominio: "cumbrecafegourmet.com" }
-- { clave: ivlu-skin-care, nombre: "IVLU Skin Care", tipo: "Tienda de dermocosmética con diagnóstico de piel", url: "https://superdermislab.com/", dominio: "superdermislab.com" }
-- { clave: habemus-carne, nombre: "Habemus Carne", tipo: "Tienda Shopify de cortes de carne", url: "https://habemuscarne.com/", dominio: "habemuscarne.com" }
-- { clave: por-el-planeta, nombre: "Por el Planeta", tipo: "Tienda de productos de limpieza ecológicos", url: "https://porelplaneta.co/", dominio: "porelplaneta.co" }
-- { clave: dra-jessica-vera, nombre: "Dra. Jessica Vera", tipo: "Sitio de odontología estética · Bogotá", url: "https://www.drajessicavera.com/", dominio: "drajessicavera.com" }
+# grupo: tienda (ecommerce) o salud (clínicas y médicos).
+- { clave: servicios-dentales-personalizados, grupo: salud, nombre: "Servicios Dentales Personalizados", tipo: "Sitio de consultorio dental · Nezahualcóyotl, México", url: "https://serviciosdentalespersonalizados.mx/", dominio: "serviciosdentalespersonalizados.mx" }
+- { clave: haskell-colombia, grupo: tienda, nombre: "Haskell Colombia", tipo: "Tienda Shopify de cuidado capilar", url: "https://haskellcolombia.com/", dominio: "haskellcolombia.com" }
+- { clave: almo-clinic, grupo: salud, nombre: "Almo Clinic", tipo: "Sitio de clínica estética y cirugía plástica", url: "https://www.almoclinic.com/", dominio: "almoclinic.com" }
+- { clave: cumbre-cafe-gourmet, grupo: tienda, nombre: "Cumbre Café Gourmet", tipo: "Tienda Shopify de café de especialidad", url: "https://cumbrecafegourmet.com/", dominio: "cumbrecafegourmet.com" }
+- { clave: hermes-gamba, grupo: salud, nombre: "Dr. Hermes Gamba", tipo: "Sitio de cirujano plástico", url: "https://hermesgamba.com/", dominio: "hermesgamba.com" }
+- { clave: amada-holistic, grupo: salud, nombre: "Amada Holistic", tipo: "Sitio de clínica de salud capilar", url: "https://amadaholistic.com/", dominio: "amadaholistic.com" }
+- { clave: ivlu-skin-care, grupo: tienda, nombre: "IVLU Skin Care", tipo: "Tienda de dermocosmética con diagnóstico de piel", url: "https://superdermislab.com/", dominio: "superdermislab.com" }
+- { clave: dra-tatiana-leal, grupo: salud, nombre: "Dra. Tatiana Leal", tipo: "Sitio de medicina estética", url: "https://dratatianaleal.com/", dominio: "dratatianaleal.com" }
+- { clave: habemus-carne, grupo: tienda, nombre: "Habemus Carne", tipo: "Tienda Shopify de cortes de carne", url: "https://habemuscarne.com/", dominio: "habemuscarne.com" }
+- { clave: ivlu-medicina-estetica, grupo: salud, nombre: "IVLU Medicina Estética", tipo: "Sitio de centro médico estético", url: "https://ivlumedicinaestetica.com/", dominio: "ivlumedicinaestetica.com" }
+- { clave: por-el-planeta, grupo: tienda, nombre: "Por el Planeta", tipo: "Tienda de productos de limpieza ecológicos", url: "https://porelplaneta.co/", dominio: "porelplaneta.co" }
+- { clave: sr-expertos-en-piel, grupo: salud, nombre: "SR Expertos en Piel", tipo: "Sitio de medicina estética facial", url: "https://srexpertosenpiel.com/", dominio: "srexpertosenpiel.com" }
+- { clave: dra-jessica-vera, grupo: salud, nombre: "Dra. Jessica Vera", tipo: "Sitio de odontología estética", url: "https://www.drajessicavera.com/", dominio: "drajessicavera.com" }

@@ -1,5 +1,5 @@
-{%- comment -%} Galería de webs reales hechas por Since (capturas en vivo). Parámetros: titulo, intro, limite. {%- endcomment -%}
-{%- assign pw_lista = site.data.portafolio_webs -%}{%- if include.limite -%}{%- assign pw_lista = pw_lista | slice: 0, include.limite -%}{%- endif -%}
+{%- comment -%} Galería de webs reales hechas por Since (capturas en vivo). Parámetros: id, titulo, intro, filtro (tienda o salud), limite (3, 6, 9 o 12 para que la rejilla cierre), desde. {%- endcomment -%}
+{%- assign pw_lista = site.data.portafolio_webs -%}{%- if include.filtro -%}{%- assign pw_lista = pw_lista | where: 'grupo', include.filtro -%}{%- endif -%}{%- if include.limite -%}{%- assign pw_desde = include.desde | default: 0 -%}{%- assign pw_lista = pw_lista | slice: pw_desde, include.limite -%}{%- endif -%}
 <section class="banda portafolio" id="{{ include.id | default: 'portafolio' }}" aria-labelledby="{{ include.id | default: 'portafolio' }}-t">
   <div class="ancho pila">
     <div class="cabeza">
