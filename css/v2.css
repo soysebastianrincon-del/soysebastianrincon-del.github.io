@@ -229,3 +229,15 @@ main > section.dif .grupo { --c1: #0E0E10; --fondo: #FFD54D; --amarillo: #0E0E10
 .panel--destacado :is(h3, h4, p, li, b, strong, small, span:not(.boton *)):not(.sello, .panel__sello) { color: inherit; }
 .panel--destacado :is(p, li, small) { color: #BDBAB2; }
 .panel--destacado .panel__sello { color: #0E0E10 !important; background: #FFC302; }
+
+/* Submenú de Servicios: texto claro sobre el panel oscuro */
+.menu__sub { background: #141416; box-shadow: 0 0 0 1px #2A2A2E, 0 18px 40px -18px #000a; }
+.menu__sub a { color: #F4F2EC !important; }
+.menu__sub a:hover { background: #232327; color: #FFC302 !important; }
+
+/* Mapa de presencia: etiquetas siempre negras con texto claro; en secciones claras, puntos del mapa oscuros */
+.etq { background: #0E0E10; color: #F4F2EC; }
+.etq small { color: #BDBAB2; }
+main > section:nth-of-type(even):not(.dif):not(.cie) .mapa__puntos { stroke: rgba(14, 14, 16, .28); }
+main > section:nth-of-type(even):not(.dif):not(.cie) .pin--sede { fill: #0E0E10; }
+.retrato b { color: var(--claro); }
