@@ -221,13 +221,20 @@ BAN = svg(1200, 420,
     + r(56, 120, 268, 140, A, 12) + t(76, 172, "Más mensajes,", 26, N, 900) + t(76, 204, "no más likes.", 26, N, 900)
     + r(56, 276, 268, 10, G, 5) + r(56, 294, 180, 10, G, 5) + r(56, 318, 268, 30, V, 15) + t(190, 338, "Enviar mensaje", 13, N, 800, "middle")
     # flecha
-    + p("M352 210 C400 210 400 170 448 170", stroke=A, sw=3, extra='stroke-dasharray="7 7"') + p("M440 162 l10 8 l-10 8", stroke=A, sw=3)
-    # teléfono con WhatsApp
-    + tel(460, 24, 250, 380, N2) + r(474, 54, 222, 44, N3, 10) + logo_wa(496, 76, 12) + t(516, 72, "Clienta nueva", 13, B, 800) + t(516, 88, "en línea", 10, V, 700)
-    + burbuja(476, 120, 200, 40, B, "Hola, vi su anuncio 👋", N, 12)
-    + burbuja(476, 176, 196, 40, B, "¿Cuánto cuesta el plan?", N, 12)
-    + burbuja(500, 232, 194, 56, A, "Desde $5,900 MXN + IVA", N, 12, "der")
-    + burbuja(476, 306, 150, 40, B, "¡Va, agendemos!", N, 12)
+    + p("M352 210 C400 210 400 100 446 100", stroke=A, sw=3, extra='stroke-dasharray="7 7"') + p("M438 92 l10 8 l-10 8", stroke=A, sw=3)
+    # embudo: llega el lead, se califica, se descarta o pasa a venta
+    + tel(452, 20, 266, 388, N2) + t(585, 62, "Embudo de ventas", 14, B, 900, "middle")
+    + r(470, 76, 230, 48, B, 12) + logo_wa(492, 100, 11) + t(512, 96, "Lead nuevo", 12, N, 900) + t(512, 112, "Desde el anuncio de Meta", 10, G, 700)
+    + p("M585 126 v14", stroke=A, sw=3) + p("M579 134 l6 7 l6 -7", stroke=A, sw=3)
+    + r(470, 144, 230, 92, A, 12) + t(486, 164, "Se califica", 13, N, 900)
+    + visto(488, 184, N, .7) + t(506, 188, "Ciudad y servicio", 11, N, 700)
+    + visto(488, 204, N, .7) + t(506, 208, "Presupuesto", 11, N, 700)
+    + visto(488, 224, N, .7) + t(506, 228, "Cuándo lo necesita", 11, N, 700)
+    + p("M585 238 v8 M585 246 H520 v12 M585 246 H650 v12", stroke=G2, sw=2.5)
+    + r(468, 260, 104, 54, N3, 10, 'stroke="#FF7A6B" stroke-width="2"') + t(520, 282, "Descartado", 11, "#FF7A6B", 900, "middle") + t(520, 300, "Fuera de zona", 10, G2, 700, "middle")
+    + r(598, 260, 104, 54, N3, 10, f'stroke="{V}" stroke-width="2"') + t(650, 282, "Cotización", 11, V, 900, "middle") + t(650, 300, "Desde $5,900 MXN", 9, G2, 700, "middle")
+    + p("M650 316 v14", stroke=A, sw=3) + p("M644 324 l6 7 l6 -7", stroke=A, sw=3)
+    + r(470, 334, 230, 50, V, 12) + c(496, 359, 12, N) + visto(490, 359, V, .7) + t(516, 355, "Venta cerrada", 13, N, 900) + t(516, 372, "Se mide en el reporte", 10, N, 700)
     # reporte
     + r(760, 40, 400, 210, N2, 18, f'stroke="{G}" stroke-width="2"') + t(784, 76, "Reporte del mes", 17, B, 900) + r(1048, 58, 92, 26, A, 13) + t(1094, 76, "Diciembre", 11, N, 800, "middle")
     + "".join(r(790 + i * 46, 220 - hh, 30, hh, (A if i == 7 else G), 6) for i, hh in enumerate([40, 54, 50, 70, 82, 96, 110, 126]))
