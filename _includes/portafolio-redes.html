@@ -2,8 +2,8 @@
 <section class="banda portafolio" id="{{ include.id | default: 'cuentas' }}" aria-labelledby="{{ include.id | default: 'cuentas' }}-t">
   <div class="ancho pila">
     <div class="cabeza">
-      <h2 id="{{ include.id | default: 'cuentas' }}-t">{{ include.titulo | default: "Cuentas que manejamos hoy" }}</h2>
-      <p>{{ include.intro | default: "Perfiles reales de clientes a los que Since les hace el contenido cada mes. Toca cualquiera para verlo en Instagram." }}</p>
+      <h2 id="{{ include.id | default: 'cuentas' }}-t">{{ include.titulo | default: "Algunas de las más de 50 cuentas que administramos" }}</h2>
+      <p>{{ include.intro | default: "Cinco perfiles reales de clientes a los que Since les hace el contenido y la pauta cada mes. Toca cualquiera para verlo en Instagram." }}</p>
     </div>
     <ul class="celulares">
       {%- for c in site.data.portafolio_redes %}
