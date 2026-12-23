@@ -475,3 +475,12 @@ main > section:nth-of-type(even):not(.dif):not(.cie) .faq__item--plegable summar
 .menu svg { color: #111; }
 .menu__sub { background: #fff !important; }
 .menu__sub a { color: #111 !important; }
+
+/* Resumen de ventas en MXN (tabla tipo hoja de cálculo) */
+.hoja table { width: 100%; border-collapse: collapse; background: #fff; color: #111; border-radius: 12px; overflow: hidden; font-size: 14px; font-variant-numeric: tabular-nums; box-shadow: 0 0 0 1px rgba(127,127,127,.3), 0 24px 50px -30px rgba(0,0,0,.7); }
+.hoja caption { caption-side: top; text-align: left; font-weight: 800; padding: 0 0 8px; color: inherit; }
+.hoja th, .hoja td { padding: 7px 14px; border-bottom: 1px solid #e6e3dc; text-align: left; }
+.hoja td:last-child, .hoja th:last-child { text-align: right; }
+.hoja thead th { background: #f1efe9; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+.hoja .hoja__alto td { background: #fff3c4; font-weight: 800; }
+.hoja tfoot th, .hoja tfoot td { font-weight: 800; border-bottom: 0; }

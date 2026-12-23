@@ -23,9 +23,18 @@
       </ol>
       <figcaption>Fuente: resumen mensual de la hoja de ventas del cliente. Cifras convertidas de pesos colombianos a pesos mexicanos (0.005773 MXN por COP, 19-dic-2026), sin IVA desglosado.</figcaption>
     </figure>
-    <figure class="excel">
-      <img src="{{ '/img/portafolio/excel-ventas-ecommerce.avif' | relative_url }}" width="620" height="732" alt="Captura real del resumen mensual de ventas 2026 en la hoja de cálculo del cliente, con noviembre resaltado" loading="lazy" decoding="async">
-      <figcaption>Captura real de su hoja de ventas, en pesos colombianos. Ocultamos el nombre del cliente.</figcaption>
+    <figure class="excel hoja">
+      <table>
+        <thead><tr><th scope="col">Mes</th><th scope="col">Ventas (MXN)</th></tr></thead>
+        <tbody>
+          {%- assign rp_total = 0 -%}
+          {%- for m in rp.meses %}{% assign rp_total = rp_total | plus: m.ventas %}
+          <tr{% if m.marca == "bueno" %} class="hoja__alto"{% endif %}><td>{{ m.mes }}</td><td>${{ m.ventas | divided_by: 1000 }},{{ m.ventas | modulo: 1000 | prepend: "00" | slice: -3, 3 }}</td></tr>
+          {%- endfor %}
+        </tbody>
+        <tfoot><tr><th scope="row">Total</th><td>${{ rp_total | divided_by: 1000 }},{{ rp_total | modulo: 1000 | prepend: "00" | slice: -3, 3 }}</td></tr></tfoot>
+      </table>
+      <figcaption>Resumen mensual de ventas 2026, tomado de la hoja de ventas del cliente y convertido a pesos mexicanos. Ocultamos el nombre del cliente.</figcaption>
     </figure>
     </div>
   </div>
