@@ -2,7 +2,7 @@
 version: home
 layout: default
 tema: componentes
-css: [portada, secciones, presencia, testimonios]
+css: [portada, secciones, presencia]
 title: "Agencia de marketing digital en México | Since Marketing"
 description: "Agencia de marketing digital en México para pymes: redes sociales, Google Ads, Meta Ads, SEO, páginas web y branding. Más de 100 empresas atendidas. Cotiza por WhatsApp."
 h1: "Agencia de marketing digital en México"
@@ -203,8 +203,6 @@ testimonios:
 
 {%- capture casos_pie %}Cada caso pertenece al país que marca su etiqueta. Más historias en los <a href="{{ '/casos-exito-latinoamerica/' | relative_url }}" title="Casos de éxito de Since">casos de éxito</a> y en los <a href="{{ '/testimonios-de-clientes/' | relative_url }}" title="Testimonios de clientes de Since">testimonios de clientes</a>.{% endcapture %}
 {% include tema/casos.html id="casos" titulo="Casos de clientes de Since en México y Latinoamérica" intro="Tres marcas, tres retos distintos y lo que hizo el equipo en cada una." items=page.casos pie=casos_pie %}
-
-{% include tema/testimonios.html id="testimonios" titulo="Lo que dicen los clientes de Since" intro="Una dermatóloga y una academia de ballet cuentan en video qué cambió en su negocio." videos=true %}
 
 {% include resenas-google.html %}
 
