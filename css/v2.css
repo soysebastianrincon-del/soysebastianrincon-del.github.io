@@ -188,3 +188,23 @@ main > section:is(.dif, .cie) .cie__caja { background: transparent; }
 .logos img[src*="dnoir"] { filter: invert(1); }
 /* Ilustraciones dentro de la franja amarilla: en negro */
 main > section.dif .grupo { --c1: #0E0E10; --fondo: #FFD54D; --amarillo: #0E0E10; }
+
+/* ===== Reseñas de Google: tarjetas con el aspecto de la ficha ===== */
+.resenas__cabeza { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; }
+.resenas__cabeza p { color: var(--texto-2); margin: 8px 0 0; }
+.resenas__nota { display: inline-flex; align-items: center; gap: 12px; padding: 12px 18px; border-radius: 14px; background: var(--carta); box-shadow: 0 0 0 1.5px var(--plata); color: var(--claro); text-decoration: none; line-height: 1.25; }
+.resenas__nota b { font-size: 22px; }
+.resenas__nota small { color: var(--texto-2); }
+.resenas__muro { columns: 3 300px; column-gap: 18px; margin: 0; padding: 0; list-style: none; }
+.resena { break-inside: avoid; margin: 0 0 18px; padding: 20px 22px; border-radius: 16px; background: #FFFFFF; color: #202124; box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 0 0 1px rgba(0,0,0,.06); font-family: Roboto, Arial, system-ui, sans-serif; }
+.resena__quien { display: flex; align-items: center; gap: 12px; }
+.resena__quien > span:nth-child(2) { display: grid; flex: 1; line-height: 1.3; }
+.resena__quien b { font-size: 15px; font-weight: 600; }
+.resena__quien small { font-size: 12.5px; color: #5F6368; }
+.resena__inicial { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: #fff; font-weight: 600; font-size: 17px; flex: none; }
+.resena__g { flex: none; }
+.resena__estrellas { color: #FBBC04; letter-spacing: 1px; font-size: 16px; }
+.resena > .resena__estrellas { display: block; margin: 12px 0 6px; }
+.resena blockquote { margin: 0; font-size: 14.5px; line-height: 1.55; color: #3C4043; }
+.resena__ver { display: inline-block; margin-top: 12px; font-size: 13px; color: #1A73E8 !important; text-decoration: none; }
+.resena__ver:hover { text-decoration: underline; }

@@ -203,8 +203,9 @@ testimonios:
 {%- capture casos_pie %}Cada caso pertenece al país que marca su etiqueta. Más historias en los <a href="{{ '/casos-exito-latinoamerica/' | relative_url }}" title="Casos de éxito de Since">casos de éxito</a> y en los <a href="{{ '/testimonios-de-clientes/' | relative_url }}" title="Testimonios de clientes de Since">testimonios de clientes</a>.{% endcapture %}
 {% include tema/casos.html id="casos" titulo="Casos de clientes de Since en México y Latinoamérica" intro="Tres marcas, tres retos distintos y lo que hizo el equipo en cada una." items=page.casos pie=casos_pie %}
 
-{%- capture tes_pie %}Opiniones copiadas tal como están en Google; los puntos suspensivos marcan un corte. Puedes leerlas en <a href="https://www.google.com/maps?cid=432875832094201644" target="_blank" rel="noopener" title="Opiniones de Since en Google Maps">la ficha de Since en Google Maps ↗</a>.{% endcapture %}
-{% include tema/testimonios.html id="testimonios" titulo="Lo que dicen los clientes de Since: 5,0 en Google" intro="Una dermatóloga y una academia de ballet cuentan en video qué cambió en su negocio. Debajo están opiniones reales de la ficha de Google de Since, todas de 5 estrellas y con enlace a la original." videos=true items=page.testimonios pie=tes_pie %}
+{% include tema/testimonios.html id="testimonios" titulo="Lo que dicen los clientes de Since" intro="Una dermatóloga y una academia de ballet cuentan en video qué cambió en su negocio." videos=true %}
+
+{% include resenas-google.html %}
 
 <section class="banda" id="ecommerce" aria-labelledby="ecommerce-t">
   <div class="ancho columnas">
