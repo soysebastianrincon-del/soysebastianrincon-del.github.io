@@ -329,3 +329,7 @@ main > section:nth-of-type(even):not(.dif):not(.cie) .faq__item--plegable summar
 .v2-bonus { display: block; margin-top: 8px; font-weight: 700; color: var(--claro); }
 .v2-bonus-caja { max-width: 760px; margin: 0 auto; padding: 16px 20px; border-radius: 14px; background: #FFC302; color: #0E0E10; text-align: left; line-height: 1.55; }
 .v2-bonus-caja b { font-weight: 900; }
+.resenas--corto .resenas__muro { columns: 3 260px; }
+.resenas--corto .resenas__muro { columns: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.resenas--corto .resena { margin: 0; }
+@media (max-width: 900px) { .resenas--corto .resenas__muro { grid-template-columns: minmax(0, 1fr); } }
