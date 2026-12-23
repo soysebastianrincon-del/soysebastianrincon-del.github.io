@@ -1,0 +1,30 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Servicios de {{ site.title | xml_escape }}</title>
+    <description>Servicios de marketing digital ofrecidos por {{ site.title }}</description>
+    <link>{{ site.url }}/servicios/</link>
+    <atom:link href="{{ site.url }}/servicios-feed.xml" rel="self" type="application/rss+xml" />
+    <language>{{ site.lang }}-co</language>
+    <lastBuildDate>{{ site.time | date_to_rfc822 }}</lastBuildDate>
+    
+    {% for service in site.servicios %}
+    <item>
+      <title>{{ service.title | xml_escape }}</title>
+      <description>{{ service.excerpt | xml_escape }}</description>
+      <pubDate>{{ site.time | date_to_rfc822 }}</pubDate>
+      <link>{{ site.url }}{{ service.url }}</link>
+      <guid isPermaLink="true">{{ site.url }}{{ service.url }}</guid>
+      <dc:creator>{{ site.title }}</dc:creator>
+      <category>Marketing Digital</category>
+      <category>{{ service.h1 | xml_escape }}</category>
+      {% if service.hero %}
+      <enclosure url="{{ site.url }}{{ service.hero }}" type="image/jpeg" />
+      {% endif %}
+    </item>
+    {% endfor %}
+  </channel>
+</rss>

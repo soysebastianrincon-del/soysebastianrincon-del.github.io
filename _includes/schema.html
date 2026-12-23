@@ -1,0 +1,257 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["Organization", "ProfessionalService"],
+      "@id": "{{ site.url }}/#organization",
+      "name": "{{ site.title }}",
+      "url": "{{ site.url }}",
+      "description": {{ site.description | jsonify }},
+      "foundingDate": "2018",
+      "knowsAbout": ["Marketing digital", "Publicidad digital", "Google Ads", "Meta Ads", "LinkedIn Ads", "Posicionamiento SEO", "Manejo de redes sociales", "Diseño de páginas web", "Branding", "Marketing B2B", "Agentes de IA para ventas"],
+      "logo": {
+        "@type": "ImageObject",
+        "url": "{{ '/img/since-logo.avif' | absolute_url }}",
+        "width": 148,
+        "height": 48
+      },
+      "telephone": "+{{ site.telefono }}",
+      "email": "{{ site.email }}",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "https://schema.org/Monday",
+            "https://schema.org/Tuesday",
+            "https://schema.org/Wednesday",
+            "https://schema.org/Thursday",
+            "https://schema.org/Friday"
+          ],
+          "opens": "09:00",
+          "closes": "18:00"
+        }
+      ],
+      "sameAs": [
+        "{{ site.social.facebook }}",
+        "{{ site.social.instagram }}",
+        "{{ site.social.linkedin }}"
+      ],
+      "areaServed": [
+        { "@type": "Country", "name": "México" }
+      ],
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+{{ site.telefono }}",
+          "contactType": "customer service",
+          "areaServed": ["MX"],
+          "availableLanguage": "Spanish"
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "{{ site.url }}/#website",
+      "url": "{{ site.url }}",
+      "name": "{{ site.title }}",
+      "description": {{ site.description | jsonify }},
+      "publisher": {
+        "@id": "{{ site.url }}/#organization"
+      }
+    }{% if page.layout == 'post' %},
+    {
+      "@type": "BlogPosting",
+      "headline": {{ page.title | jsonify }},
+      "description": {{ page.description | default: site.description | jsonify }},
+      "keywords": {{ page.tags | join: ', ' | jsonify }},
+      "url": "{{ page.url | absolute_url }}",
+      "datePublished": "{{ page.date | date_to_xmlschema }}",
+      "dateModified": "{% if page.last_modified_at %}{{ page.last_modified_at | date_to_xmlschema }}{% else %}{{ page.date | date_to_xmlschema }}{% endif %}",
+      {% assign author_slug = "" %}
+      {% if page.author == "Sebastián Rincón" %}{% assign author_slug = "sebastian-rincon" %}{% elsif page.author == "Julián Franco" %}{% assign author_slug = "julian-franco" %}{% endif %}
+      "author": {% if author_slug != "" %}{
+        "@id": "{{ site.url }}/autor/{{ author_slug }}/#person"
+      }{% else %}{
+        "@type": "Person",
+        "name": "{{ page.author | default: site.author }}"
+      }{% endif %},
+      "publisher": {
+        "@id": "{{ site.url }}/#organization"
+      },
+      "image": {
+        "@type": "ImageObject",
+        "url": "{% if page.jpg %}{{ page.jpg | absolute_url }}{% elsif page.hero %}{{ page.hero | absolute_url }}{% else %}{{ '/img/since-logo.avif' | absolute_url }}{% endif %}",
+        "width": 1200,
+        "height": 630
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "{{ page.url | absolute_url }}"
+      },
+      "articleSection": {{ page.category | default: 'Marketing digital' | jsonify }},
+      "wordCount": {{ page.content | strip_html | number_of_words }},
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [".resumen", ".post_content .flow > p:first-of-type"]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "{{ site.url }}" },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "{{ site.url }}/blog/" },
+        { "@type": "ListItem", "position": 3, "name": {{ page.title | jsonify }}, "item": "{{ page.url | absolute_url }}" }
+      ]
+    }{% elsif page.layout == 'servicios' %},
+    {
+      "@type": "Service",
+      "name": {{ page.h1 | default: page.title | strip_html | jsonify }},
+      "description": {{ page.description | jsonify }},
+      "provider": {
+        "@id": "{{ site.url }}/#organization"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "México"
+        }
+      ],
+      "serviceType": "Marketing digital",
+      "url": "{{ page.url | absolute_url }}"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "{{ page.url | absolute_url }}",
+      "url": "{{ page.url | absolute_url }}",
+      "name": {{ page.title | jsonify }},
+      "description": {{ page.description | jsonify }},
+      "isPartOf": {
+        "@id": "{{ site.url }}/#website"
+      },
+      "about": {
+        "@type": "Service",
+        "name": {{ page.h1 | default: page.title | strip_html | jsonify }}
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [".resumen", "h1"]
+      },
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Inicio",
+            "item": "{{ site.url }}"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Servicios",
+            "item": "{{ site.url }}/servicios/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": {{ page.title | jsonify }},
+            "item": "{{ page.url | absolute_url }}"
+          }
+        ]
+      }
+    }{% else %},
+    {
+      "@type": "WebPage",
+      "@id": "{{ page.url | absolute_url }}",
+      "url": "{{ page.url | absolute_url }}",
+      "name": {{ page.title | jsonify }},
+      "description": {{ page.description | jsonify }},
+      "isPartOf": {
+        "@id": "{{ site.url }}/#website"
+      }{% if page.resumen %},
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [".resumen"]
+      }{% endif %},
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Inicio",
+            "item": "{{ site.url }}"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": {{ page.title | jsonify }},
+            "item": "{{ page.url | absolute_url }}"
+          }
+        ]
+      }
+    }{% if page.ciudad %},
+    {%- comment -%} Región y coordenadas de cada ciudad: en el front matter de su página (estado, lat, lng). {%- endcomment -%}
+    {% assign city_region = page.estado %}
+    {% assign city_lat = page.lat %}
+    {% assign city_lng = page.lng %}
+    {% assign city_country = "México" %}
+    {
+      "@type": "Service",
+      "@id": "{{ page.url | absolute_url }}#service",
+      "name": "Marketing digital en {{ page.ciudad }}",
+      "serviceType": "Marketing digital",
+      "description": {{ page.description | jsonify }},
+      "provider": {
+        "@id": "{{ site.url }}/#organization"
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "{{ page.ciudad }}",
+        "containedInPlace": { "@type": "Country", "name": "{{ city_country }}" },
+            "longitude": {{ city_lng }}
+        }
+      },
+      "url": "{{ page.url | absolute_url }}"
+    }{% elsif page.sector %},
+    {
+      "@type": "Service",
+      "@id": "{{ page.url | absolute_url }}#service",
+      "name": {{ page.title | jsonify }},
+      "serviceType": {{ "Marketing digital para " | append: page.sector | jsonify }},
+      "description": {{ page.description | jsonify }},
+      "provider": {
+        "@id": "{{ site.url }}/#organization"
+      },
+      "areaServed": [
+        { "@type": "Country", "name": "México" }
+      ],
+      "audience": {
+        "@type": "Audience",
+        "audienceType": {{ page.sector | jsonify }}
+      },
+      "url": "{{ page.url | absolute_url }}"
+    }{% endif %}
+    {% endif %}
+    {% assign faq_items = page.faq | default: page.faqs %}
+    {% if faq_items %},
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {% for item in faq_items %}
+        {
+          "@type": "Question",
+          "name": {{ item.pregunta | default: item.q | jsonify }},
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": {{ item.respuesta | default: item.a | strip_html | normalize_whitespace | jsonify }}
+          }
+        }{% unless forloop.last %},{% endunless %}
+        {% endfor %}
+      ]
+    }
+    {% endif %}
+  ]
+}
+</script>

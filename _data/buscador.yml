@@ -1,0 +1,96 @@
+# Buscador del sitio (js/buscador.js, _includes/buscador-*.html, buscar.html). Kit de metodo-web.
+# Since México. Los textos de las tarjetas salen del title/H1 y la description de cada página destino.
+#
+# promos: tarjeta fija arriba de los resultados. `match` es una lista de palabras o frases
+# completas (minúsculas, las tildes dan igual); gana la PRIMERA promo con una coincidencia,
+# por eso los servicios van antes que contacto y precios ("precio redes sociales" -> redes).
+# `conversion: true` marca la tarjeta que ya es la conversión: entonces no se repite el CTA.
+# pesos: multiplicador del puntaje de Pagefind por tipo (los tipos los pone buscador-indice.html).
+
+
+es:
+  url_pagina: /buscar/
+  populares:
+    - manejo de redes sociales
+    - google ads
+    - posicionamiento seo
+    - diseño de páginas web
+    - marketing para consultorios
+    - agencia de marketing CDMX
+  atajos:
+    - texto: Servicios de marketing digital en México
+      url: /servicios/
+    - texto: Cómo elegir una agencia de marketing digital en México
+      url: /blog/como-elegir-agencia-de-marketing-digital-en-mexico/
+    - texto: Marketing digital por ciudad en México
+      url: /ciudades/
+  respaldo:
+    - texto: Manejo de redes sociales para empresas en México
+      url: /servicios/administracion-redes-sociales/
+    - texto: Diseño de páginas web en México
+      url: /servicios/creacion-paginas-web/
+    - texto: Agencia SEO en México
+      url: /servicios/posicionamiento-web-seo/
+    - texto: Campañas en Google Ads y Meta Ads
+      url: /servicios/campanas-ads-y-embudos-de-venta/
+  tipos: [Servicio, Sector, Ciudad, Caso de éxito, Artículo, Página]
+  pesos:
+    Servicio: 2
+    Sector: 1.2
+    Ciudad: 1.2
+    Caso de éxito: 1.3
+  promos:
+    - match: [ads, google ads, meta ads, facebook ads, instagram ads, linkedin ads, anuncios, publicidad, campana, campanas, embudo, embudos, ppc, sem]
+      titulo: "Agencia de Google Ads y Meta Ads en México"
+      texto: "Gestión desde $5,900 MXN + IVA al mes, con embudo de venta hasta WhatsApp."
+      url: /servicios/campanas-ads-y-embudos-de-venta/
+    - match: [redes, redes sociales, community, community manager, instagram, facebook, tiktok, contenido]
+      titulo: "Manejo de redes sociales para empresas en México"
+      texto: "Estrategia, diseño, copies y campañas en Meta. Desde $9,500 MXN + IVA al mes."
+      url: /servicios/administracion-redes-sociales/
+    - match: [pagina web, paginas web, sitio web, sitios web, diseno web, desarrollo web, landing, tienda en linea, tienda online, shopify]
+      titulo: "Diseño de páginas web en México"
+      texto: "Sitios corporativos y tiendas Shopify rápidos en el celular, con WhatsApp en cada página."
+      url: /servicios/creacion-paginas-web/
+    - match: [seo, posicionamiento, posicionar, posicionamiento web, google maps, seo local]
+      titulo: "Agencia SEO en México: posicionamiento web"
+      texto: "Auditoría técnica, páginas por servicio y por ciudad, y SEO local en Google Maps."
+      url: /servicios/posicionamiento-web-seo/
+    - match: [branding, marca, logo, logotipo, identidad, identidad corporativa, brandbook, manual de marca, imagen corporativa]
+      titulo: "Branding e identidad de marca en México"
+      texto: "Logo, paleta, tipografías, voz de marca y manual de identidad."
+      url: /servicios/branding/
+    - match: [ia, inteligencia artificial, agente, agentes, chatbot, bot, automatizacion, crm]
+      titulo: "Agente de IA para ventas por WhatsApp"
+      texto: "Responde, filtra prospectos y agenda citas a cualquier hora."
+      url: /servicios/agente-ia-ventas/
+    - match: [contacto, contactar, contactarlos, contactenos, whatsapp, telefono, celular, correo, email, llamada, reunion, cita, cotizar, cotizacion]
+      titulo: "Contacto: platiquemos de tu negocio"
+      texto: "Escríbenos por WhatsApp y recibe una propuesta en pesos mexicanos."
+      url: /contacto/
+      conversion: true
+    - match: [precio, precios, costo, costos, cuesta, cuestan, cuanto, cobra, cobran, tarifa, tarifas, presupuesto, paquetes, planes]
+      titulo: "Servicios de marketing digital y precios"
+      texto: "Redes desde $9,500 y anuncios desde $5,900 MXN + IVA al mes; lo demás se cotiza."
+      url: /servicios/
+  wa: "Hola, busqué «{q}» en agenciasincemarketing.mx y quiero información sobre sus servicios de marketing digital"
+  t:
+    etiqueta: Buscar en Since Marketing
+    boton: Buscar
+    placeholder: Busca servicios, precios y casos de éxito
+    cerrar: Cerrar
+    populares: Búsquedas populares
+    atajos: Ir directo a
+    filtrar: Filtrar resultados por tipo
+    todos: Todos
+    resultado: resultado
+    resultados: resultados
+    para: para
+    ver_mas: Ver todos los resultados
+    ver_todos: "Ver los {n} resultados"
+    sin_resultados: No hay resultados para
+    prueba: "Prueba con una palabra más corta o más general, o con una de estas:"
+    vacio_cta: "¿No lo encuentras? Escríbenos por WhatsApp: te respondemos pronto."
+    cta: "<strong>¿Buscas una estrategia para tu negocio?</strong> Cuéntanos qué necesitas y te respondemos por WhatsApp."
+    no_disponible: El buscador no está disponible en este momento.
+    tipo_defecto: Página

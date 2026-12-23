@@ -1,0 +1,123 @@
+---
+layout: servicios
+tema: componentes
+css:
+- portada
+- secciones
+title: Agente de IA para ventas por WhatsApp en México | Since
+description: 'Agente de IA para WhatsApp en México: responde preguntas, filtra prospectos y agenda citas las 24 horas, conectado a tu CRM. Cotiza tu agente por WhatsApp.'
+h1: Agente de IA para ventas por WhatsApp que atiende a cualquier hora
+hero: /img/agente-ia-ventas-agencia-marketing-digital-since.avif
+excerpt: Un asistente entrenado con la información de tu negocio que contesta por WhatsApp, filtra a quien de verdad quiere comprar y agenda citas, también de noche y en fin de semana.
+jpg: /img/agente-ia-ventas-agencia-marketing-digital-since-1440.jpg
+alt: Agente de IA para ventas por WhatsApp
+date: '2026-12-18'
+last_modified_at: '2026-12-18'
+sitemap:
+  changefreq: monthly
+  priority: 0.9
+version: agente-ia
+wa_mensaje: Hola, vengo de la página de agente de ia para ventas por whatsapp de Since México y quiero una cotización.
+incluye:
+- titulo: Diseño de la conversación
+  texto: Definimos qué responde, qué pregunta y cuándo pasa la conversación a tu equipo.
+- titulo: Entrenamiento con tu información
+  texto: Servicios, precios, horarios, ubicaciones y políticas de tu negocio.
+- titulo: Conexión con WhatsApp y CRM
+  texto: Integración con la API de WhatsApp y un CRM para ver y seguir cada prospecto.
+- titulo: Ajuste continuo
+  texto: Revisamos conversaciones reales y mejoramos las respuestas.
+proceso:
+- titulo: Diagnóstico
+  texto: Revisamos cómo atiendes hoy y qué preguntas se repiten.
+- titulo: Diseño
+  texto: Armamos el flujo de conversación.
+- titulo: Implementación
+  texto: Conectamos WhatsApp, CRM y calendario.
+- titulo: Mejora
+  texto: Ajustamos con conversaciones reales.
+cifras:
+- valor: '+100'
+  pieza: matriz
+  texto: empresas atendidas por Since desde 2018.
+- valor: '2018'
+  pieza: anios
+  texto: año en que Since empezó a hacer marketing digital para pymes.
+- valor: '1'
+  pieza: equipo
+  texto: solo equipo para estrategia, diseño, anuncios y medición.
+faq:
+- pregunta: ¿Cuánto cuesta un agente de IA para WhatsApp?
+  respuesta: Se cotiza según tu volumen de mensajes y las integraciones que necesites. Te damos el precio en pesos mexicanos por WhatsApp.
+- pregunta: ¿El agente reemplaza a mi equipo de ventas?
+  respuesta: No. Se encarga de lo repetitivo y de las horas en que nadie contesta, y le pasa a tu equipo los prospectos listos para cerrar.
+- pregunta: ¿Necesito WhatsApp Business API?
+  respuesta: Sí, el agente funciona con la API oficial de WhatsApp. Te ayudamos a activarla.
+- pregunta: ¿Qué pasa si el agente no sabe una respuesta?
+  respuesta: Pasa la conversación a una persona de tu equipo y avisa.
+otros:
+- titulo: Campañas en Google Ads y Meta Ads
+  url: /servicios/campanas-ads-y-embudos-de-venta/
+  grupo: pauta
+  enlace: Ver las campañas de anuncios
+  texto: Anuncios con embudo hasta WhatsApp, medidos en cotizaciones y ventas.
+- titulo: Manejo de redes sociales
+  url: /servicios/administracion-redes-sociales/
+  grupo: redes
+  enlace: Ver el manejo de redes sociales
+  texto: Calendario, diseños, copies y campañas en Meta para Instagram, Facebook, TikTok y LinkedIn. Desde $9,500 MXN + IVA al mes.
+- titulo: Diseño de páginas web
+  url: /servicios/creacion-paginas-web/
+  grupo: web
+  enlace: Ver el diseño de páginas web
+  texto: Sitios y tiendas Shopify rápidos en el celular, con WhatsApp en cada página.
+- titulo: Posicionamiento SEO
+  url: /servicios/posicionamiento-web-seo/
+  grupo: seo
+  enlace: Ver el posicionamiento SEO
+  texto: Aparecer en Google y en Google Maps cuando en México buscan lo que vendes.
+- titulo: Branding
+  url: /servicios/branding/
+  grupo: marca
+  enlace: Ver el branding
+  texto: Logo, colores, tipografías y manual de marca para verte igual en todos lados.
+---
+{% include tema/hero.html h1="Agente de IA para ventas por WhatsApp" h1_marca="que atiende a cualquier hora" texto="Un asistente entrenado con la información de tu negocio que contesta por WhatsApp, filtra a quien de verdad quiere comprar y agenda citas, también de noche y en fin de semana." boton="Cotizar por WhatsApp" mensaje=page.wa_mensaje ubicacion="hero" garantia="Tus cuentas quedan a tu nombre desde el primer día." pantalla="plan" %}
+
+<section class="banda" aria-labelledby="que-hacemos">
+  <div class="ancho columnas">
+    <div class="cabeza columnas__fija aparece">
+      <h2 id="que-hacemos">Qué hace el agente de IA por tu equipo de ventas</h2>
+      {% include tema/pantalla.html tipo="plan" %}
+    </div>
+    <div class="pila aparece">
+      <p>Muchos negocios pierden clientes porque contestan tarde. Quien escribe a las 10 de la noche y no recibe respuesta, al día siguiente ya le compró a otro.</p>
+      <p>El agente responde precios, horarios y preguntas frecuentes, hace las preguntas que tu equipo haría para saber si el prospecto califica, y agenda la cita o pasa la conversación a una persona.</p>
+      <p>Va conectado a un CRM para que veas cada conversación y no se pierda ningún prospecto.</p>
+    </div>
+  </div>
+</section>
+
+<section class="banda banda--plata" aria-labelledby="incluye">
+  <div class="ancho columnas">
+    <div class="cabeza columnas__fija aparece">
+      <h2 id="incluye">Qué incluye el servicio</h2>
+      <p>Lo que el equipo hace por tu negocio, con lo que recibes cada mes o al entregar.</p>
+    </div>
+    <div class="srv__lista">
+      {%- for f in page.incluye %}
+      <div class="srv__item aparece"><span class="srv__n">0{{ forloop.index }}</span><h3>{{ f.titulo }}</h3><div class="srv__panel"><p>{{ f.texto }}</p></div></div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{% include tema/pasos.html id="proceso" titulo="Cómo trabajamos, paso a paso" intro="Cuatro pasos claros desde el primer mensaje." pasos=page.proceso %}
+
+{% include tema/dif.html id="cifras" titulo="Un solo equipo responsable de tus resultados" items=page.cifras boton="Cotizar por WhatsApp" mensaje=page.wa_mensaje ubicacion="cifras-ia" garantia="Tus cuentas quedan a tu nombre desde el primer día." %}
+
+{% include tema/faq.html id="preguntas" titulo="Preguntas frecuentes" %}
+
+{% include tema/srv.html id="otros" clase="banda--plata" titulo="Otros servicios de Since México" items=page.otros %}
+
+{% include tema/cierre.html titulo="Cotiza con Since México" texto="Cuéntanos cuántos mensajes recibes al mes y qué preguntas se repiten, y te decimos cómo trabajaría tu agente." boton="Escribir por WhatsApp" mensaje=page.wa_mensaje ubicacion="cierre-ia" garantia="Tus cuentas quedan a tu nombre desde el primer día." sello=true %}

@@ -1,0 +1,248 @@
+<!-- _includes/blog-post-card.html -->
+<article class="blog-post-card" itemscope itemtype="http://schema.org/BlogPosting">
+  <meta itemprop="author" content="{{ include.post.author | default: 'Sebastián Rincón' }}">
+  <meta itemprop="datePublished" content="{{ include.post.date | date_to_xmlschema }}">
+  
+  {% if include.post.jpg %}
+  <div class="post-thumbnail">
+    <img src="{{ include.post.jpg | relative_url }}" 
+         alt="{{ include.post.title }}"
+         title="{{ include.post.title }}" 
+         itemprop="image"
+         loading="lazy" 
+         width="300" 
+         height="200">
+    
+    <div class="post-category-badge">
+      {{ include.post.category | replace: '-', ' ' | capitalize }}
+    </div>
+  </div>
+  {% endif %}
+  
+  <div class="post-card-content">
+    <div class="post-meta">
+      <time datetime="{{ include.post.date | date_to_xmlschema }}" itemprop="datePublished">
+        {{ include.post.date | date: "%d %b %Y" }}
+      </time>
+      <span class="reading-time">
+        {{ include.post.content | number_of_words | divided_by: 200 | append: ' min' }}
+      </span>
+    </div>
+    
+    <h3 itemprop="headline">
+      <a href="{{ include.post.url | relative_url }}" itemprop="url">
+        {{ include.post.title }}
+      </a>
+    </h3>
+    
+    <p itemprop="description">
+      {{ include.post.description | default: include.post.excerpt | strip_html | truncate: 120 }}
+    </p>
+    
+    <div class="post-footer">
+      <div class="author-info">
+        <img src="{{ '/img/sebastian-rincon-since.avif' | relative_url }}" 
+             alt="{{ include.post.author | default: 'Sebastián Rincón' }}"
+             title="{{ include.post.author | default: 'Sebastián Rincón' }}" 
+             width="32" 
+             height="32">
+        <span itemprop="author">{{ include.post.author | default: "Sebastián Rincón" }}</span>
+      </div>
+      
+      <a href="{{ include.post.url | relative_url }}" class="read-more-link">
+        Leer: {{ include.post.title | truncate: 60 }} →
+      </a>
+    </div>
+  </div>
+</article>
+
+<!-- _includes/blog-category-slider.html -->
+<section class="category-slider-section" data-category="{{ include.category }}">
+  <div class="category-header">
+    <h3>{{ include.title }}</h3>
+    <p>{{ include.description }}</p>
+  </div>
+  
+  <div class="slider-container">
+    <button class="slider-nav prev" aria-label="Artículo anterior" type="button">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+      </svg>
+    </button>
+    
+    <div class="posts-slider" data-slider="{{ include.category }}">
+      {% assign category_posts = site.posts | where: "category", include.category | limit: 8 %}
+      {% for post in category_posts %}
+        {% include blog-post-card.html post=post %}
+      {% endfor %}
+    </div>
+    
+    <button class="slider-nav next" aria-label="Siguiente artículo" type="button">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/>
+      </svg>
+    </button>
+  </div>
+  
+  <!-- CTA específico por categoría -->
+  <div class="category-specific-cta">
+    {% case include.category %}
+      {% when "estrategias-marketing" %}
+        <div class="cta-content">
+          <h4>¿Necesitas implementar estas estrategias?</h4>
+          <p>Deja que los expertos las ejecuten mientras tú te enfocas en dirigir tu empresa.</p>
+          <a href="{{ '/servicios/administracion-redes-sociales/' | relative_url }}" class="cta-btn">
+            Ver servicios de marketing
+          </a>
+        </div>
+      {% when "casos-estudio" %}
+        <div class="cta-content">
+          <h4>¿Quieres resultados como estos?</h4>
+          <p>Aplica la misma metodología que usamos con nuestros clientes más exitosos.</p>
+          <a href="{{ '/casos-exito-latinoamerica/' | relative_url }}" class="cta-btn">
+            Ver más casos de éxito
+          </a>
+        </div>
+      {% when "herramientas-profesionales" %}
+        <div class="cta-content">
+          <h4>¿Cansado de evaluar herramientas?</h4>
+          <p>Nosotros ya dominamos las mejores. Te implementamos solo lo que funciona.</p>
+          <a href="{{ '/servicios/campanas-ads-y-embudos-de-venta/' | relative_url }}" class="cta-btn">
+            Ver implementación profesional
+          </a>
+        </div>
+      {% when "optimizacion-resultados" %}
+        <div class="cta-content">
+          <h4>¿Necesitas optimizar urgentemente?</h4>
+          <p>Análisis profesional de tu situación actual y plan de acción inmediato.</p>
+          <a href="{{ '/contacto/' | relative_url }}" class="cta-btn">
+            Solicitar consultoría
+          </a>
+        </div>
+    {% endcase %}
+  </div>
+</section>
+
+<!-- _includes/blog-breadcrumbs.html -->
+<nav class="breadcrumbs" aria-label="Navegación">
+  <ol itemscope itemtype="http://schema.org/BreadcrumbList">
+    <li itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+      <a href="{{ '/' | relative_url }}" itemprop="item">
+        <span itemprop="name">Inicio</span>
+      </a>
+      <meta itemprop="position" content="1" />
+    </li>
+    
+    {% if page.layout == 'post' %}
+    <li itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+      <a href="{{ '/blog/' | relative_url }}" itemprop="item">
+        <span itemprop="name">Blog</span>
+      </a>
+      <meta itemprop="position" content="2" />
+    </li>
+    
+    {% if page.category %}
+    <li itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+      <a href="{{ '/blog/' | relative_url }}#{{ page.category }}" itemprop="item">
+        <span itemprop="name">{{ page.category | replace: '-', ' ' | capitalize }}</span>
+      </a>
+      <meta itemprop="position" content="3" />
+    </li>
+    
+    <li itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+      <span itemprop="name">{{ page.title }}</span>
+      <meta itemprop="position" content="4" />
+    </li>
+    {% else %}
+    <li itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+      <span itemprop="name">{{ page.title }}</span>
+      <meta itemprop="position" content="3" />
+    </li>
+    {% endif %}
+    
+    {% else %}
+    <li itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+      <span itemprop="name">{{ page.title | default: "Blog" }}</span>
+      <meta itemprop="position" content="2" />
+    </li>
+    {% endif %}
+  </ol>
+</nav>
+
+<style>
+.breadcrumbs {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--grey-1);
+  margin-bottom: 2rem;
+}
+
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.9rem;
+}
+
+.breadcrumbs li {
+  display: flex;
+  align-items: center;
+}
+
+.breadcrumbs li:not(:last-child)::after {
+  content: "→";
+  margin: 0 0.5rem;
+  color: var(--text-grey);
+}
+
+.breadcrumbs a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.breadcrumbs a:hover {
+  color: var(--color-secondary);
+  text-decoration: underline;
+}
+
+.breadcrumbs span {
+  color: var(--text-grey-dark);
+}
+</style>
+
+<!-- _includes/blog-related-posts.html -->
+<section class="wrapper">
+  <div class="text_center">
+    <h2>Más artículos de marketing digital</h2>
+  </div>
+  
+  {% assign related_posts = site.posts | where: "category", page.category | where_exp: "post", "post.url != page.url" | limit: 3 %}
+  
+  {% if related_posts.size == 0 %}
+    {% assign related_posts = site.posts | where_exp: "post", "post.url != page.url" | limit: 3 %}
+  {% endif %}
+  
+  <div class="three_columns">
+    {% for post in related_posts %}
+    <div>
+      {% if post.jpg %}
+      <img src="{{ post.jpg | relative_url }}" alt="{{ post.title }}" title="{{ post.title }}" loading="lazy">
+      {% endif %}
+      
+      <h4><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h4>
+      <p>{{ post.description | default: post.excerpt | strip_html | truncate: 100 }}</p>
+      
+      <small>{{ post.category | replace: '-', ' ' | capitalize }}</small>
+      <small>{{ post.date | date: "%d %b %Y" }}</small>
+    </div>
+    {% endfor %}
+  </div>
+  
+  <div class="text_center">
+    <p>¿Te gustaría que implementáramos estas estrategias en tu empresa?</p>
+    <a href="{{ '/contacto/' | relative_url }}">Hablemos de tu proyecto</a>
+  </div>
+</section>

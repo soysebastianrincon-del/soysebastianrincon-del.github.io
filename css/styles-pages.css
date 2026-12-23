@@ -1,0 +1,18 @@
+---
+layout: compress
+---
+{%- comment -%} CSS de Colombia anterior al tema (2026-12-15): va dentro de la capa compat.viejo para que el tema y su capa compat.tema ganen. {%- endcomment -%}
+@layer compat.viejo {
+{% include css/universal.css %}
+{% include css/widgets.css %}
+{% include css/pages.css %}
+{% include css/slider.css %}
+{% include css/testimonios.css %}
+{% include css/queries.css %}
+{% include css/footer.css %}
+{% include css/buscador.css %}
+}
+{%- comment -%} Ajustes de Colombia sobre la piel del tema (capa compat.sitio, la última de compat). {%- endcomment -%}
+@layer compat.sitio {
+{% include css/ajustes-tema.css %}
+}

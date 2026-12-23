@@ -1,0 +1,45 @@
+---
+layout: default
+---
+
+<section class="bg-blog ">
+  <div class="wrapper flow">
+
+    <div class="card-content">
+      <img src="{{ 'img/contacto-since.avif' | relative_url }}" alt="Equipo de trabajo" title="Equipo de trabajo" class="team-img" width="1320"
+        height="440">
+    </div>
+    <div class="two_columns">
+      <div>
+        <p class="h3 text-black">{{ page.h1 }}</p>
+        <p>{{ page.excerpt }}</p>
+      </div>
+      <div>
+        {% include button-secondary.html text= "leer más" %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrapper text-center highlighted-title">
+  <h2>Artículos en la categoría {{ page.category | replace: '-', ' ' | capitalize }}</h2>
+  <div class="center">
+    {% include button.html text= "Clic y empecemos" %}
+  </div>
+</section>
+
+<section class="categories-container wrapper {{ include.css_class }}">
+    <div class="three_columns">
+      {% for post in site.posts %}
+        {% if post.category == page.category %}
+        <div class="digital-item" style="background-image: url('{{ post.hero | replace: '.avif', '-768.avif' | relative_url }}');">
+          <div class="excerpt-overlay">
+            <h3 class="h4">{{ post.title }}</h3>
+            <!-- <p>{{ post.excerpt | strip_html | truncate: 150 }}</p> -->
+            <a href="{{ post.url | relative_url }}" class="btn-glitch-fill">Clic para leer más</a>
+          </div>
+        </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+</section>

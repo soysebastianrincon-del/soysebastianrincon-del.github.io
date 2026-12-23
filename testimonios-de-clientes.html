@@ -1,0 +1,63 @@
+---
+layout: general
+tema: componentes
+css: [portada, testimonios, equipo]
+title: Opiniones y testimonios de clientes | Agencia Since
+description: "Opiniones de clientes de Since: 5,0 en Google con 8 reseñas de 5 estrellas y dos testimonios en video. Agencia de marketing digital en Bogotá desde 2018."
+last_modified_at: 2026-12-16
+hero: /img/garantias-since-colombia.avif
+jpg: /img/garantias-since-colombia-1440.jpg
+alt: "Testimonios de clientes de Since Agencia de Marketing Digital"
+excerpt: "Experiencias reales de empresarios que confiaron en nosotros"
+nombrados:
+  - { nombre: Sebastián Rincón, cargo: CEO, foto: /img/equipo-sebastian-rincon.avif, alt: "Sebastián Rincón, CEO de Since, agencia de marketing digital en Bogotá", title: "Sebastián Rincón, CEO de Since" }
+  - { nombre: Laura Torres, cargo: Trafficker digital, foto: /img/equipo-laura-torres.avif, alt: "Laura Torres, trafficker digital de las campañas de Google Ads y Meta Ads de Since", title: "Laura Torres, trafficker digital" }
+  - { nombre: Natalia Valbuena, cargo: Coordinadora administrativa y de operaciones, foto: /img/equipo-natalia-valbuena-2026.avif, alt: "Natalia Valbuena, coordinadora de operaciones de la agencia Since", title: "Natalia Valbuena, coordinadora de operaciones" }
+  - { nombre: Michael Tilaguy, cargo: Especialista en automatización e IA (Leadsy), foto: /img/michael-tilaguy-entrenador-ia.avif, alt: "Michael Tilaguy, especialista en automatización e IA de Since", title: "Michael Tilaguy, automatización e IA" }
+testimonios:
+  - { cita: "Son organizados, escuchan mis ideas y las llevan a la práctica. Y cuando algo se complica, sé que puedo contar con Sebastián para encontrar una solución. ¡Gracias a Sebastián, Laura, Natalia, Michael y a todo el equipo!", nombre: "Steffanny Camargo", rol: "Camargo & Fonseca", url: "https://maps.app.goo.gl/y7A1qtRuJ1dyhNcQ9" }
+  - { cita: "Desde que comenzamos a trabajar juntos, he visto resultados muy positivos en el posicionamiento y crecimiento de mi consultorio… He notado resultados reales en el crecimiento de mi agenda y en la llegada de nuevos pacientes…", nombre: "Laura Alejandra Perez", url: "https://maps.app.goo.gl/ETt29LiwK3GaAwJu8" }
+  - { cita: "Ellos han llevado mi negocio a otro nivel , facturación subió un 35 % ya llevo 2 años trabajando con ellos y seguro que serán más, gracias:)", nombre: "Belleza Vital", url: "https://maps.app.goo.gl/c9bYuYvv9y6AeMxy8" }
+  - { cita: "Destaco especialmente el acompañamiento constante, la asesoría y la atención tan personalizada que brindan. Algo que realmente los diferencia de otras agencias es que su interés se siente genuino.", nombre: "Pastelería Dulcíta", url: "https://maps.app.goo.gl/S4Ju89ratZcPpjBz8" }
+  - { cita: "Lo que más puedo destacar de Since es su calidez humana y el ecosistema de trabajo que se hace sentir como estar en familia, su disposición y profesionalismo se destacan en cada reunión semanal buscando acomodarse a las necesidades de tu negocio. 100% recomendados", nombre: "Carlos Alberto Mazo Velez", url: "https://maps.app.goo.gl/zbZqaGTM1jmAhuhp7" }
+  - { cita: "Llevo trabajando con la agencia varios años, me ha gustado la metodología de trabajo, el enfoque y me parece que se estan actualizando constantemente con las tendencias del mercado.", nombre: "Juan Escobar", url: "https://maps.app.goo.gl/nu7chvQWueYjoW1t5" }
+  - { cita: "Excelente agencia marketing. Se destacan por su profesionalismo, compromiso, creatividad y calidad en el trabajo. Cuenta con un equipo muy competente, que entiende las necesidades del cliente y ofrece resultados con una excelente atención. Super recomendado!!!", nombre: "AMADA 2025", url: "https://maps.app.goo.gl/b1gxc5Xo2p9HFUrQ7" }
+  - { cita: "Excelentes! Empáticos y eficaces!", nombre: "Tatiana Leal", url: "https://maps.app.goo.gl/ZZebs9K82pVvA3wE6" }
+cifras:
+  - { valor: "5,0", pieza: personas, texto: "de calificación en Google, con 8 opiniones de clientes y todas de 5 estrellas (diciembre de 2026)." }
+  - { valor: "2018", pieza: anios, texto: "es el año en que Since empezó a trabajar como agencia de marketing digital en Bogotá." }
+  - { valor: "+100", pieza: matriz, texto: "empresas atendidas entre Colombia y los demás países donde trabaja Since." }
+canonical: https://agenciasincemarketing.com/testimonios-de-clientes/
+---
+
+{% include tema/hero.html h1="Testimonios de clientes de Since Marketing:" h1_marca="5,0 en Google" texto="Ocho clientes calificaron a Since con 5 estrellas en Google y dos más lo cuentan en video. Aquí están sus palabras, cada una con el enlace a la opinión completa, para que decidas con información de primera mano." boton="Cotizar por WhatsApp" mensaje="Hola, leí las opiniones de clientes de Since y quiero cotizar para mi empresa." ubicacion="hero" garantia="Las cuentas y los accesos quedan a tu nombre desde el primer día." secundario="Leer las opiniones" secundario_url="#opiniones" secundario_ubicacion="hero-testimonios-opiniones" personas=page.nombrados pie_foto="Sebastián, Laura, Natalia y Michael: el equipo que nombra una de las opiniones de Google." %}
+
+{%- capture tes_pie %}Opiniones copiadas de la ficha de Google de Since en diciembre de 2026; los puntos suspensivos marcan un corte. <a href="https://www.google.com/maps?cid=432875832094201644" target="_blank" rel="noopener" title="Opiniones de Since en Google Maps">Ver todas en Google Maps ↗</a>{% endcapture %}
+{% include tema/testimonios.html id="opiniones" titulo="Opiniones de clientes de Since en Google y en video" intro="Una dermatóloga y una academia de ballet cuentan en video qué cambió en su negocio. De las 8 opiniones de Google va el texto sin cambiar una palabra; el enlace de cada tarjeta abre la opinión completa." videos=true items=page.testimonios pie=tes_pie %}
+
+{% include tema/dif.html id="cifras" titulo="Since en números: 5,0 en Google, agencia desde 2018 y más de 100 empresas atendidas" items=page.cifras boton="Hablar con el equipo" mensaje="Hola, vi las cifras y las opiniones de Since y quiero cotizar un servicio para mi empresa." ubicacion="cifras-testimonios" garantia="Las cuentas y los accesos quedan a tu nombre desde el primer día." %}
+
+<section class="banda" aria-labelledby="promesas">
+  <div class="ancho columnas">
+    <div class="cabeza columnas__fija aparece">
+      <h2 id="promesas">Cuentas a tu nombre y un reporte cada mes: lo que Since sí promete</h2>
+      <p>Varias de las opiniones de arriba son de clientes que llevan dos años o más con Since, porque el trabajo se puede medir cada mes.</p>
+    </div>
+    <div class="pila aparece">
+      <div class="pila">
+        <h3>Cuentas publicitarias, perfiles y dominio a nombre de tu empresa</h3>
+        <p>La cuenta de Google Ads o Meta, los perfiles de redes, el dominio y el hosting de la web quedan a tu nombre, y la inversión en anuncios se paga directo a cada plataforma. Si un día cambias de agencia, todo sigue siendo tuyo.</p>
+      </div>
+      <div class="pila">
+        <h3>Un reporte cada mes con lo que se hizo y qué número se movió</h3>
+        <p>Cada mes recibes un reporte en palabras claras: qué se publicó o se pautó, por qué y qué pasó con los mensajes, las citas o las ventas. En la <a href="{{ '/servicios/administracion-redes-sociales/' | relative_url }}" title="Administración de redes sociales en Colombia">administración de redes sociales</a> hay además reuniones cada quince días o cada semana, según el plan.</p>
+      </div>
+      <div class="pila">
+        <h3>Sin resultados garantizados ni primer lugar asegurado en Google</h3>
+        <p>Ninguna agencia puede garantizar ventas ni el primer puesto en Google. Since promete el plan, el trabajo y la forma de medirlo, y lo revisa contigo con las cifras de tu negocio. Los casos con resultados están en <a href="{{ '/casos-exito-latinoamerica/' | relative_url }}" title="Casos de éxito de Since Marketing en Latinoamérica">casos de éxito en Latinoamérica</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% include tema/cierre.html titulo="Cotiza con la agencia de marketing que tiene 5,0 en Google" texto="Cuéntanos qué vende tu empresa y qué número quieres mover este trimestre. Te respondemos por WhatsApp con el servicio que conviene y su valor en pesos colombianos." boton="Cotizar por WhatsApp" mensaje="Hola, leí los testimonios de clientes de Since y quiero cotizar para mi empresa." ubicacion="cierre-testimonios" garantia="Las cuentas y los accesos quedan a tu nombre desde el primer día." sello=true %}

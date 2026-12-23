@@ -1,0 +1,103 @@
+<!-- _includes/testimonios-video.html -->
+<!-- Seccion de testimonios en video (reels verticales 9:16). Los datos salen de
+     _data/testimonios_video.yml, asi la home y /testimonios-de-clientes/ comparten una sola fuente.
+     Parametros:
+       heading  (obligatorio) H2 de la seccion. Usa un H2 distinto en cada pagina.
+       copy     (opcional)    parrafo bajo el H2.
+       eyebrow  (opcional)    etiqueta pequena sobre el H2. Por defecto "Testimonios en video".
+       cta_text / cta_href (opcional) boton al final (button.html; sin href va a WhatsApp).
+     Solo HTML + CSS: <video controls preload="none" poster="...">. El navegador pinta el poster
+     (AVIF liviano) y el MP4 no se descarga hasta que el usuario pulsa play; no hay JavaScript.
+     Requiere `testimonios_video: true` en el front matter para que styles.html cargue
+     css/testimonios-video.css. -->
+<section class="testimonios-video wrapper" aria-labelledby="testimonios-video-titulo">
+  <header class="testimonios-video-intro highlighted-title text_center">
+    <span class="testimonios-video-eyebrow">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+      {{ include.eyebrow | default: "Testimonios en video" }}
+    </span>
+    <h2 id="testimonios-video-titulo">{{ include.heading }}</h2>
+    {% if include.copy %}<p>{{ include.copy }}</p>{% endif %}
+  </header>
+
+  <div class="testimonios-video-grid">
+    {% for v in site.data.testimonios_video %}
+    {% assign nombre_limpio = v.nombre | remove: "Dra. " | remove: "Dr. " %}
+    {% assign partes = nombre_limpio | split: " " %}
+    {% assign iniciales = partes | first | slice: 0, 1 %}
+    {% if partes.size > 1 %}{% assign iniciales = iniciales | append: partes[1] | slice: 0, 2 %}{% endif %}
+    <article class="video-testimonio{% if forloop.first %} video-testimonio--destacado{% endif %}">
+      <div class="video-testimonio-media">
+        <video class="video-testimonio-player" controls preload="none" playsinline width="720" height="1280" poster="{{ v.poster_480 | relative_url }}" title="{{ v.titulo }}" aria-label="Testimonio en video de {{ v.nombre }} ({{ v.duracion_texto }})">
+          <source src="{{ v.video | relative_url }}" type="video/mp4">
+          Tu navegador no puede reproducir este video. <a href="{{ v.video | relative_url }}" title="{{ v.titulo }}">Descárgalo aquí</a>.
+        </video>
+        <span class="video-testimonio-duracion" aria-hidden="true">{{ v.duracion_texto }}</span>
+      </div>
+
+      <div class="video-testimonio-contenido">
+        <span class="video-testimonio-comillas" aria-hidden="true">
+          <svg viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9.5 0C4.25 2.6 0 8.1 0 14.1C0 19.4 3.3 23.2 7.7 23.2C11.6 23.2 14.5 20.1 14.5 16.4C14.5 12.8 12 10.1 8.7 10.1C7.9 10.1 7.2 10.2 6.6 10.5C7.3 6.9 10.2 3.4 13.6 1.6L9.5 0Z" fill="currentColor"/>
+            <path d="M27 0C21.75 2.6 17.5 8.1 17.5 14.1C17.5 19.4 20.8 23.2 25.2 23.2C29.1 23.2 32 20.1 32 16.4C32 12.8 29.5 10.1 26.2 10.1C25.4 10.1 24.7 10.2 24.1 10.5C24.8 6.9 27.7 3.4 31.1 1.6L27 0Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <blockquote class="video-testimonio-cita">
+          <p>{{ v.cita }}</p>
+        </blockquote>
+        <footer class="video-testimonio-autor">
+          <span class="video-testimonio-monograma" aria-hidden="true">{{ iniciales }}</span>
+          <div class="video-testimonio-datos">
+            <strong>{{ v.nombre }}</strong>
+            <span>{{ v.rol }}</span>
+          </div>
+          <span class="video-testimonio-estrellas" aria-hidden="true">★★★★★</span>
+        </footer>
+        {% if v.relacion %}<p class="video-testimonio-relacion">{{ v.relacion }}</p>{% endif %}
+        <details class="video-testimonio-transcripcion">
+          <summary>Leer la transcripción</summary>
+          <div class="video-testimonio-transcripcion-texto">
+            {% for linea in v.transcripcion %}
+            <p>{% if linea.quien %}<strong>{{ linea.quien }}:</strong> {% endif %}{{ linea.texto }}</p>
+            {% endfor %}
+          </div>
+        </details>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+
+  {% if include.cta_text %}
+  <div class="testimonios-video-cta text_center">
+    {% include button.html text=include.cta_text href=include.cta_href %}
+  </div>
+  {% endif %}
+</section>
+
+{% for v in site.data.testimonios_video %}
+{% capture transcripcion_plana %}{% for linea in v.transcripcion %}{{ linea.texto }} {% endfor %}{% endcapture %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": {{ v.titulo | jsonify }},
+  "description": {{ v.descripcion | jsonify }},
+  "thumbnailUrl": [{{ v.poster_jpg | absolute_url | jsonify }}],
+  "uploadDate": {{ v.fecha | jsonify }},
+  "duration": {{ v.duracion | jsonify }},
+  "contentUrl": {{ v.video | absolute_url | jsonify }},
+  "inLanguage": "es",
+  "transcript": {{ transcripcion_plana | strip | jsonify }},
+  "publisher": {
+    "@type": "Organization",
+    "name": {{ site.title | jsonify }},
+    "url": {{ site.url | jsonify }},
+    "logo": {
+      "@type": "ImageObject",
+      "url": {{ site.logo | absolute_url | jsonify }}
+    }
+  }
+}
+</script>
+{% endfor %}
+

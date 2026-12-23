@@ -1,0 +1,13 @@
+{%- comment -%}
+  Texto sin codificar del mensaje prellenado de WhatsApp. Es el mismo que arma
+  _layouts/default.html para data-wa-message: el h1 de la página (o su título) entre
+  paréntesis; en la portada va sin asunto. Lo usan button.html y enlace-contacto.html
+  cuando el enlace no trae mensaje propio, para que ningún wa.me salga sin ?text=.
+{%- endcomment -%}
+{%- capture _wam_asunto -%}
+  {%- unless page.url == '/' or page.url == '/index.html' -%}
+    {{ page.h1 | default: page.title }}
+  {%- endunless -%}
+{%- endcapture -%}
+{%- assign _wam_asunto = _wam_asunto | strip -%}
+Hola, quiero información sobre sus servicios de marketing digital{% if _wam_asunto != '' %} ({{ _wam_asunto }}){% endif %}

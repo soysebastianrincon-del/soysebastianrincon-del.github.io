@@ -1,0 +1,130 @@
+---
+layout: general
+tema: componentes
+css:
+- portada
+- secciones
+title: Contacto | Since Marketing México
+description: 'Contacta a Since México por WhatsApp o correo y cotiza marketing digital para tu negocio: redes sociales, anuncios, SEO, páginas web y branding.'
+hero: /img/since-contacto.avif
+jpg: /img/since-contacto-1440.jpg
+alt: Equipo de Since listo para platicar de tu negocio
+h1: 'Contacto de Since México: cotiza tu plan de marketing digital'
+excerpt: Un mensaje basta para empezar. Sin presión y con una propuesta clara en pesos mexicanos.
+button: true
+canonical: https://agenciasincemarketing.mx/contacto/
+sitemap:
+  changefreq: monthly
+  priority: 0.8
+date: 2026-12-18
+last_modified_at: 2026-12-18
+equipo:
+- nombre: Sebastián Rincón
+  cargo: CEO
+  foto: /img/equipo-sebastian-rincon.avif
+  alt: Sebastián Rincón, CEO de Since
+  title: Sebastián Rincón, CEO de Since
+- nombre: Estefanía Guerrero
+  cargo: Cofundadora
+  foto: /img/equipo-estefania-guerrero.avif
+  alt: Estefanía Guerrero, cofundadora de Since
+  title: Estefanía Guerrero, cofundadora de Since
+- nombre: Katherine Guarín
+  cargo: Ejecutiva comercial
+  foto: /img/katerine-guarin-lider-comercial.avif
+  alt: Katherine Guarín, ejecutiva comercial de Since
+  title: Katherine Guarín, ejecutiva comercial
+- nombre: Albany Duarte
+  cargo: Ejecutiva comercial
+  foto: /img/equipo-albany-duarte.avif
+  alt: Albany Duarte, ejecutiva comercial de Since
+  title: Albany Duarte, ejecutiva comercial
+- nombre: Natalia Valbuena
+  cargo: Coordinadora administrativa y de operaciones
+  foto: /img/equipo-natalia-valbuena-2026.avif
+  alt: Natalia Valbuena, coordinadora de operaciones de Since
+  title: Natalia Valbuena, coordinadora de operaciones
+pasos:
+- titulo: Nos mandas un WhatsApp
+  texto: 'Dinos qué vende tu negocio, en qué ciudad de México estás y qué quieres mejorar: más mensajes, más ventas o aparecer en Google.'
+- titulo: Te hacemos unas preguntas
+  texto: Cuánto inviertes hoy en publicidad, qué servicios ya tienes con otro proveedor y qué número quieres mover. Todo en el mismo chat.
+- titulo: Revisamos tu caso
+  texto: Vemos tus redes, tu sitio y a tu competencia. Si Since no es la agencia indicada para lo que necesitas, te lo decimos.
+- titulo: Recibes una propuesta en pesos mexicanos
+  texto: Qué servicio te conviene, qué incluye y cuánto cuesta. La inversión en anuncios va aparte y se paga directo a cada plataforma.
+cifras:
+- valor: '2018'
+  pieza: anios
+  texto: año en que Since empezó a trabajar como agencia de marketing digital.
+- valor: '+100'
+  pieza: matriz
+  texto: empresas atendidas.
+- valor: '6'
+  pieza: equipo
+  texto: 'servicios con un mismo equipo: redes, anuncios, SEO, web, branding y agente de IA.'
+faq:
+- pregunta: ¿Cuánto cuesta contratar a Since en México?
+  respuesta: El manejo de redes sociales empieza en $9,500 MXN + IVA al mes y la gestión de anuncios en $5,900 MXN + IVA al mes. El SEO, las páginas web, el branding y el agente de IA se cotizan según tu proyecto, con propuesta por escrito en pesos mexicanos.
+- pregunta: ¿Tienen oficina para visitarlos?
+  respuesta: Trabajamos con negocios de todo México por videollamada y WhatsApp. Escríbenos y agendamos la primera reunión en el horario que te acomode.
+- pregunta: ¿Qué información conviene tener antes de escribir?
+  respuesta: Qué vendes, en qué ciudad, cuánto inviertes hoy en publicidad si ya lo haces y el enlace a tu sitio o a tus redes. Con eso la cotización sale más rápido.
+- pregunta: ¿Atienden negocios de Colombia o Ecuador desde este sitio?
+  respuesta: No. Este es el sitio de Since en México. Colombia y Ecuador tienen sus propios sitios, con precios en su moneda.
+---
+{% include tema/hero.html h1="Contacto de Since México:" h1_marca="cotiza tu plan de marketing digital" texto="Mándanos un WhatsApp con lo que vende tu negocio y lo que quieres mejorar. Te respondemos con preguntas concretas y después con una propuesta en pesos mexicanos." boton="Cotizar por WhatsApp" mensaje="Hola, vengo de la página de contacto de Since México y quiero cotizar marketing digital para mi negocio." ubicacion="hero" garantia="Tus cuentas quedan a tu nombre. Precios en pesos mexicanos." personas=page.equipo pie_foto="Dirección, equipo comercial y operación de Since." %}
+
+<section class="banda banda--plata" id="canales" aria-labelledby="canales-t">
+  <div class="ancho pila">
+    <div class="cabeza aparece">
+      <h2 id="canales-t">Escríbenos por WhatsApp o por correo</h2>
+      <p>Los dos caminos llegan al mismo equipo. WhatsApp es el más rápido.</p>
+    </div>
+    <div class="canales">
+      <article class="cas__tarjeta canal canal--wa aparece">
+        <p class="cas__etiqueta">Cotizar y agendar</p>
+        <h3>WhatsApp de Since México</h3>
+        <div class="chat" aria-hidden="true">
+          <p class="chat__yo">Hola, vengo de su página y quiero platicar de mi negocio</p>
+          <p class="chat__yo">Giro: consultorio dental · Ciudad: Monterrey · Me interesa: anuncios y SEO</p>
+          <p class="chat__escribe"><i></i><i></i><i></i></p>
+        </div>
+        <p>Para cotizar, preguntar precios y agendar la primera reunión sin formularios. Cuéntanos tu giro, tu ciudad y qué te interesa.</p>
+        {% include tema/boton-cta.html texto="Escribir por WhatsApp" ubicacion="contacto-whatsapp" mensaje="Hola, vengo de la página de contacto de Since México y quiero platicar de mi negocio." %}
+        <p class="nota">WhatsApp {{ site.telefono_visible }}</p>
+      </article>
+      <article class="cas__tarjeta canal aparece">
+        <p class="cas__etiqueta">Brief y archivos</p>
+        <h3>Correo de la agencia</h3>
+        {% capture enlace_texto %}{{ site.email | replace: '@', '@<wbr>' }}{% endcapture %}{% include enlace-contacto.html tipo="mailto" location="contacto-correo" class="canal__dato canal__dato--correo" texto=enlace_texto %}
+        <p>Para mandar la presentación de tu empresa, el brief de tu marca o accesos durante la propuesta.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+{% include tema/pasos.html id="despues" despues=true pasos=page.pasos titulo="Qué pasa después de escribirnos" intro="Cuatro pasos entre tu primer mensaje y la propuesta, sin presión de cierre." %}
+
+<section class="banda" aria-labelledby="servicios-t">
+  <div class="ancho columnas">
+    <div class="cabeza columnas__fija aparece">
+      <h2 id="servicios-t">Servicios que puedes cotizar</h2>
+      <p>Dinos cuál es tu mayor problema y te recomendamos por dónde empezar.</p>
+    </div>
+    <div class="srv__lista">
+      <div class="srv__item aparece"><span class="srv__n">01</span><h3>Manejo de redes sociales</h3><div class="srv__panel"><p>Desde $9,500 MXN + IVA al mes. Detalle en el <a href="{{ '/servicios/administracion-redes-sociales/' | relative_url }}" title="Manejo de redes sociales en México">manejo de redes sociales</a>.</p></div></div>
+      <div class="srv__item aparece"><span class="srv__n">02</span><h3>Google Ads, Meta Ads y LinkedIn Ads</h3><div class="srv__panel"><p>Desde $5,900 MXN + IVA al mes, con embudo hasta WhatsApp. Ver <a href="{{ '/servicios/campanas-ads-y-embudos-de-venta/' | relative_url }}" title="Campañas de Google Ads y Meta Ads en México">campañas de anuncios</a>.</p></div></div>
+      <div class="srv__item aparece"><span class="srv__n">03</span><h3>Posicionamiento SEO</h3><div class="srv__panel"><p>Aparecer en Google y en Google Maps. Ver <a href="{{ '/servicios/posicionamiento-web-seo/' | relative_url }}" title="Agencia SEO en México">posicionamiento SEO</a>.</p></div></div>
+      <div class="srv__item aparece"><span class="srv__n">04</span><h3>Páginas web y tiendas Shopify</h3><div class="srv__panel"><p>Sitios rápidos y tiendas en línea. Ver <a href="{{ '/servicios/creacion-paginas-web/' | relative_url }}" title="Diseño de páginas web en México">diseño de páginas web</a>.</p></div></div>
+      <div class="srv__item aparece"><span class="srv__n">05</span><h3>Branding</h3><div class="srv__panel"><p>Logo, colores y manual de marca. Ver <a href="{{ '/servicios/branding/' | relative_url }}" title="Branding en México">branding</a>.</p></div></div>
+      <div class="srv__item aparece"><span class="srv__n">06</span><h3>Agente de IA para WhatsApp</h3><div class="srv__panel"><p>Respuestas y citas a cualquier hora. Ver <a href="{{ '/servicios/agente-ia-ventas/' | relative_url }}" title="Agente de IA para ventas por WhatsApp">agente de IA</a>.</p></div></div>
+    </div>
+  </div>
+</section>
+
+{% include tema/dif.html id="cifras" titulo="Marketing digital desde 2018, con un solo equipo" items=page.cifras boton="Cotizar por WhatsApp" mensaje="Hola, quiero cotizar marketing digital con Since México." ubicacion="cifras-contacto" garantia="Tus cuentas quedan a tu nombre desde el primer día." %}
+
+{% include tema/faq.html id="preguntas" clase="banda--plata" titulo="Preguntas antes de escribirnos" %}
+
+{% include tema/cierre.html titulo="¿Listo para que tu marketing se mida en ventas?" texto="Cuéntanos qué vendes y en la primera conversación revisamos por dónde conviene empezar." boton="Escribir por WhatsApp" mensaje="Hola, quiero agendar una conversación con Since México." ubicacion="contacto-cierre" garantia="Tus cuentas quedan a tu nombre. Precios en pesos mexicanos." sello=true %}

@@ -1,0 +1,12 @@
+/* TEAM */
+Director: Sebastián Rincón
+Specialists: Experts in Social Media Management, Web Design, SEO, Digital Advertising
+
+/* SITE */
+Last update: 2026-12-18
+Standards: HTML5, CSS3
+Components: Jekyll
+Software: Jekyll
+
+/* THANKS */
+To our 100+ clients and partners in every country where Since works.

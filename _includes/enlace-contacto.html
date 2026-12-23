@@ -1,0 +1,22 @@
+{%- comment -%}
+  Enlace de contacto con los datos de _config.yml. Ningún número ni correo se escribe a mano fuera de aquí.
+  site.telefono va sin indicativo: +57 se antepone aquí, igual que en button.html y schema.html.
+  Parámetros:
+    tipo       wa (por defecto) | tel | mailto | compartir (wa.me sin número, para compartir la página)
+    msg        texto de ?text= ya codificado; se copia tal cual para conservar el mensaje que mide GTM
+    msg_texto  alternativa a msg: texto sin codificar (se le aplica url_encode)
+    texto      contenido del enlace (admite HTML; para bloques largos, pásalo con capture)
+    class, location (data-location), rel, target
+    attrs      otros atributos literales (data-whatsapp-link, aria-label…)
+{%- endcomment -%}
+{%- assign _msg = include.msg -%}
+{%- if include.msg_texto -%}{%- assign _msg = include.msg_texto | url_encode | replace: '+', '%20' -%}{%- endif -%}
+{%- case include.tipo -%}
+  {%- when 'tel' -%}{%- capture _href -%}tel:+{{ site.telefono }}{%- endcapture -%}
+  {%- when 'mailto' -%}{%- capture _href -%}mailto:{{ site.email }}{%- endcapture -%}
+  {%- when 'compartir' -%}{%- capture _href -%}https://wa.me/?text={{ _msg }}{%- endcapture -%}
+  {%- else -%}
+    {%- unless _msg -%}{%- capture _wa_texto -%}{% include wa-mensaje.html %}{%- endcapture -%}{%- assign _msg = _wa_texto | strip | url_encode | replace: '+', '%20' -%}{%- endunless -%}
+    {%- capture _href -%}https://wa.me/{{ site.whatsapp_numero }}?text={{ _msg }}{%- endcapture -%}
+{%- endcase -%}
+<a href="{{ _href }}"{% if include.location %} data-location="{{ include.location }}"{% endif %}{% if include.class %} class="{{ include.class }}"{% endif %}{% if include.target %} target="{{ include.target }}"{% elsif _href contains "wa.me/" %} target="_blank"{% endif %}{% if include.rel %} rel="{{ include.rel }}"{% elsif _href contains "wa.me/" and include.target == nil %} rel="noopener"{% endif %}{% if include.attrs %} {{ include.attrs }}{% endif %}>{{ include.texto }}</a>

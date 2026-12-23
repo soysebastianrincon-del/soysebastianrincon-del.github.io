@@ -1,0 +1,5 @@
+# Enlaces del pie que no están en el menú (los mismos que footer.html hasta el 2026-12-15).
+- { texto: Aviso legal, url: /aviso-legal/ }
+- { texto: Política de cookies, url: /politicas-cookies/ }
+- { texto: Política de privacidad, url: /politica-privacidad/ }
+- { texto: Términos y condiciones, url: /terminos-condiciones/ }

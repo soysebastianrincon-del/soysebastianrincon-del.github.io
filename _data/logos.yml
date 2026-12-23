@@ -1,0 +1,83 @@
+# Fuente única de logos de clientes
+# Para agregar/quitar un logo, edita solo este archivo.
+# Grupos: todos (home, nosotros) | pauta (campanas, ia) | redes (administracion-redes)
+
+todos:
+  - { alt: "Almo Clinic",              src: "/img/logos-pauta/almo-clinic.avif" }
+  - { alt: "Camargo y Fonseca",        src: "/img/logos-pauta/camargo-y-fonseca.avif" }
+  - { alt: "Cirugía Plástica Renacer", src: "/img/logos-pauta/cirujia-plastica-renacer.avif" }
+  - { alt: "Cristhian Figueroa",       src: "/img/logos-pauta/cristhian-figueroa.avif" }
+  - { alt: "Dra. Laura Pérez",         src: "/img/logos-pauta/dra-laura-perez.avif" }
+  - { alt: "Dra. Olga Cuello",         src: "/img/logos-pauta/dra-olga-cuello.avif" }
+  - { alt: "Mafe Gutiérrez",           src: "/img/logos-pauta/mafe-gutierrez.avif" }
+  - { alt: "Rinasci",                  src: "/img/logos-pauta/rinasci.avif" }
+  - { alt: "Smart Cerrajerías",        src: "/img/logos-pauta/smart-cerrajerias.avif" }
+  - { alt: "Aledico",                  src: "/img/logos-social-media/aledico.avif" }
+  - { alt: "Almo",                     src: "/img/logos-social-media/almo.avif" }
+  - { alt: "Ballet Creativo",          src: "/img/logos-social-media/ballet-creativo.avif" }
+  - { alt: "Belleza Vital",            src: "/img/logos-social-media/belleza-vital.avif" }
+  - { alt: "Cartagena Shore Excursions", src: "/img/logos-social-media/cartagena-shore-excursions.avif" }
+  - { alt: "Ceslac",                   src: "/img/logos-social-media/ceslac.avif" }
+  - { alt: "Dorian's Beauty Supplies", src: "/img/logos-social-media/dorians-beauty-supplies.avif" }
+  - { alt: "Dr. Daniel Cardona",       src: "/img/logos-social-media/dr-daniel-cardona.avif" }
+  - { alt: "Dra. Flor Arias",          src: "/img/logos-social-media/dra-flor-arias.avif" }
+  - { alt: "Dra. Jazmín Landazábal",   src: "/img/logos-social-media/dra-jazmin-landazabal.avif" }
+  - { alt: "Dra. Lauren Castañeda",    src: "/img/logos-social-media/dra-lauren-castaneda.avif" }
+  - { alt: "Dra. Paola",               src: "/img/logos-social-media/dra-paola.avif" }
+  - { alt: "Dra. Tatiana Leal",        src: "/img/logos-social-media/dra-tatiana-leal.avif" }
+  - { alt: "Galba Estudio Arquitectónico", src: "/img/logos-social-media/galba-estudio-arquitectonico.avif" }
+  - { alt: "Habemus Carne",            src: "/img/logos-social-media/habemus-carne.avif" }
+  - { alt: "Holographic",              src: "/img/logos-social-media/holographic.avif" }
+  - { alt: "Improinde Energy",         src: "/img/logos-social-media/improinde-energy.avif" }
+  - { alt: "IVLU",                     src: "/img/logos-social-media/ivlu.avif" }
+  - { alt: "Leadsy",                   src: "/img/logos-social-media/leadsy.avif" }
+  - { alt: "Dra. Raquel",              src: "/img/logos-social-media/logo-dra-raquel.avif" }
+  - { alt: "Loren Alisados",           src: "/img/logos-social-media/lorenalisados.avif" }
+  - { alt: "Lympha",                   src: "/img/logos-social-media/lympha.avif" }
+  - { alt: "Mao Dents",                src: "/img/logos-social-media/mao-dents.avif" }
+  - { alt: "Mia AL",                   src: "/img/logos-social-media/mia-al.avif" }
+  - { alt: "OWWY",                     src: "/img/logos-social-media/owwy.avif" }
+  - { alt: "Por el Planeta",           src: "/img/logos-social-media/por-planeta.avif" }
+  - { alt: "SIA Colombia",             src: "/img/logos-social-media/sia-colombia.avif" }
+  - { alt: "Tenda",                    src: "/img/logos-social-media/tenda.avif" }
+
+pauta:
+  - { alt: "Dra. Jazmín Landazábal",   src: "/img/logos-social-media/dra-jazmin-landazabal.avif" }
+  - { alt: "Almo Clinic",              src: "/img/logos-pauta/almo-clinic.avif" }
+  - { alt: "Camargo y Fonseca",        src: "/img/logos-pauta/camargo-y-fonseca.avif" }
+  - { alt: "Cirugía Plástica Renacer", src: "/img/logos-pauta/cirujia-plastica-renacer.avif" }
+  - { alt: "Cristhian Figueroa",       src: "/img/logos-pauta/cristhian-figueroa.avif" }
+  - { alt: "Dra. Laura Pérez",         src: "/img/logos-pauta/dra-laura-perez.avif" }
+  - { alt: "Dra. Olga Cuello",         src: "/img/logos-pauta/dra-olga-cuello.avif" }
+  - { alt: "Mafe Gutiérrez",           src: "/img/logos-pauta/mafe-gutierrez.avif" }
+  - { alt: "Rinasci",                  src: "/img/logos-pauta/rinasci.avif" }
+  - { alt: "Smart Cerrajerías",        src: "/img/logos-pauta/smart-cerrajerias.avif" }
+
+redes:
+  - { alt: "Aledico",                  src: "/img/logos-social-media/aledico.avif" }
+  - { alt: "Almo",                     src: "/img/logos-social-media/almo.avif" }
+  - { alt: "Ballet Creativo",          src: "/img/logos-social-media/ballet-creativo.avif" }
+  - { alt: "Belleza Vital",            src: "/img/logos-social-media/belleza-vital.avif" }
+  - { alt: "Cartagena Shore Excursions", src: "/img/logos-social-media/cartagena-shore-excursions.avif" }
+  - { alt: "Ceslac",                   src: "/img/logos-social-media/ceslac.avif" }
+  - { alt: "Dorian's Beauty Supplies", src: "/img/logos-social-media/dorians-beauty-supplies.avif" }
+  - { alt: "Dr. Daniel Cardona",       src: "/img/logos-social-media/dr-daniel-cardona.avif" }
+  - { alt: "Dra. Flor Arias",          src: "/img/logos-social-media/dra-flor-arias.avif" }
+  - { alt: "Dra. Lauren Castañeda",    src: "/img/logos-social-media/dra-lauren-castaneda.avif" }
+  - { alt: "Dra. Paola",               src: "/img/logos-social-media/dra-paola.avif" }
+  - { alt: "Dra. Tatiana Leal",        src: "/img/logos-social-media/dra-tatiana-leal.avif" }
+  - { alt: "Galba Estudio Arquitectónico", src: "/img/logos-social-media/galba-estudio-arquitectonico.avif" }
+  - { alt: "Habemus Carne",            src: "/img/logos-social-media/habemus-carne.avif" }
+  - { alt: "Holographic",              src: "/img/logos-social-media/holographic.avif" }
+  - { alt: "Improinde Energy",         src: "/img/logos-social-media/improinde-energy.avif" }
+  - { alt: "IVLU",                     src: "/img/logos-social-media/ivlu.avif" }
+  - { alt: "Leadsy",                   src: "/img/logos-social-media/leadsy.avif" }
+  - { alt: "Dra. Raquel",              src: "/img/logos-social-media/logo-dra-raquel.avif" }
+  - { alt: "Loren Alisados",           src: "/img/logos-social-media/lorenalisados.avif" }
+  - { alt: "Lympha",                   src: "/img/logos-social-media/lympha.avif" }
+  - { alt: "Mao Dents",                src: "/img/logos-social-media/mao-dents.avif" }
+  - { alt: "Mia AL",                   src: "/img/logos-social-media/mia-al.avif" }
+  - { alt: "OWWY",                     src: "/img/logos-social-media/owwy.avif" }
+  - { alt: "Por el Planeta",           src: "/img/logos-social-media/por-planeta.avif" }
+  - { alt: "SIA Colombia",             src: "/img/logos-social-media/sia-colombia.avif" }
+  - { alt: "Tenda",                    src: "/img/logos-social-media/tenda.avif" }

@@ -1,0 +1,385 @@
+{% comment %}
+  Widgets del sitio (WhatsApp flotante y su aviso, volver arriba, aviso de cookies). Antes vivían en critical.css, universal.css y
+  cookie-banner.css. Los cargan las páginas con el cuerpo de antes (dentro de css/styles-pages.css) y las armadas con los componentes
+  del tema (css/styles-home.css). Colores con los tokens del tema, no con las variables viejas.
+{% endcomment %}
+{% comment %} Botones flotantes (WhatsApp, tooltip, volver arriba): fijos desde el primer pintado para evitar CLS {% endcomment %}
+{% comment %} ===================================
+   WHATSAPP FLOTANTE OPTIMIZADO
+   ================================= {% endcomment %}
+
+.whatsapp-floating-container {
+  position: fixed;
+  inset-block-end: 120px;
+  inset-inline-end: 20px;
+  z-index: 9998;
+  transition: opacity 0.3s ease, visibility 0.3s;
+}
+
+/* canales.js lo marca mientras se ve el hero: el CTA del hero manda en esa pantalla */
+.whatsapp-floating-container[data-oculto] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.whatsapp-float {
+  display: grid;
+  place-items: center;
+  inline-size: 60px;
+  block-size: 60px;
+  background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+  border-radius: 50%;
+  color: white;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgb(37 211 102 / 0.3);
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  -webkit-animation: whatsappFloat 3s ease-in-out infinite;
+          animation: whatsappFloat 3s ease-in-out infinite;
+  
+  &:hover {
+    transform: scale(1.1) translateY(-2px);
+    box-shadow: 0 12px 32px rgb(37 211 102 / 0.4);
+    background: linear-gradient(135deg, #128C7E 0%, #25D366 100%);
+    
+    svg {
+      transform: scale(1.1);
+    }
+  }
+  
+  &:active {
+    transform: scale(0.95);
+  }
+  
+  svg {
+    transition: transform 0.3s ease;
+  }
+  
+  {% comment %} Pulso con pseudo-element {% endcomment %}
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: rgb(37 211 102 / 0.4);
+    -webkit-animation: whatsappPulse 2s infinite;
+            animation: whatsappPulse 2s infinite;
+    z-index: -1;
+  }
+}
+
+{% comment %} Tooltip de WhatsApp {% endcomment %}
+.whatsapp-tooltip {
+  position: fixed;
+  inset-block-end: 180px;
+  inset-inline-end: 20px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.15);
+  z-index: 9999;
+  -webkit-animation: tooltipSlideIn 0.4s ease-out;
+          animation: tooltipSlideIn 0.4s ease-out;
+  max-inline-size: 260px;
+  border: 2px solid #25D366;
+  
+  &.pulse {
+    -webkit-animation: tooltipPulse 2s infinite;
+            animation: tooltipPulse 2s infinite;
+  }
+}
+
+.whatsapp-tooltip-content {
+  padding: 16px;
+  position: relative;
+  background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+  color: white;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.whatsapp-tooltip-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  strong {
+    font-size: 14px;
+    line-height: 1.2;
+  }
+
+  span {
+    font-size: 12px;
+    opacity: 0.9;
+    line-height: 1.2;
+  }
+}
+
+.whatsapp-tooltip-close {
+  position: absolute;
+  inset-block-start: 4px;
+  inset-inline-end: 8px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 2px;
+  border-radius: 50%;
+  inline-size: 20px;
+  block-size: 20px;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+  
+  &:hover {
+    background: rgb(255 255 255 / 0.2);
+  }
+}
+
+.whatsapp-tooltip-arrow {
+  position: absolute;
+  inset-block-end: -8px;
+  inset-inline-end: 24px;
+  inline-size: 0;
+  block-size: 0;
+  border-inline: 8px solid transparent;
+  -webkit-border-before: 8px solid #25D366;
+          border-block-start: 8px solid #25D366;
+}
+
+{% comment %} ===================================
+   SCROLL TO TOP OPTIMIZADO (tokens del tema: sirve igual con la capa compat y en las páginas con componentes)
+   ================================= {% endcomment %}
+
+.scroll-to-top {
+  position: fixed;
+  inset-block-end: 40px;
+  inset-inline-end: 20px;
+  color: var(--blanco-d);
+  background-color: var(--negro);
+  border-radius: 50%;
+  inline-size: 60px;
+  block-size: 60px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  z-index: 99;
+  border: none;
+  box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.55), 0 6px 16px rgb(0 0 0 / 0.3);
+
+  &.visible {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  &:hover {
+    transform: translateY(-4px) scale(1.1);
+    color: var(--blanco);
+
+    svg {
+      transform: translateY(-2px);
+    }
+  }
+
+  svg {
+    transition: transform 0.2s ease;
+    inline-size: 40px;
+    block-size: 40px;
+  }
+}
+
+{% comment %} ===================================
+   OPTIMIZACIONES DE PERFORMANCE
+   ================================= {% endcomment %}
+
+.whatsapp-float,
+.scroll-to-top {
+  will-change: transform;
+  -webkit-backface-visibility: hidden;
+          backface-visibility: hidden;
+}
+
+{% comment %} ===================================
+   RESPONSIVE DESIGN
+   ================================= {% endcomment %}
+
+@media (max-width: 768px) {
+  .whatsapp-floating-container {
+    inset-block-end: 80px;
+    inset-inline-end: 15px;
+  }
+  
+  .whatsapp-float {
+    inline-size: 56px;
+    block-size: 56px;
+    
+    svg {
+      inline-size: 28px;
+      block-size: 28px;
+    }
+  }
+  
+  .whatsapp-tooltip {
+    inset-block-end: 140px; {% comment %} Ajustado para móviles {% endcomment %}
+    inset-inline-end: 15px;
+    max-inline-size: 200px;
+  }
+  
+  .whatsapp-tooltip-content {
+    padding: 12px;
+  }
+  
+  .whatsapp-tooltip-text {
+    strong {
+      font-size: 13px;
+    }
+    
+    span {
+      font-size: 11px;
+    }
+  }
+  
+  .scroll-to-top {
+    inline-size: 45px;
+    block-size: 45px;
+    inset-inline-end: 28px;
+    inset-block-end: 35px;
+  }
+}
+
+/* Keyframes de WhatsApp/tooltip (las reglas que los usan estan en critical.css) */
+/* Animaciones optimizadas */
+@-webkit-keyframes whatsappFloat {
+  0%, 100% { 
+    transform: translateY(0px) scale(1);
+  }
+  50% { 
+    transform: translateY(-10px) scale(1.05);
+  }
+}
+@keyframes whatsappFloat {
+  0%, 100% { 
+    transform: translateY(0px) scale(1);
+  }
+  50% { 
+    transform: translateY(-10px) scale(1.05);
+  }
+}
+
+@-webkit-keyframes whatsappPulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+@keyframes whatsappPulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+/* Animaciones del tooltip */
+@-webkit-keyframes tooltipSlideIn {
+  from {
+    transform: translateY(20px) scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+@keyframes tooltipSlideIn {
+  from {
+    transform: translateY(20px) scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@-webkit-keyframes tooltipPulse {
+  0%, 100% { 
+    transform: scale(1); 
+  }
+  50% { 
+    transform: scale(1.05); 
+  }
+}
+
+@keyframes tooltipPulse {
+  0%, 100% { 
+    transform: scale(1); 
+  }
+  50% { 
+    transform: scale(1.05); 
+  }
+}
+
+
+/* ===================================
+   ACCESIBILIDAD
+   ================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-float,
+  .scroll-to-top,
+  .three_columns img {
+    -webkit-animation: none !important;
+            animation: none !important;
+    transition: none !important;
+  }
+  
+  .whatsapp-float::before {
+    -webkit-animation: none !important;
+            animation: none !important;
+  }
+}
+
+/* Mejoras para alto contraste */
+@media (prefers-contrast: high) {
+  .whatsapp-float {
+    border: 2px solid white;
+    
+    &:hover {
+      border-color: black;
+    }
+  }
+  
+  .whatsapp-tooltip {
+    border-width: 3px;
+  }
+}
+
+/* Soporte para dark mode */
+@media (prefers-color-scheme: dark) {
+  .whatsapp-tooltip {
+    background: rgb(30 30 30);
+    border-color: #25D366;
+    
+    &-content {
+      background: linear-gradient(135deg, #1a5d2b 0%, #0f3d26 100%);
+    }
+    
+    &-arrow {
+      border-block-start-color: #1a5d2b;
+    }
+  }
+}
+
+{% comment %} Aviso de cookies (antes en cookie-banner.css, en línea en el head) {% endcomment %}
+{% include css/cookie-banner.css %}

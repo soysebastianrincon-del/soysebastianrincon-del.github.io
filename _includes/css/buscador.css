@@ -1,0 +1,273 @@
+/* Buscador del sitio: <dialog> y la página /buscar/ (_includes/buscador-*.html, buscar.html,
+   js/buscador.js). Kit de metodo-web con los tokens de critical.css. La lupa del menú y
+   .visualmente-oculto van aparte, en línea (buscador-boton.css), porque están en el primer pantallazo.
+   El sitio no usa capas: las reglas globales sin capa que chocaban con el buscador (reset *, p, li,
+   a, ol li, button, .btn margin-top, .navegacion > li > a) están acotadas en su archivo con
+   :where(:not(...)) o, el reset, en @layer base. Ver LEEME del kit, sección "Cascada". */
+@layer componentes {
+  html:has(.buscador[open]) { overflow: hidden; }
+
+  .buscador {
+    width: min(720px, 100% - 32px);
+    max-height: min(680px, 100dvh - 96px);
+    margin: 72px auto auto;
+    padding: 0;
+    border: 1px solid rgb(82 81 81 / 0.2);
+    border-radius: var(--radius-card);
+    background: var(--bg-content);
+    color: var(--text-black);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    &[open] { display: flex; flex-direction: column; }
+    &::backdrop { background: rgb(13 17 23 / 0.6); backdrop-filter: blur(4px); }
+    @media (max-width: 767px) {
+      width: 100%;
+      max-width: 100%;
+      height: 100dvh;
+      max-height: 100dvh;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+    }
+    .buscador-panel { overflow-y: auto; padding: 8px 20px 24px; }
+  }
+
+  /* La caja del buscador es una sola línea sin tarjeta (anula estilos típicos de form/input). */
+  .buscador-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    padding: 14px 20px;
+    border: 0;
+    border-bottom: 1px solid rgb(82 81 81 / 0.2);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    overflow: visible;
+    color: var(--color-secondary);
+    &::before { content: none; }
+    input {
+      flex: 1;
+      width: auto;
+      min-width: 0;
+      min-height: 0;
+      margin: 0;
+      padding: 6px 0;
+      border: 0;
+      border-radius: 0;
+      background: none;
+      box-shadow: none;
+      font: inherit;
+      font-size: 1.15rem;
+      line-height: 1.4;
+      color: var(--text-black);
+      &:focus,
+      &:focus-visible { outline: none; box-shadow: none; }
+      &::-webkit-search-cancel-button { cursor: pointer; }
+    }
+    &:has(input:focus-visible) { box-shadow: inset 0 -2px 0 var(--color-primary); }
+  }
+
+  .buscador-form__cerrar {
+    flex: none;
+    padding: 6px 12px;
+    border: 1px solid rgb(82 81 81 / 0.2);
+    border-radius: 999px;
+    background: none;
+    font: inherit;
+    font-size: 0.85rem;
+    color: var(--color-secondary);
+    cursor: pointer;
+    &:hover { color: var(--text-black); border-color: var(--text-black); }
+  }
+
+  .buscador-panel__etiqueta {
+    margin: 20px 0 10px;
+    font-family: var(--font);
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-secondary);
+  }
+
+  .buscador-panel__estado {
+    margin: 16px 0 8px;
+    font-size: 0.85rem;
+    color: var(--color-secondary);
+    &:empty { display: none; }
+  }
+
+  .buscador-chips,
+  .buscador-enlaces,
+  .buscador-resultados {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .buscador-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    a {
+      display: inline-block;
+      padding: 6px 14px;
+      border: 1px solid rgb(82 81 81 / 0.2);
+      border-radius: 999px;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      color: var(--text-black);
+      text-decoration: none;
+      &:hover { border-color: var(--color-primary); color: var(--color-primary-dark); }
+    }
+  }
+
+  .buscador-enlaces {
+    display: grid;
+    gap: 6px;
+    a {
+      color: var(--color-primary-dark);
+      text-decoration: none;
+      &::after { content: " →"; }
+      &:hover { text-decoration: underline; }
+    }
+  }
+
+  /* Filtros por tipo: radios; js/buscador.js oculta los resultados de otros tipos. */
+  .buscador-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 8px;
+    padding: 0;
+    border: 0;
+    &[hidden] { display: none; }
+    label {
+      padding: 4px 12px;
+      border: 1px solid rgb(82 81 81 / 0.2);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      &[hidden] { display: none; }
+      &:has(:checked) { background: var(--text-black); border-color: var(--text-black); color: var(--bg-content); }
+      &:has(:focus-visible) { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+    }
+    input { position: absolute; opacity: 0; pointer-events: none; }
+    span { opacity: 0.7; }
+  }
+
+  /* minmax(0, 1fr) y overflow-wrap: una palabra larga del extracto no ensancha la lista (WebKit). */
+  .buscador-resultados {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    [hidden] { display: none; }
+  }
+
+  :is(.buscador-resultado, .buscador-promo) a {
+    display: grid;
+    gap: 4px;
+    padding: 12px 14px;
+    margin-inline: -14px;
+    border-radius: var(--radius-sm);
+    color: var(--text-black);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    &:hover,
+    &:focus-visible { background: #edebe8; }
+  }
+
+  .buscador-resultado__tipo {
+    font-family: var(--font);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-primary-dark);
+  }
+
+  .buscador-resultado__titulo {
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .buscador-resultado__extracto {
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--color-secondary);
+    mark { background: rgb(221 179 8 / 0.22); color: inherit; padding: 0 2px; border-radius: 2px; }
+  }
+
+  .buscador-promo {
+    margin-bottom: 8px;
+    a {
+      margin-inline: 0;
+      border: 1px solid rgb(82 81 81 / 0.2);
+      background: #edebe8;
+      &:hover, &:focus-visible { border-color: var(--color-primary); }
+      .buscador-resultado__titulo::after { content: " →"; color: var(--color-primary-dark); }
+    }
+  }
+
+  :is(.buscador-cta, .buscador-vacio) {
+    padding: 16px 18px;
+    border-radius: var(--radius-sm);
+    background: #edebe8;
+  }
+
+  .buscador-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 8px 0;
+    p { flex: 1 1 260px; margin: 0; font-size: 0.95rem; }
+    .btn { white-space: nowrap; }
+  }
+
+  .buscador-vacio {
+    display: grid;
+    gap: 12px;
+    margin-top: 16px;
+    &[hidden] { display: none; }
+    p { margin: 0; }
+    .btn { justify-self: start; }
+  }
+
+  .buscador-vacio__titulo {
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  .buscador-todos-envoltura {
+    margin: 12px 0 0;
+    &:has(> [hidden]) { display: none; }
+  }
+
+  .buscador-todos {
+    color: var(--color-primary-dark);
+    text-decoration: none;
+    &::after { content: " →"; }
+    &:hover { text-decoration: underline; }
+  }
+
+  /* /buscar/: la misma tarjeta clara del diálogo sobre el fondo oscuro del sitio. */
+  .buscador-pagina {
+    width: min(840px, 100% - 2rem);
+    margin: 0 auto var(--space-xl);
+    padding: var(--space-m);
+    border-radius: var(--radius-card);
+    background: var(--bg-content);
+    color: var(--text-black);
+    .buscador-form {
+      border: 1px solid rgb(82 81 81 / 0.2);
+      border-radius: var(--radius-sm);
+      background: var(--bg-content);
+    }
+    .buscador-panel { padding-top: 8px; }
+  }
+
+  .buscador-pagina__sin-js { margin-top: 16px; }
+}

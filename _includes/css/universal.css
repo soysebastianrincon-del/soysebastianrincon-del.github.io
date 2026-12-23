@@ -1,0 +1,202 @@
+/* universal.css OPTIMIZADO - CSS moderno con funciones nativas */
+
+/* h3, p, li y a base: movidos a critical.css (primer pantallazo, evita CLS) */
+
+/* Enlaces en secciones con fondo claro */
+:is(.post_content, .paquete-content, .cta-option, .bg_white) a {
+  color: var(--text-black);
+  
+  &:hover {
+    color: var(--color-primary);
+  }
+}
+
+small {
+  font-size: 90%;
+  font-weight: 900;
+  display: block;
+  color: var(--text-primary);
+}
+
+/* Tipografía optimizada */
+h4 {
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  color: var(--grey-1);
+}
+
+h5 {
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  color: var(--gris2);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Arrow con transform optimizada */
+.arrow-down {
+  width: 0;
+  height: 0;
+  border-inline: 4px solid transparent;
+  -webkit-border-before: 4px solid currentColor;
+          border-block-start: 4px solid currentColor;
+  transition: transform 0.3s ease;
+}
+
+.has-submenu:hover .arrow-down {
+  transform: rotate(180deg);
+}
+
+/* Listas optimizadas */
+ol li:where(:not(.buscador *, .buscador-pagina *)) {
+  -webkit-margin-start: 3em;
+          margin-inline-start: 3em;
+  list-style: none;
+}
+
+::marker {
+  line-height: 1;
+  font-size: 1.2rem;
+  color: var(--text-primary);
+  font-family: var(--font);
+}
+
+/* HR con background moderno */
+hr {
+  border: none;
+  block-size: 2px;
+  background-image: linear-gradient(to right, #fff 50%, transparent 50%);
+  background-size: 40px 3px;
+  inline-size: 100%;
+  margin-block: 2rem;
+  opacity: 0.5;
+}
+
+/* Tablas con CSS Grid donde sea posible */
+table {
+  inline-size: 100%;
+  margin-block: var(--space-m);
+  border-collapse: collapse;
+  
+  tr {
+    -webkit-border-after: 2px dotted var(--color-secondary);
+            border-block-end: 2px dotted var(--color-secondary);
+    display: flex;
+    padding-block: 1.2em;
+    padding-inline: 1rem;
+    flex-wrap: wrap;
+    gap: 1em;
+    inline-size: 100%;
+    
+    &:nth-child(even) {
+      /* se adapta al color del texto: legible en fondo oscuro y claro */
+      background-color: color-mix(in srgb, currentColor 8%, transparent);
+    }
+  }
+  
+  th {
+    font-weight: 900;
+  }
+  
+  td, th {
+    flex: 1 0 200px;
+  }
+}
+
+/* CTA con logical properties */
+.bg_cta {
+  position: relative;
+  overflow: hidden;
+  padding-block: var(--space-xl);
+  min-height: 500px;
+  display: grid;
+  place-items: center;
+
+  p {
+    font-size: clamp(1.5rem, 1.4rem + 0.2.5vw, 2rem);
+    font-weight: bold;
+    color: ffffff;
+  }
+  
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -50% 0 0 0;
+    height: 200%;
+    background-image: url('{{ "/img/parallax.avif" | relative_url }}');
+    background-size: cover;
+    background-position: center;
+    will-change: transform;
+    transform: translateY(var(--parallax-y, 0px));
+    z-index: 0;
+  }
+  
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(8, 8, 7, 0.578);
+    z-index: 1;
+  }
+
+  .wrapper {
+    position: relative;
+    z-index: 2;
+  }
+
+}
+
+/* Background optimizado */
+.bg_white {
+  background-image: url('../img/bg-logos-clientes-since.avif');
+  background-size: cover;
+  background-position: center;
+  min-block-size: 20vh;
+}
+
+/* .two_columns y .two_columns_left: movidos a critical.css (hero de servicios, evita CLS) */
+
+.three_columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-m);
+  justify-content: center;
+  align-items: flex-start;
+  
+  > div {
+    position: relative;
+    width: min(100%, 376px);
+    display: grid;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    
+    &:last-child {
+      ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.5rem;
+        
+        li {
+          flex: 1 0 120px;
+          font-size: 16px;
+          margin: 0 0 0.5rem 1em;
+        }
+      }
+    }
+  }
+
+  img {
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    
+    &:hover {
+      transform: scale(1.015);
+    }
+  }
+  
+  :is(h4, .h4) {
+    font-size: 24px;
+    max-inline-size: 296px;
+    margin: 0;
+  }
+}
+
+/* Utilidades de texto (.text_center, .text-primary, .highlight...): movidas a critical.css (hero, evita CLS) */
+

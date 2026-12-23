@@ -1,0 +1,7 @@
+{%- comment -%}
+  Conversión del buscador: el botón de WhatsApp del sitio (button.html, mensaje prellenado).
+  Es el único botón sólido del panel. Parámetro: location (buscador-resultados |
+  buscador-sin-resultados). js/buscador.js cambia el mensaje por el de _data/buscador.yml → wa,
+  con el término buscado (href y data-wa-text, que lee canales.js).
+{%- endcomment -%}
+{% include button.html text="Escríbenos por WhatsApp" icon="whatsapp" wa_text="Hola, quiero información sobre sus servicios de marketing digital" location=include.location title="Escribir a Since Marketing por WhatsApp" %}

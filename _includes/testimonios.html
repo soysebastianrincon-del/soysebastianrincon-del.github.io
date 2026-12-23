@@ -1,0 +1,66 @@
+<!-- _includes/testimonios.html -->
+<!-- Componente unico de testimonios. Variantes segun los parametros:
+     - Con `heading`: intro (titulo/copy/CTA) + pila de tarjetas desfasada al otro lado.
+       Por defecto la pila queda a la izquierda; usa `invertido=true` para pasarla a la
+       derecha (util para alternar el orden entre varias secciones de esta variante en
+       una misma pagina y evitar que se vean todas igual).
+       Usalo en paginas de servicio que no tienen su propio encabezado para esta seccion.
+     - Con `filas=true`: filas a todo el ancho con imagen (logo/foto) a un lado y cita al otro.
+       Requiere que cada testimonial traiga `image`. Si trae `heading`/`copy`, van centrados arriba. Usa `invertido=true` para poner la imagen
+       a la izquierda y el texto a la derecha (util para alternar el orden entre secciones).
+     - Sin `heading` ni `filas`: muro tipo masonry con las tarjetas, sin columna de intro.
+       Usalo en paginas que ya traen su propio encabezado arriba (ej. testimonios-de-clientes, home).
+     - Con `muro=true` y `heading`: el muro con el titulo y el copy centrados arriba (testimonios-de-clientes).
+     Cada testimonial admite `url`: la tarjeta enlaza a la opinion original (por ejemplo, la reseña en Google). -->
+<section class="testimonios wrapper">
+  {% if include.filas %}
+  {% if include.heading %}
+  <div class="highlighted-title text_center">
+    <h2>{{ include.heading }}</h2>
+    {% if include.copy %}<p>{{ include.copy }}</p>{% endif %}
+  </div>
+  {% endif %}
+  <div class="testimonios-filas">
+    {% for testimonial in include.testimonials %}
+      {% include testimonio-fila.html testimonial=testimonial invertido=include.invertido %}
+    {% endfor %}
+  </div>
+  {% elsif include.heading and include.muro != true %}
+  <div class="testimonios-split two_columns{% unless include.invertido %} two_columns_left{% endunless %}">
+    <div class="testimonios-intro flow">
+      <span class="testimonios-flourish" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 4L36 28L60 32L36 36L32 60L28 36L4 32L28 28Z" fill="currentColor"/>
+          <circle cx="52" cy="12" r="3" fill="currentColor"/>
+        </svg>
+      </span>
+      <div class="highlighted-title">
+        <h2>{{ include.heading }}</h2>
+      </div>
+      {% if include.copy %}<p>{{ include.copy }}</p>{% endif %}
+      {% if include.cta_text %}
+      <div class="testimonios-cta">
+        {% include button.html text=include.cta_text href=include.cta_href %}
+      </div>
+      {% endif %}
+    </div>
+    <div class="pila-testimonios">
+      {% for testimonial in include.testimonials %}
+        {% include testimonio-card.html testimonial=testimonial destacado=forloop.first %}
+      {% endfor %}
+    </div>
+  </div>
+  {% else %}
+  {% if include.heading %}
+  <div class="highlighted-title text_center">
+    <h2>{{ include.heading }}</h2>
+    {% if include.copy %}<p>{{ include.copy }}</p>{% endif %}
+  </div>
+  {% endif %}
+  <div class="testimonios-grid">
+    {% for testimonial in include.testimonials %}
+      {% include testimonio-card.html testimonial=testimonial destacado=forloop.first %}
+    {% endfor %}
+  </div>
+  {% endif %}
+</section>

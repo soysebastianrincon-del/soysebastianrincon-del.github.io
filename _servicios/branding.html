@@ -1,0 +1,122 @@
+---
+layout: servicios
+tema: componentes
+css:
+- portada
+- secciones
+title: Branding e identidad de marca en México | Since
+description: 'Branding en México: logo, paleta, tipografías, voz de marca y manual de identidad para pymes que quieren verse profesionales en todos sus canales. Cotiza hoy.'
+h1: Branding e identidad de marca para que tu negocio se vea profesional
+hero: /img/servicio-branding-agencia-marketing-digital-since.avif
+excerpt: Logo, colores, tipografías, tono y manual de marca para que tu negocio se reconozca igual en el local, en redes, en tu sitio y en una propuesta.
+jpg: /img/servicio-branding-agencia-marketing-digital-since-1440.jpg
+alt: Branding e identidad de marca
+date: '2026-12-18'
+last_modified_at: '2026-12-18'
+sitemap:
+  changefreq: monthly
+  priority: 0.9
+wa_mensaje: Hola, vengo de la página de branding e identidad de marca de Since México y quiero una cotización.
+incluye:
+- titulo: Propósito y personalidad
+  texto: Qué representa tu marca, a quién le habla y cómo quieres que te recuerden.
+- titulo: Identidad visual
+  texto: Logo y sus versiones, paleta de color, tipografías y elementos gráficos.
+- titulo: Voz y tono
+  texto: Cómo escribe tu marca en redes, en tu sitio y en WhatsApp.
+- titulo: Manual de marca
+  texto: El documento para que cualquier diseñador o proveedor use tu marca correctamente.
+proceso:
+- titulo: Entrevista
+  texto: Conocemos tu negocio, tu cliente y tu competencia.
+- titulo: Concepto
+  texto: Proponemos la dirección de la marca.
+- titulo: Diseño
+  texto: Desarrollamos la identidad y sus aplicaciones.
+- titulo: Entrega
+  texto: Te entregamos archivos y manual.
+cifras:
+- valor: '+100'
+  pieza: matriz
+  texto: empresas atendidas por Since desde 2018.
+- valor: '2018'
+  pieza: anios
+  texto: año en que Since empezó a hacer marketing digital para pymes.
+- valor: '1'
+  pieza: equipo
+  texto: solo equipo para estrategia, diseño, anuncios y medición.
+faq:
+- pregunta: ¿Cuánto cuesta el branding en México?
+  respuesta: 'Se cotiza por paquete según lo que necesites: identidad básica, identidad completa o brandbook. Te enviamos la propuesta en pesos mexicanos.'
+- pregunta: ¿Cuánto tarda?
+  respuesta: Entre dos y seis semanas según el paquete y las rondas de revisión.
+- pregunta: ¿Me entregan los archivos editables?
+  respuesta: Sí, la marca es tuya y recibes los archivos para usarla con cualquier proveedor.
+- pregunta: ¿Pueden renovar una marca que ya existe?
+  respuesta: Sí. Podemos actualizar tu marca conservando lo que tus clientes ya reconocen.
+otros:
+- titulo: Manejo de redes sociales
+  url: /servicios/administracion-redes-sociales/
+  grupo: redes
+  enlace: Ver el manejo de redes sociales
+  texto: Calendario, diseños, copies y campañas en Meta para Instagram, Facebook, TikTok y LinkedIn. Desde $9,500 MXN + IVA al mes.
+- titulo: Diseño de páginas web
+  url: /servicios/creacion-paginas-web/
+  grupo: web
+  enlace: Ver el diseño de páginas web
+  texto: Sitios y tiendas Shopify rápidos en el celular, con WhatsApp en cada página.
+- titulo: Campañas en Google Ads y Meta Ads
+  url: /servicios/campanas-ads-y-embudos-de-venta/
+  grupo: pauta
+  enlace: Ver las campañas de anuncios
+  texto: Anuncios con embudo hasta WhatsApp, medidos en cotizaciones y ventas.
+- titulo: Posicionamiento SEO
+  url: /servicios/posicionamiento-web-seo/
+  grupo: seo
+  enlace: Ver el posicionamiento SEO
+  texto: Aparecer en Google y en Google Maps cuando en México buscan lo que vendes.
+- titulo: Agente de IA para WhatsApp
+  url: /servicios/agente-ia-ventas/
+  grupo: ia
+  enlace: Ver el agente de IA
+  texto: Contesta, filtra y agenda por WhatsApp a cualquier hora.
+---
+{% include tema/hero.html h1="Branding e identidad de marca" h1_marca="para que tu negocio se vea profesional" texto="Logo, colores, tipografías, tono y manual de marca para que tu negocio se reconozca igual en el local, en redes, en tu sitio y en una propuesta." boton="Cotizar por WhatsApp" mensaje=page.wa_mensaje ubicacion="hero" garantia="Tus cuentas quedan a tu nombre desde el primer día." pantalla="plan" %}
+
+<section class="banda" aria-labelledby="que-hacemos">
+  <div class="ancho columnas">
+    <div class="cabeza columnas__fija aparece">
+      <h2 id="que-hacemos">Por qué invertir en tu marca</h2>
+      {% include tema/pantalla.html tipo="plan" %}
+    </div>
+    <div class="pila aparece">
+      <p>Una marca bien hecha hace que un negocio pequeño se vea al nivel de uno grande, y permite cobrar lo que vale tu trabajo.</p>
+      <p>No se trata solo del logo: es cómo se ve, cómo habla y qué promete tu negocio en cada lugar donde aparece.</p>
+      <p>Trabajamos desde la identidad esencial para quien empieza hasta el brandbook completo para empresas que ya crecieron.</p>
+    </div>
+  </div>
+</section>
+
+<section class="banda banda--plata" aria-labelledby="incluye">
+  <div class="ancho columnas">
+    <div class="cabeza columnas__fija aparece">
+      <h2 id="incluye">Qué incluye el servicio</h2>
+      <p>Lo que el equipo hace por tu negocio, con lo que recibes cada mes o al entregar.</p>
+    </div>
+    <div class="srv__lista">
+      {%- for f in page.incluye %}
+      <div class="srv__item aparece"><span class="srv__n">0{{ forloop.index }}</span><h3>{{ f.titulo }}</h3><div class="srv__panel"><p>{{ f.texto }}</p></div></div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{% include tema/pasos.html id="proceso" titulo="Cómo trabajamos, paso a paso" intro="Cuatro pasos claros desde el primer mensaje." pasos=page.proceso %}
+
+{% include tema/dif.html id="cifras" titulo="Un solo equipo responsable de tus resultados" items=page.cifras boton="Cotizar por WhatsApp" mensaje=page.wa_mensaje ubicacion="cifras-marca" garantia="Tus cuentas quedan a tu nombre desde el primer día." %}
+
+{% include tema/faq.html id="preguntas" titulo="Preguntas frecuentes" %}
+
+{% include tema/srv.html id="otros" clase="banda--plata" titulo="Otros servicios de Since México" items=page.otros %}
+
+{% include tema/cierre.html titulo="Cotiza con Since México" texto="Cuéntanos de tu negocio y te recomendamos el paquete de branding que necesitas." boton="Escribir por WhatsApp" mensaje=page.wa_mensaje ubicacion="cierre-marca" garantia="Tus cuentas quedan a tu nombre desde el primer día." sello=true %}

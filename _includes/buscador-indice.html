@@ -1,0 +1,32 @@
+{%- comment -%}
+  Atributos del <body> (cuerpo-atributos.html) que meten la página en el índice de Pagefind y le ponen tipo.
+  En cuanto una página lleva data-pagefind-body, Pagefind ignora las que no lo llevan: una
+  página sale del índice solo con no recibirlo. Fuera: noindex (legales, gracias, /buscar/),
+  sitemap: false, la 404 y los listados del blog (/blog/ y sus categorías), que solo repiten
+  títulos de posts. Las páginas de redirect_from no llevan <main>: tampoco entran.
+  Desde el 2026-12-15 va en el <body> y no en el <main>: la navegación, el pie, el aviso de cookies, el WhatsApp flotante y el
+  diálogo del buscador llevan data-pagefind-ignore.
+  Liquid evalúa and/or de derecha a izquierda y sin paréntesis: cada condición va sola.
+  El tipo alimenta los filtros y los pesos de js/buscador.js (_data/buscador.yml → pesos).
+{%- endcomment -%}
+{%- assign bi_fuera = false -%}
+{%- if page.noindex or page.sitemap == false or page.robots contains "noindex" or page.url == "/404.html" or page.url == "/blog/" or page.layout == "categoria" -%}
+  {%- assign bi_fuera = true -%}
+{%- endif -%}
+{%- unless bi_fuera -%}
+  {%- assign bi_slug = page.url | split: '/' | last | replace: '.html', '' -%}
+  {%- if page.collection == "servicios" or page.url == "/servicios/" -%}
+    {%- assign bi_tipo = "Servicio" -%}
+  {%- elsif page.category == "casos-estudio" or page.url == "/casos-exito-latinoamerica/" -%}
+    {%- assign bi_tipo = "Caso de éxito" -%}
+  {%- elsif page.collection == "posts" -%}
+    {%- assign bi_tipo = "Artículo" -%}
+  {%- elsif bi_slug contains "marketing-digital-para-" or page.url == "/sectores/" -%}
+    {%- assign bi_tipo = "Sector" -%}
+  {%- elsif bi_slug contains "publicidad-digital-" or bi_slug contains "agencia-marketing-digital-" or page.url == "/ciudades/" or bi_slug == "marketing-digital-barranquilla" or bi_slug == "marketing-digital-bucaramanga" or bi_slug == "marketing-digital-cali" or bi_slug == "marketing-digital-manizales" or bi_slug == "marketing-digital-medellin" or bi_slug == "marketing-digital-pereira" -%}
+    {%- assign bi_tipo = "Ciudad" -%}
+  {%- else -%}
+    {%- assign bi_tipo = "Página" -%}
+  {%- endif -%}
+  {{- ' data-pagefind-body data-pagefind-filter="tipo:' | append: bi_tipo | append: '"' -}}
+{%- endunless -%}

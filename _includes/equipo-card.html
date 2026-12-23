@@ -1,0 +1,20 @@
+<!-- _includes/equipo-card.html -->
+<article class="equipo-card">
+  <div class="equipo-card-image">
+    <img src="{{ include.imagen | relative_url }}" 
+         alt="{{ include.nombre }}"
+         title="{{ include.nombre }}" 
+         loading="lazy" 
+         width="300" 
+         height="350">
+  </div>
+  
+  <div class="equipo-card-content">
+    <h3>{{ include.nombre }}</h3>
+    <p class="equipo-cargo">{{ include.cargo }}</p>
+    
+    {% if include.descripcion %}
+    <p class="equipo-descripcion">{{ include.descripcion }}</p>
+    {% endif %}
+  </div>
+</article>

@@ -1,0 +1,62 @@
+# Testimonios en video. Fuente unica para _includes/testimonios-video.html
+# (home y /testimonios-de-clientes/). Si agregas uno nuevo:
+#  - MP4 H.264 720x1280 con faststart en /videos/ (ver ffmpeg en el log de cambios)
+#  - Poster AVIF 720 + 480 y JPG 720 en /img/testimonios/
+#  - duracion en ISO 8601 (PT#M#S) y fecha de publicacion para el schema VideoObject
+- id: dra-flor-arias
+  nombre: "Dra. Flor Arias"
+  rol: "Dermatología Integral"
+  relacion: "Más de 3 años trabajando con Since"
+  cita: "Hubo un aumento en la programación de los pacientes, hubo más visualizaciones de los contenidos de redes y, evidentemente, la calidad de las mismas."
+  titulo: "Testimonio de la Dra. Flor Arias sobre Since Marketing"
+  descripcion: "La Dra. Flor Arias, de Dermatología Integral, cuenta cómo ha sido trabajar más de 3 años con Since: más pacientes agendados, más visualizaciones en redes y contenido de mejor calidad."
+  alt: "Dra. Flor Arias en su consultorio de Dermatología Integral, testimonio en video para Since"
+  video: /videos/testimonio-dra-flor-arias.mp4
+  poster: /img/testimonios/testimonio-dra-flor-arias.avif
+  poster_480: /img/testimonios/testimonio-dra-flor-arias-480.avif
+  poster_jpg: /img/testimonios/testimonio-dra-flor-arias.jpg
+  duracion: "PT1M2S"
+  duracion_texto: "1:02"
+  fecha: "2026-09-25T09:00:00-05:00"
+  transcripcion:
+    - quien: "Since"
+      texto: "Hay relaciones que empiezan con un proyecto y con el tiempo se convierten en un equipo. Hace más de tres años comenzamos a trabajar junto a la doctora Flor, acompañando su crecimiento, su contenido y la forma de comunicar todo lo que hay detrás de su trabajo. Hoy quisimos preguntarle cómo ha sido para ella ese proceso de trabajar con nosotros, y esta fue su respuesta."
+    - quien: "Since"
+      texto: "¿Qué era lo que más te preocupaba de tu presencia en redes?"
+    - quien: "Dra. Flor Arias"
+      texto: "La calidad del contenido que le iba a mostrar a mis pacientes."
+    - quien: "Since"
+      texto: "¿Qué fue lo primero que notaste diferente cuando empezamos a trabajar juntos?"
+    - quien: "Dra. Flor Arias"
+      texto: "Hubo un aumento en la programación de los pacientes, hubo más visualizaciones de los contenidos de redes y, evidentemente, la calidad de las mismas."
+    - quien: "Since"
+      texto: "¿Qué es lo que más valoras de nuestro equipo y de la forma en la que trabajamos?"
+    - quien: "Dra. Flor Arias"
+      texto: "El profesionalismo y la paciencia que tienen con nosotros, los médicos, cuando no somos influencers."
+    - quien: "Since"
+      texto: "Si tuvieras que recomendar Since a otro profesional o empresa, ¿lo harías?"
+    - quien: "Dra. Flor Arias"
+      texto: "Sí, sin dudarlo. Es una empresa muy responsable y seria."
+
+- id: academia-ballet
+  nombre: "T. M."
+  rol: "Academia de ballet"
+  relacion: "Construyó su presencia digital con Since"
+  cita: "Para mí realmente ha sido una tranquilidad trabajar con un equipo como el de Since. Yo los encontré por internet en un momento muy crítico, personal, pero también de mi empresa."
+  titulo: "Testimonio de una academia de ballet sobre Since Marketing"
+  descripcion: "La directora de una academia de ballet cuenta cómo Since la ayudó a construir su presencia digital y a sobreponerse a un momento crítico de su empresa."
+  alt: "Bailarina de la academia de ballet cliente de Since en el montaje Mujercitas"
+  video: /videos/testimonio-academia-ballet.mp4
+  poster: /img/testimonios/testimonio-academia-ballet.avif
+  poster_480: /img/testimonios/testimonio-academia-ballet-480.avif
+  poster_jpg: /img/testimonios/testimonio-academia-ballet.jpg
+  duracion: "PT44S"
+  duracion_texto: "0:44"
+  fecha: "2026-09-25T09:00:00-05:00"
+  transcripcion:
+    - quien: "Since"
+      texto: "Cuando se trata de resultados, me gusta mucho compartirlo, y hoy es un día de esos. Un mensaje que nos hizo muy felices: una marca que empezó a construir su presencia digital con nosotros."
+    - quien: "T. M."
+      texto: "Para mí realmente ha sido una tranquilidad trabajar con un equipo como el de Since. Yo los encontré por internet en un momento muy crítico mío, personal, pero también de mi empresa. Era la primera vez que ustedes trabajaban con un servicio como el mío. Me han ayudado el año pasado a sobreponerme de la crisis."
+    - quien: "Since"
+      texto: "Para nosotros como agencia de marketing digital no es un comentario más: es un caso de éxito. Es algo que nos hace sentir felices y orgullosos del trabajo que hacemos como equipo. Si tú también quieres empezar a construir resultados como estos, escríbenos. Empecemos ese nuevo proyecto juntos y hagamos que se convierta en una nueva meta para todos."

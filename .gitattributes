@@ -1,0 +1,21 @@
+# Normaliza los finales de línea a LF para todo el repo,
+# sin importar el sistema operativo o editor donde se edite.
+# Esto evita que Git marque como "modificado" un archivo que
+# solo cambió CRLF<->LF, y evita diffs con ruido en cada PR.
+* text=auto eol=lf
+
+# Binarios: nunca tocar finales de línea ni intentar diff de texto.
+*.avif binary
+*.webp binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.svg binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.pdf binary
+*.zip binary

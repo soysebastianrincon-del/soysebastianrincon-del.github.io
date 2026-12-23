@@ -1,0 +1,8 @@
+{%- comment -%} Lo propio del pie de Since México: WhatsApp y, solo en /contacto/, los créditos. {%- endcomment -%}
+  <div class="ancho pie__extra">
+    <p><a href="https://wa.me/{{ site.whatsapp_numero }}?text={{ 'Hola, quiero información sobre sus servicios de marketing digital' | url_encode | replace: '+', '%20' }}" data-whatsapp-link data-location="pie-icono" rel="nofollow noreferrer noopener" target="_blank" title="Escribir por WhatsApp a Since México">WhatsApp {{ site.telefono_visible }}</a></p>
+    <p><small>Agencia de marketing digital para empresas de México</small></p>
+    {%- if page.url == "/contacto/" %}
+    <p>Página web y SEO: <a href="https://juli.com.co/" target="_blank" rel="noopener">juli.com.co</a> · Anuncios y redes sociales: <a href="https://sebastianrincon.co/" target="_blank" rel="noopener">sebastianrincon.co</a></p>
+    {%- endif %}
+  </div>

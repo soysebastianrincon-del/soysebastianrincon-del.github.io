@@ -1,0 +1,31 @@
+{%- comment -%}
+  Hojas del sitio después de tema.css.
+  Páginas armadas con los componentes del tema (tema: componentes): solo los widgets (WhatsApp flotante, cookies y buscador).
+  El resto conserva su cuerpo de antes: capa compat del tema y el CSS viejo de Colombia dentro de @layer compat.viejo.
+{%- endcomment -%}
+{%- assign sitio_v = site.time | date: '%Y%m%d%H%M' %}
+{%- if page.tema == "componentes" %}
+  <link rel="stylesheet" href="{{ '/css/styles-home.css' | relative_url }}?v={{ sitio_v }}">
+  {%- if page.url == '/recursos-gratuitos/' %}
+  <style>{% include css/recursos-modal.css %}</style>
+  {%- endif %}
+{%- else %}
+  <link rel="stylesheet" href="{{ '/assets/tema/compat.css' | relative_url }}?v={{ sitio_v }}">
+  <style>
+  @layer compat.viejo {
+  {% include css/critical.css %}
+  {% include css/buscador-boton.css %}
+  {% include css/header.css %}
+  {% include css/buttons.css %}
+  {% if page.url == '/nosotros/' %}{% include css/slider.css %}{% endif %}
+  {% if page.testimonios_video %}{% include css/testimonios-video.css %}{% endif %}
+  {% if page.url == '/recursos-gratuitos/' %}{% include css/recursos.css %}{% endif %}
+  {% if page.url == '/servicios/agente-ia-ventas/' %}{% include css/agente-ia-ventas.css %}{% endif %}
+  }
+  </style>
+  <link rel="stylesheet" href="{{ '/css/styles-pages.css' | relative_url }}?v={{ sitio_v }}">
+{%- endif %}
+{%- comment -%} Rediseño (vista previa): fuentes propias y la hoja del diseño 5, al final para ganarle al tema. {%- endcomment %}
+<link rel="preload" href="{{ '/fuentes/archivo.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ '/fuentes/manrope.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/css/v2.css' | relative_url }}?v={{ sitio_v }}">

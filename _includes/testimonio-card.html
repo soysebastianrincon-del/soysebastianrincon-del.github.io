@@ -1,0 +1,29 @@
+<!-- _includes/testimonio-card.html -->
+{% assign t = include.testimonial %}
+{% assign clean_name = t.author | remove: "Dra. " | remove: "Dr. " | remove: "Sra. " | remove: "Sr. " %}
+{% assign name_parts = clean_name | split: " " %}
+{% assign initials = name_parts | first | slice: 0, 1 %}
+{% assign second_initial = "" %}
+{% if name_parts.size > 1 %}{% assign second_initial = name_parts[1] | slice: 0, 1 %}{% endif %}
+{% assign initials = initials | append: second_initial %}
+<article class="testimonio-card{% if include.destacado %} testimonio-card--destacado{% endif %}">
+  <div class="testimonio-cabecera">
+    <span class="testimonio-monograma" aria-hidden="true">{{ initials }}</span>
+    <span class="testimonio-comillas" aria-hidden="true">
+      <svg viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M9.5 0C4.25 2.6 0 8.1 0 14.1C0 19.4 3.3 23.2 7.7 23.2C11.6 23.2 14.5 20.1 14.5 16.4C14.5 12.8 12 10.1 8.7 10.1C7.9 10.1 7.2 10.2 6.6 10.5C7.3 6.9 10.2 3.4 13.6 1.6L9.5 0Z" fill="currentColor"/>
+        <path d="M27 0C21.75 2.6 17.5 8.1 17.5 14.1C17.5 19.4 20.8 23.2 25.2 23.2C29.1 23.2 32 20.1 32 16.4C32 12.8 29.5 10.1 26.2 10.1C25.4 10.1 24.7 10.2 24.1 10.5C24.8 6.9 27.7 3.4 31.1 1.6L27 0Z" fill="currentColor"/>
+      </svg>
+    </span>
+  </div>
+  <p class="testimonio-texto">{{ t.quote | strip | newline_to_br }}</p>
+  <footer class="testimonio-footer">
+    <div class="testimonio-datos">
+      <strong>{{ t.author }}</strong>
+      {% if t.role %}<span>{{ t.role }}</span>{% endif %}
+      {% if t.metric %}<span class="testimonio-metric">{{ t.metric }}</span>{% endif %}
+      {% if t.url %}<a class="testimonio-enlace" href="{{ t.url }}" target="_blank" rel="noopener" title="Opinión de {{ t.author }} en Google">Ver la opinión en Google&nbsp;↗</a>{% endif %}
+    </div>
+    <div class="testimonio-estrellas" aria-hidden="true">★★★★★</div>
+  </footer>
+</article>

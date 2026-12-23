@@ -1,0 +1,12 @@
+{%- comment -%}
+  Atributos del <body> (antes en _layouts/default.html): datos de WhatsApp que lee js/canales.js y Pagefind (buscador-indice.html).
+  Asunto del mensaje de WhatsApp: el h1 de la página, o su título si no hay h1. En la portada se deja vacío a propósito:
+  allí el título es el SEO completo y en un chat se lee mal.
+{%- endcomment -%}
+{%- capture _wa_asunto -%}
+  {%- unless page.url == '/' or page.url == '/index.html' -%}
+    {{ page.h1 | default: page.title }}
+  {%- endunless -%}
+{%- endcapture -%}
+{%- assign _wa_asunto = _wa_asunto | strip %}
+ data-wa-phone="{{ site.telefono }}" data-wa-event="whatsapp_contact" data-wa-message="Hola, quiero información sobre sus servicios de marketing digital{% if _wa_asunto != '' %} ({{ _wa_asunto | escape }}){% endif %}"{% if page.title %} data-wa-context="{{ page.title | escape }}"{% endif %}{% include buscador-indice.html %}

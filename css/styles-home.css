@@ -1,0 +1,35 @@
+---
+layout: compress
+---
+{%- comment -%} Páginas armadas con el tema (tema: componentes): solo los widgets del sitio, en la capa compat.viejo. {%- endcomment -%}
+@layer compat.viejo {
+{% include css/widgets.css %}
+{% include css/buscador-boton.css %}
+{% include css/buscador.css %}
+{%- comment -%} Sin compat.css, el buscador no tiene las variables viejas: se traducen a los tokens del tema solo dentro del buscador. {%- endcomment -%}
+:where(.buscador, .buscador-pagina, .buscador-boton) {
+  --color-primary: var(--negro); --color-primary-dark: var(--negro); --color-secondary: var(--texto-2);
+  --bg-main: var(--plata-xl); --bg-grey: var(--carta); --bg-content: var(--blanco-d);
+  --text-primary: var(--negro); --text-grey: var(--texto-2); --text-grey-dark: var(--texto-2); --text-black: var(--negro);
+  --shadow-card: 0 0 0 1px var(--plata); --radius-sm: var(--radio-s); --radius-card: var(--radio);
+  --space-m: clamp(1.5rem, 1.2rem + 1vw, 2rem); --space-xl: clamp(3.5rem, 2rem + 5vw, 6rem);
+  --font: "Roboto", system-ui, sans-serif;
+}
+/* Mapa de la sede (contacto): el iframe de 600 px no puede pasar del ancho de su columna */
+main iframe { inline-size: min(100%, 600px); block-size: auto; aspect-ratio: 5 / 4; border: 0; border-radius: var(--radio); }
+}
+
+/* Paquetes de precios al estilo de la referencia de Sebastián (2026-12-18): sello arriba a la derecha,
+   línea bajo el precio, checks de color y botón de ancho completo (contorno en los claros, amarillo en el destacado).
+   Fuera de capas para ganarle a precios.css del tema. */
+.paquetes .panel { gap: 14px; border-radius: 22px; }
+.paquetes .panel__sello { position: absolute; top: 22px; right: 22px; margin: 0; letter-spacing: .04em; text-transform: none; font-size: 13px; }
+.paquetes .panel h3 { padding-right: 120px; }
+.paquetes .panel__precio { align-self: stretch; display: grid; gap: 2px; padding-bottom: 22px; margin-bottom: 6px; border-bottom: 1px solid var(--linea, var(--plata)); font-size: 15px; }
+.paquetes .panel__precio b { font-size: clamp(40px, 4.6vw, 56px); }
+.paquetes .panel__lista li::before { color: #c99a06; }
+.paquetes .panel--destacado .panel__lista li::before { color: var(--amarillo); }
+.paquetes .panel .boton { align-self: stretch; justify-content: center; margin-top: auto; }
+.paquetes .panel:not(.panel--destacado) .boton { background: transparent; color: var(--negro); box-shadow: inset 0 0 0 1.5px var(--plata); }
+.paquetes .panel:not(.panel--destacado) .boton:hover { box-shadow: inset 0 0 0 1.5px var(--negro); }
+.paquetes .panel__para { min-height: 3.2em; }

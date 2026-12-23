@@ -1,0 +1,11 @@
+# Logos de plataformas y partners oficiales de Since
+# Usado en la sección "partners" de index.html (grid de tarjetas)
+# glow: color del halo detrás de la tarjeta (debe existir como variante en pages.css)
+
+partners:
+  - { alt: "Kommo Partner - CRM oficial de Since", src: "/img/logos-partners/kommo-crm-partner-since.avif", glow: "gold" }
+  - { alt: "Google Ads Partner de Since", src: "/img/logos-partners/google-ads-partner-since.avif", glow: "blue" }
+  - { alt: "Meta Ads Partner de Since", src: "/img/logos-partners/meta-ads-partner-since.avif", glow: "cyan" }
+  - { alt: "LinkedIn Ads Partner de Since", src: "/img/logos-partners/linkedin-ads-partner-since.avif", glow: "blue" }
+  - { alt: "Leadsy, partner de automatización de Since", src: "/img/logos-partners/leadsy-partner-since.avif", glow: "green" }
+  - { alt: "D'Noir, partner creativo de Since", src: "/img/logos-partners/dnoir-partner-since.avif", glow: "purple" }

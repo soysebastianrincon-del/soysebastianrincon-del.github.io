@@ -1,0 +1,59 @@
+---
+permalink: /404.html
+layout: default
+sin_hero: true
+title: Página no encontrada | Since Marketing Digital
+description: "Lo sentimos, la página que buscas no existe. Explora nuestros servicios de marketing digital o contáctanos para recibir ayuda."
+---
+<section class="wrapper text_center highlighted-title">
+  <h1>404</h1>
+  <h2>¡Ups! Esta página se ha perdido en el mundo digital</h2>
+  <p>Parece que el enlace que seguiste nos llevó a un callejón sin salida.</p>
+  <p>Pero no te preocupes, tenemos muchas otras páginas interesantes para ti.</p>
+</section> 
+
+<section class="wrapper two_columns">
+  <div class="highlighted-title">
+    <h3>¿Qué puedes hacer ahora?</h3>
+    <ul class="lista-desordenada">
+      <li>Volver a nuestra <a href="{{'/'|relative_url}}">página principal</a></li>
+      <li>Explorar nuestros <a href="{{'/servicios/'|relative_url}}">servicios de marketing digital</a></li>
+      <li>Leer nuestro <a href="{{'/blog/'|relative_url}}">blog con consejos y estrategias</a></li>
+      <li>Conocer más <a href="{{'/nosotros/'|relative_url}}">sobre Since Agencia de Marketing Digital</a></li>
+    </ul>
+  </div>
+  <div>
+    <img src="{{ 'img/since-icon.avif' | relative_url }}" width="300" height="300" alt="Since Marketing Digital" title="Since Marketing Digital" class="team-img" loading="lazy">
+  </div>
+</section>
+
+<section class="wrapper text_center">
+  <img src="{{ 'img/since-logo.avif' | relative_url }}" alt="Logotipo de Since Agencia de Marketing Digital" title="Logotipo de Since Agencia de Marketing Digital" width="320" height="100">
+  <p>¿Necesitas ayuda para encontrar lo que buscas?</p>
+  <p>Estamos aquí para ayudarte.</p>
+  <p>Nuestro equipo está listo para responder a todas tus preguntas</p>
+
+  {% include button.html text= "Contactar ahora" %}
+</section>
+
+<section class="bgr_cta">
+  <div class="wrapper">
+    <div class="contact-circles">
+      <div class="contact-overlay">
+        <img src="{{ 'img/phone-icon.svg' | relative_url }}" width="128" height="128" alt="Teléfono de Since México" title="Teléfono de Since México"
+          class="contact-circle">
+        {% capture enlace_texto %}+57 {{ site.telefono }}{% endcapture %}{% include enlace-contacto.html tipo="tel" class="contact-link" texto=enlace_texto %}
+      </div>
+      <div class="contact-overlay">
+        <img src="{{ 'img/whatsapp-icon.svg' | relative_url }}" width="128" height="128" alt="WhatsApp de Since México" title="WhatsApp de Since México"
+          class="contact-circle">
+        {% include enlace-contacto.html class="contact-link" texto=enlace_texto %}
+      </div>
+      <div class="contact-overlay">
+        <img src="{{ 'img/email-icon.svg' | relative_url }}" width="128" height="128" alt="Email" title="Email"
+          class="contact-circle">
+        {% include enlace-contacto.html tipo="mailto" class="contact-link" texto=site.email %}
+      </div>
+    </div>
+  </div>
+</section>

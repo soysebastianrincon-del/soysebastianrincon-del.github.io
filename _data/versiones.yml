@@ -1,0 +1,14 @@
+# hreflang entre las sedes de Since. Copia en since-web y since-ecuador cuando México se publique.
+# x-default = es-CO. Solo páginas con texto propio en cada país.
+home:
+  es-CO: https://agenciasincemarketing.com/
+  es-EC: https://agenciamarketingecuador.com/
+  es-MX: https://agenciasincemarketing.mx/
+paginas-web:
+  es-CO: https://agenciasincemarketing.com/servicios/creacion-paginas-web/
+  es-EC: https://agenciamarketingecuador.com/servicios/creacion-paginas-web/
+  es-MX: https://agenciasincemarketing.mx/servicios/creacion-paginas-web/
+agente-ia:
+  es-CO: https://agenciasincemarketing.com/servicios/agente-ia-ventas/
+  es-EC: https://agenciamarketingecuador.com/servicios/agente-ia-ventas/
+  es-MX: https://agenciasincemarketing.mx/servicios/agente-ia-ventas/

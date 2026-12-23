@@ -1,0 +1,125 @@
+---
+layout: servicios
+tema: componentes
+css:
+- portada
+- secciones
+title: Diseño de páginas web en México | Since Marketing
+description: 'Diseño de páginas web y tiendas Shopify en México: sitios rápidos en el celular, listos para SEO y con WhatsApp en cada página. Cotiza por WhatsApp.'
+h1: Diseño de páginas web en México pensadas para que te coticen
+hero: /img/paginas-web-agencia-marketing-digital-since.avif
+excerpt: Sitios corporativos, sitios con blog y tiendas Shopify que cargan rápido en el celular, explican lo que haces y llevan a escribirte.
+jpg: /img/paginas-web-agencia-marketing-digital-since-1440.jpg
+alt: Diseño de páginas web en México
+date: '2026-12-18'
+last_modified_at: '2026-12-18'
+sitemap:
+  changefreq: monthly
+  priority: 0.9
+version: paginas-web
+wa_mensaje: Hola, vengo de la página de diseño de páginas web en méxico de Since México y quiero una cotización.
+incluye:
+- titulo: Estructura pensada para vender
+  texto: Una página por servicio, una para contacto y las secciones que responden lo que tu cliente pregunta antes de comprar.
+- titulo: Velocidad y celular primero
+  texto: Sitios que cargan rápido con datos móviles y se ven bien en cualquier pantalla.
+- titulo: Base de SEO desde el código
+  texto: Títulos, descripciones, datos estructurados, sitemap y medición listos desde el día uno.
+- titulo: Tiendas Shopify
+  texto: Catálogo con pedidos por WhatsApp o tienda con pago en línea, con envíos y formas de pago configurados.
+proceso:
+- titulo: Brief
+  texto: Platicamos de tu negocio, tus clientes y tus servicios.
+- titulo: Estructura y textos
+  texto: Definimos páginas y contenido.
+- titulo: Diseño y desarrollo
+  texto: Construimos el sitio y lo revisas.
+- titulo: Publicación y medición
+  texto: Lo publicamos con Analytics y Search Console conectados.
+cifras:
+- valor: '+100'
+  pieza: matriz
+  texto: empresas atendidas por Since desde 2018.
+- valor: '2018'
+  pieza: anios
+  texto: año en que Since empezó a hacer marketing digital para pymes.
+- valor: '1'
+  pieza: equipo
+  texto: solo equipo para estrategia, diseño, anuncios y medición.
+faq:
+- pregunta: ¿Cuánto cuesta una página web en México?
+  respuesta: Depende del número de páginas, si lleva blog, si es bilingüe o si es tienda en línea. Te enviamos una cotización por escrito en pesos mexicanos.
+- pregunta: ¿Cuánto tarda en estar lista?
+  respuesta: Un sitio corporativo suele tomar de tres a seis semanas, según qué tan rápido nos compartas información y aprobaciones.
+- pregunta: ¿Tengo que pagar mensualidad?
+  respuesta: No a Since. Solo pagas el dominio y el hosting, que quedan a tu nombre.
+- pregunta: ¿Hacen tiendas en línea?
+  respuesta: Sí, en Shopify, con pago con tarjeta o con pedidos por WhatsApp.
+- pregunta: ¿El sitio queda listo para SEO?
+  respuesta: Sí, la base técnica de SEO va incluida. El trabajo continuo de posicionamiento es un servicio aparte.
+otros:
+- titulo: Posicionamiento SEO
+  url: /servicios/posicionamiento-web-seo/
+  grupo: seo
+  enlace: Ver el posicionamiento SEO
+  texto: Aparecer en Google y en Google Maps cuando en México buscan lo que vendes.
+- titulo: Campañas en Google Ads y Meta Ads
+  url: /servicios/campanas-ads-y-embudos-de-venta/
+  grupo: pauta
+  enlace: Ver las campañas de anuncios
+  texto: Anuncios con embudo hasta WhatsApp, medidos en cotizaciones y ventas.
+- titulo: Manejo de redes sociales
+  url: /servicios/administracion-redes-sociales/
+  grupo: redes
+  enlace: Ver el manejo de redes sociales
+  texto: Calendario, diseños, copies y campañas en Meta para Instagram, Facebook, TikTok y LinkedIn. Desde $9,500 MXN + IVA al mes.
+- titulo: Branding
+  url: /servicios/branding/
+  grupo: marca
+  enlace: Ver el branding
+  texto: Logo, colores, tipografías y manual de marca para verte igual en todos lados.
+- titulo: Agente de IA para WhatsApp
+  url: /servicios/agente-ia-ventas/
+  grupo: ia
+  enlace: Ver el agente de IA
+  texto: Contesta, filtra y agenda por WhatsApp a cualquier hora.
+---
+{% include tema/hero.html h1="Diseño de páginas web en México" h1_marca="pensadas para que te coticen" texto="Sitios corporativos, sitios con blog y tiendas Shopify que cargan rápido en el celular, explican lo que haces y llevan a escribirte." boton="Cotizar por WhatsApp" mensaje=page.wa_mensaje ubicacion="hero" garantia="Tus cuentas quedan a tu nombre desde el primer día." pantalla="web" %}
+
+<section class="banda" aria-labelledby="que-hacemos">
+  <div class="ancho columnas">
+    <div class="cabeza columnas__fija aparece">
+      <h2 id="que-hacemos">Un sitio que trabaja como vendedor</h2>
+      {% include tema/pantalla.html tipo="web" %}
+    </div>
+    <div class="pila aparece">
+      <p>Tu página web es lo primero que revisa un cliente serio antes de escribirte. Si tarda en cargar o no se entiende qué haces, se va.</p>
+      <p>Hacemos sitios ligeros, con una página por servicio, textos claros y el botón de WhatsApp siempre a la vista. La estructura para SEO va desde el código.</p>
+      <p>El dominio y el sitio quedan a tu nombre. Sin plantillas con mensualidad ni hosting costoso.</p>
+    </div>
+  </div>
+</section>
+
+<section class="banda banda--plata" aria-labelledby="incluye">
+  <div class="ancho columnas">
+    <div class="cabeza columnas__fija aparece">
+      <h2 id="incluye">Qué incluye el servicio</h2>
+      <p>Lo que el equipo hace por tu negocio, con lo que recibes cada mes o al entregar.</p>
+    </div>
+    <div class="srv__lista">
+      {%- for f in page.incluye %}
+      <div class="srv__item aparece"><span class="srv__n">0{{ forloop.index }}</span><h3>{{ f.titulo }}</h3><div class="srv__panel"><p>{{ f.texto }}</p></div></div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{% include tema/pasos.html id="proceso" titulo="Cómo trabajamos, paso a paso" intro="Cuatro pasos claros desde el primer mensaje." pasos=page.proceso %}
+
+{% include tema/dif.html id="cifras" titulo="Un solo equipo responsable de tus resultados" items=page.cifras boton="Cotizar por WhatsApp" mensaje=page.wa_mensaje ubicacion="cifras-web" garantia="Tus cuentas quedan a tu nombre desde el primer día." %}
+
+{% include tema/faq.html id="preguntas" titulo="Preguntas frecuentes" %}
+
+{% include tema/srv.html id="otros" clase="banda--plata" titulo="Otros servicios de Since México" items=page.otros %}
+
+{% include tema/cierre.html titulo="Cotiza con Since México" texto="Cuéntanos qué vendes y qué páginas necesitas, y te enviamos la propuesta de tu sitio." boton="Escribir por WhatsApp" mensaje=page.wa_mensaje ubicacion="cierre-web" garantia="Tus cuentas quedan a tu nombre desde el primer día." sello=true %}

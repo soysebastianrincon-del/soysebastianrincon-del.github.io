@@ -1,0 +1,319 @@
+/* Componente único de testimonios: tarjeta con monograma + cita, reutilizada
+   en variante "split" (intro + pila desfasada) y variante "grid" (muro masonry). */
+.testimonios {
+  padding-block: var(--space-xl);
+}
+
+/* Variante: intro a la izquierda + pila de tarjetas desfasada a la derecha */
+.testimonios-split.two_columns {
+  align-items: center;
+}
+
+.testimonios-intro {
+  gap: 1.25rem;
+}
+
+.testimonios-flourish {
+  display: inline-flex;
+  width: 48px;
+  height: 48px;
+  color: var(--color-primary);
+}
+
+.testimonios-flourish svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.testimonios-cta {
+  margin-top: 0.5rem;
+}
+
+.pila-testimonios {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 460px;
+  margin-inline: auto;
+}
+
+.pila-testimonios .testimonio-card {
+  margin-bottom: 0;
+}
+
+.pila-testimonios .testimonio-card--destacado {
+  transform: translateX(-2.5rem);
+  z-index: 2;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+}
+
+.pila-testimonios .testimonio-card--destacado:hover {
+  transform: translateX(-2.5rem) translateY(-6px);
+}
+
+@media (max-width: 860px) {
+  .pila-testimonios .testimonio-card--destacado,
+  .pila-testimonios .testimonio-card--destacado:hover {
+    transform: translateY(-4px);
+  }
+}
+
+.testimonios-grid {
+  columns: 3 320px;
+  -webkit-column-gap: 1.5rem;
+  column-gap: 1.5rem;
+  width: min(100%, 1200px);
+  margin-inline: auto;
+}
+
+.testimonio-card {
+  display: inline-block;
+  width: 100%;
+  box-sizing: border-box;
+  -webkit-column-break-inside: avoid;
+  break-inside: avoid;
+  margin-bottom: 1.5rem;
+  padding: 2.25rem 1.75rem 1.5rem;
+  background: linear-gradient(160deg, var(--bg-main, #141820) 0%, #000 75%);
+  border: 1px solid rgba(221, 179, 8, 0.16);
+  border-radius: var(--radius-card);
+  position: relative;
+  transition: var(--transition-standard, transform 0.35s ease, border-color 0.35s ease);
+}
+
+.testimonio-card:hover {
+  transform: var(--transform-lift, translateY(-6px));
+  border-color: var(--color-primary);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+}
+
+.testimonio-card--destacado {
+  background: linear-gradient(160deg, rgba(221, 179, 8, 0.16) 0%, #000 75%);
+  border-color: var(--color-primary);
+}
+
+.testimonio-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.testimonio-monograma {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-primary);
+  background: rgba(221, 179, 8, 0.1);
+  color: var(--color-primary);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+}
+
+.testimonio-comillas {
+  display: inline-flex;
+  width: 30px;
+  height: 22px;
+  color: var(--color-primary);
+  opacity: 0.7;
+}
+
+.testimonio-comillas svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.testimonio-texto {
+  color: #fff;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  font-style: italic;
+  margin: 0 0 1.75rem;
+}
+
+.testimonio-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.testimonio-datos {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.testimonio-datos strong {
+  color: #fff;
+  font-size: 0.92rem;
+  font-style: normal;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.testimonio-datos span {
+  color: var(--color-primary);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.testimonio-enlace {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: #fff;
+  font-size: 0.8rem;
+  text-underline-offset: 3px;
+}
+
+.testimonio-metric {
+  color: var(--text-grey-dark, #e7e7e7) !important;
+  text-transform: none !important;
+  opacity: 0.8;
+}
+
+.testimonio-estrellas {
+  color: var(--color-primary);
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  align-self: start;
+  white-space: nowrap;
+}
+
+/* Grilla de tarjetas con texto (FAQ, diferenciales, sectores, servicios relacionados).
+   Flex con wrap: las tarjetas de una fila incompleta se estiran hasta llenar el ancho. */
+:is(.tarjetas-2col, .tarjetas-3col) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-m);
+  margin-inline: auto;
+
+  .testimonio-card {
+    flex: 1 1 var(--tarjeta-base);
+    margin-bottom: 0;
+
+    :is(h3, h4) {
+      font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem);
+      max-width: none;
+      margin: 0 0 0.75em;
+    }
+
+    :is(p, li) { color: var(--text-grey-dark); }
+    p { margin: 0 0 1em; }
+    > :last-child { margin-bottom: 0; }
+  }
+}
+
+.tarjetas-2col {
+  --tarjeta-base: min(100%, 380px);
+  width: min(100%, 1000px);
+}
+
+.tarjetas-3col {
+  --tarjeta-base: min(100%, 300px);
+  width: min(100%, 1200px);
+
+  /* 4 tarjetas: 2 + 2 en vez de 3 + 1 */
+  &:has(> :nth-child(4):last-child) { --tarjeta-base: min(100%, max(40%, 300px)); }
+}
+
+@media (max-width: 640px) {
+  .testimonios-grid {
+    columns: 1;
+  }
+}
+
+/* Variante: filas a todo el ancho con imagen (logo/foto) a un lado y cita al otro */
+.testimonios-filas {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+  width: min(100%, 1080px);
+  margin-inline: auto;
+}
+
+.testimonio-fila {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+}
+
+.testimonio-fila--invertida {
+  flex-direction: row-reverse;
+}
+
+.testimonio-fila-imagen {
+  flex: 0 0 260px;
+}
+
+.testimonio-fila-imagen-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: #fff;
+  border: 1px solid rgba(221, 179, 8, 0.25);
+  border-radius: 20px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+}
+
+.testimonio-fila-imagen-inner img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.testimonio-fila-contenido {
+  flex: 1;
+  min-width: 0;
+}
+
+.testimonio-fila-contenido .testimonio-comillas {
+  margin-bottom: 1rem;
+}
+
+.testimonio-fila-contenido .testimonio-texto {
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+
+.testimonio-fila-contenido .testimonio-footer {
+  border-top: none;
+  padding-top: 0;
+}
+
+@media (max-width: 720px) {
+  .testimonio-fila,
+  .testimonio-fila--invertida {
+    flex-direction: column;
+    gap: 1.5rem;
+    text-align: center;
+  }
+
+  .testimonio-fila-imagen {
+    flex: 0 0 auto;
+    width: 180px;
+  }
+
+  .testimonio-fila-contenido .testimonio-comillas {
+    margin-inline: auto;
+  }
+
+  .testimonio-fila-contenido .testimonio-footer {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}

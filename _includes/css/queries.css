@@ -1,0 +1,303 @@
+@media (max-width: 480px) {
+  .client-logo {
+    flex: 0 0 120px;
+    height: 60px;
+  }
+
+  .slider-content {
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero::before {
+    background: rgba(1, 1, 1, 0.8);
+  }
+
+  .hero-services::before {
+    background: linear-gradient(
+      to bottom,
+      rgba(1, 1, 1, 0.9) 0%,
+      rgba(1, 1, 1, 0.6) 100%
+    );
+  }
+
+  .hero h1,
+  .hero-services h1,
+  .hero p,
+  .hero-services p {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9);
+    text-align: center;
+  }
+
+  .highlight-card {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .clients-slider {
+    padding: 2rem 0;
+  }
+
+  .slider-container {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .slider-nav {
+    position: static;
+    order: 2;
+  }
+
+  .slider-track {
+    order: 1;
+    width: 100%;
+  }
+
+  .slider-content {
+    gap: 1rem;
+    -webkit-animation-duration: 20s;
+            animation-duration: 20s;
+  }
+
+  .tarjeta-testimonio {
+    height: auto;
+    min-height: 200px;
+  }
+
+  .imagen-testimonio {
+    width: 40%;
+    height: 100%;
+  }
+
+  .client-logo {
+    flex: 0 0 150px;
+    height: 80px;
+    padding: 0.5rem;
+  }
+
+  .slider-title {
+    margin-bottom: 2rem;
+  }
+
+  /* Navegación móvil */
+  .slider-nav-mobile {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    order: 3;
+  }
+
+  .post-content {
+    display: grid;
+    place-content: center;
+    place-items: center;
+  }
+  .post-content img {
+    position: relative;
+    display: block;
+    width: 100%;
+    margin: 1.5rem 0;
+    right: auto;
+  }
+
+  .post-content h3,
+  .post-content h2,
+  .post-content h1,
+  .post-content p {
+    width: 100%;
+  }
+
+  .vertical-text::before {
+    content: "Agencia de marketing digital en Colombia";
+    font-size: 12px;
+  }
+
+  .vertical-text {
+    right: 8px;
+    top: 40%;
+  }
+
+  .paquetes-container {
+    grid-template-columns: 1fr;
+  }
+
+  .paquete-card {
+    max-width: 100%;
+  }
+
+  .space-services-individual::before {
+    background: url("../img/space-bg-tablet.avif") center/cover no-repeat;
+    background-attachment: fixed;
+  }
+}
+
+/* Mobile - ocultar astronautas completamente */
+@media (max-width: 1023px) {
+  .astronaut-floating {
+    display: none !important;
+  }
+
+  .service-individual-section {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .services-individual-intro {
+    justify-content: center;
+  }
+
+  .services-intro-content {
+    text-align: center;
+  }
+}
+
+.astronaut-floating {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+.astronaut-floating.active {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+
+@media (min-width: 1024px) {
+  .astronaut-floating {
+    position: fixed;
+    width: min(100%, 480px);
+    height: auto;
+    z-index: 100;
+    top: 50%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+      visibility 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    pointer-events: none;
+    transform: translateY(-20%);
+  }
+
+  .astronaut-floating.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .astronaut-floating img {
+    width: 100%;
+    height: auto;
+    -webkit-filter: drop-shadow(0 0 20px rgba(221, 179, 8, 0.5));
+    filter: drop-shadow(0 0 20px rgba(221, 179, 8, 0.5));
+    -webkit-animation: astronaut-gentle-float 8s ease-in-out infinite;
+    animation: astronaut-gentle-float 8s ease-in-out infinite;
+  }
+
+  /* Posiciones específicas por data-service */
+  .astronaut-floating[data-service="1"],
+  .astronaut-floating[data-service="3"] {
+    right: 8%;
+  }
+
+  .astronaut-floating[data-service="2"],
+  .astronaut-floating[data-service="4"] {
+    left: 8%;
+  }
+
+  /* Animación de flotación */
+  @-webkit-keyframes astronaut-gentle-float {
+    0%,
+    100% {
+      transform: translateY(-50%) translateY(0) rotate(0deg);
+    }
+    25% {
+      transform: translateY(-50%) translateY(-15px) rotate(3deg);
+    }
+    50% {
+      transform: translateY(-50%) translateY(0) rotate(0deg);
+    }
+    75% {
+      transform: translateY(-50%) translateY(-10px) rotate(-3deg);
+    }
+  }
+  @keyframes astronaut-gentle-float {
+    0%,
+    100% {
+      transform: translateY(-50%) translateY(0) rotate(0deg);
+    }
+    25% {
+      transform: translateY(-50%) translateY(-15px) rotate(3deg);
+    }
+    50% {
+      transform: translateY(-50%) translateY(0) rotate(0deg);
+    }
+    75% {
+      transform: translateY(-50%) translateY(-10px) rotate(-3deg);
+    }
+  }
+
+  .partners {
+    grid-template-columns: minmax(320px, 480px) 1fr;
+    gap: 4em;
+  }
+}
+
+@media (max-width: 768px) {
+  .equipo-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 1.5rem;
+  }
+  
+  .equipo-card-content {
+    padding: 1rem;
+    
+    h3, .h3 {
+      font-size: 1.1rem;
+    }
+    
+    .equipo-cargo {
+      font-size: 0.85rem;
+    }
+  }
+}
+
+/* Hero de servicios y posts en movil: compacto. Las reglas base
+   (min-height 90vh y offset 320px del logo) son del diseno de escritorio. */
+@media (max-width: 768px) {
+  .hero-services {
+    min-height: auto;
+    padding-block-start: 100px;
+  }
+
+  .hero-services .wrapper {
+    padding-block-start: 1rem;
+  }
+
+  .img-bottom {
+    inset-block-start: 0;
+  }
+
+  .img-bottom img {
+    display: block;
+    width: min(200px, 60%);
+    height: auto;
+    aspect-ratio: 560 / 629;
+    object-fit: contain;
+    margin-inline: auto;
+  }
+}
+
+/* Barra fija compacta en moviles pequenos: logo 112px + padding 8px (~53px de alto) */
+@media (max-width: 480px) {
+  .main-menu {
+    padding-block: 0.5rem;
+  }
+
+  .logo img {
+    width: 112px;
+    height: auto;
+  }
+
+  .hero-services {
+    padding-block-start: 64px;
+  }
+}

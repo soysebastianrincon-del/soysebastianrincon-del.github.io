@@ -1,0 +1,28 @@
+{%- comment -%}
+  Alianza de dos especialistas en las páginas de SEO y diseño web (decisión de Julián, 2026-12-10): Since en marketing y Julián Franco en SEO y desarrollo web.
+  La home no la lleva: allí la marca es solo Since.
+  Parámetros: id, titulo, intro, since (texto de Since), julian (texto de Julián), juntos (qué gana el cliente), alt_s, alt_j (alt con variantes de la keyword).
+{%- endcomment -%}
+<section class="banda banda--plata" aria-labelledby="{{ include.id }}">
+  <div class="ancho pila">
+    <div class="cabeza cabeza--centro aparece">
+      <ul class="avatares" aria-label="Los dos especialistas">
+        <li><img src="{{ '/img/equipo-sebastian-rincon.avif' | relative_url }}" width="300" height="350" alt="{{ include.alt_s }}" title="Sebastián Rincón, CEO de Since" loading="lazy" decoding="async"></li>
+        <li><img src="{{ '/img/equipo-julian-franco.avif' | relative_url }}" width="300" height="350" alt="{{ include.alt_j }}" title="Julián Franco, especialista asociado de Since en SEO y desarrollo web" loading="lazy" decoding="async"></li>
+      </ul>
+      <h2 id="{{ include.id }}">{{ include.titulo }}</h2>
+      <p>{{ include.intro }}</p>
+    </div>
+    <div class="columnas aparece">
+      <div class="pila">
+        <h3>Since: marketing digital desde 2018 y más de 100 empresas atendidas entre todos sus países</h3>
+        <p>{{ include.since }}</p>
+      </div>
+      <div class="pila">
+        <h3>Julián Franco: desarrollo web desde 2009 y SEO desde 2016</h3>
+        <p>{{ include.julian }}</p>
+      </div>
+    </div>
+    <p class="aparece">{{ include.juntos }}</p>
+  </div>
+</section>

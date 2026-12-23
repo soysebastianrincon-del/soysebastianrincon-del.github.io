@@ -1,0 +1,49 @@
+# Menú del tema since-tema (cabecera y pie) de Since México.
+# La cabecera muestra cada grupo como un enlace a su índice; los hijos salen en el pie.
+- texto: Servicios
+  url: /servicios/
+  title: Servicios de marketing digital en México
+  prefijo: /servicios/
+  desplegable: true
+  hijos:
+    - { texto: Manejo de redes sociales, url: /servicios/administracion-redes-sociales/, title: Administración de redes sociales }
+    - { texto: Diseño páginas web, url: /servicios/creacion-paginas-web/, title: Diseño páginas web }
+    - { texto: Agente de IA para ventas, url: /servicios/agente-ia-ventas/, title: Agente de IA para ventas }
+    - { texto: Posicionamiento SEO, url: /servicios/posicionamiento-web-seo/, title: Posicionamiento SEO }
+    - { texto: Publicidad digital, url: /servicios/campanas-ads-y-embudos-de-venta/, title: Publicidad digital }
+    - { texto: Diseño y branding, url: /servicios/branding/, title: Diseño y branding }
+- texto: Ciudades
+  url: /ciudades/
+  title: Marketing digital por ciudad en México
+  hijos:
+    - { texto: Marketing digital CDMX, url: /marketing-digital-cdmx/, title: Agencia de marketing digital en CDMX }
+    - { texto: Marketing digital Toluca, url: /marketing-digital-toluca/, title: Agencia de marketing digital en Toluca }
+    - { texto: Marketing digital Monterrey, url: /marketing-digital-monterrey/, title: Agencia de marketing digital en Monterrey }
+    - { texto: Marketing digital Guadalajara, url: /marketing-digital-guadalajara/, title: Agencia de marketing digital en Guadalajara }
+    - { texto: Marketing digital Puebla, url: /marketing-digital-puebla/, title: Agencia de marketing digital en Puebla }
+    - { texto: Marketing digital Querétaro, url: /marketing-digital-queretaro/, title: Agencia de marketing digital en Querétaro }
+- texto: Industrias
+  url: /sectores/
+  title: Marketing digital por giro en México
+  hijos:
+    - { texto: Abogados y contadores, url: /marketing-digital-para-abogados-y-contadores/, title: Marketing digital para abogados y contadores }
+    - { texto: Médicos y consultorios, url: /marketing-digital-para-clinicas-y-consultorios/, title: Marketing digital para clínicas y consultorios }
+    - { texto: Escuelas y universidades, url: /marketing-digital-para-colegios-y-universidades/, title: Marketing digital para colegios y universidades }
+    - { texto: Agencias de autos, url: /marketing-digital-para-concesionarios/, title: Marketing digital para concesionarios }
+    - { texto: Constructoras, url: /marketing-digital-para-constructoras/, title: Marketing digital para constructoras }
+    - { texto: Ecommerce, url: /marketing-digital-para-ecommerce/, title: Marketing digital para ecommerce }
+    - { texto: Empresas B2B, url: /marketing-digital-para-empresas-b2b/, title: Marketing digital para empresas B2B }
+    - { texto: Hoteles y turismo, url: /marketing-digital-para-hoteles-y-turismo/, title: Marketing digital para hoteles y turismo }
+    - { texto: Inmobiliarias, url: /marketing-digital-para-inmobiliarias/, title: Marketing digital para inmobiliarias }
+    - { texto: Restaurantes, url: /marketing-digital-para-restaurantes/, title: Marketing digital para restaurantes }
+- texto: Blog y recursos
+  url: /blog/
+  title: Blog de marketing de Since
+  prefijo: /blog/
+  hijos:
+    - { texto: Testimonios de clientes, url: /testimonios-de-clientes/, title: Clientes de Since }
+    - { texto: Casos de éxito, url: /casos-exito-latinoamerica/, title: Casos de éxito de Since }
+    - { texto: Blog de marketing, url: /blog/, title: Blog de marketing de Since }
+    - { texto: Guías descargables, url: /recursos-gratuitos/, title: Guías de marketing digital para descargar }
+- { texto: Nosotros, url: /nosotros/, title: Página de nosotros de Since }
+- { texto: Contacto, url: /contacto/, title: Página de contacto de Since }

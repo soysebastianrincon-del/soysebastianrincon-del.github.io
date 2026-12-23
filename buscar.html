@@ -1,0 +1,25 @@
+---
+layout: general
+title: "Buscar en Since Marketing"
+description: "Busca en Since Marketing servicios de marketing digital, precios, casos de éxito y guías del blog desde una sola caja."
+h1: "Buscar en Since Marketing"
+permalink: /buscar/
+sitemap: false
+noindex: true
+---
+{%- comment -%}
+  Buscador a página completa (/buscar/?q=). Mismo panel que el diálogo de la cabecera;
+  noindex (head.html) y fuera del índice de Pagefind (buscador-indice.html salta los noindex).
+  El h1 lo pinta header.html (layout general, rama hero-services sin botón ni imagen).
+{%- endcomment -%}
+<section class="buscador-pagina" data-buscador-pagina>
+  <form class="buscador-form" action="{{ '/buscar/' | relative_url }}" method="get" role="search">
+    <label for="buscador-pagina-q" class="visualmente-oculto">Buscar en Since Marketing</label>
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+    <input id="buscador-pagina-q" name="q" type="search" placeholder="Busca servicios, precios y casos de éxito" autocomplete="off" spellcheck="false" enterkeyhint="search" data-buscador-input>
+  </form>
+  <noscript>
+    <p class="buscador-pagina__sin-js">El buscador necesita JavaScript. Revisa los <a href="{{ '/servicios/' | relative_url }}">servicios de marketing digital</a>, los <a href="{{ '/casos-exito-latinoamerica/' | relative_url }}">casos de éxito</a> o el <a href="{{ '/blog/' | relative_url }}">blog de marketing digital</a>.</p>
+  </noscript>
+  {% include buscador-panel.html id="pagina" %}
+</section>

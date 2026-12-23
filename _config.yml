@@ -1,0 +1,149 @@
+# Configuración básica
+url: "https://soysebastianrincon-del.github.io"
+vista_previa: true  # vista previa del rediseño: noindex en todo el sitio y robots.txt cerrado
+baseurl: ""
+title: Since Marketing
+description: "Agencia de marketing digital en México para pymes: redes sociales, Google Ads, Meta Ads, SEO, páginas web y branding."
+lang: "es"
+email: contacto@agenciasincemarketing.com
+telefono: 529999049023
+telefono_visible: "+52 1 999 904 9023"
+
+# Tema compartido since-tema (desde el 2026-12-15). Claves que leen sus componentes.
+theme: since-tema
+html_lang: "es-MX"
+pais: mx                          # marca México en el selector de país del pie
+moneda: MXN
+separador_miles: ","
+cta_modo: whatsapp                # todos los CTA del tema van a WhatsApp con el mensaje de cada botón
+whatsapp_numero: "529999049023"   # 52 + número de México (formato de wa.me)
+wa_mensaje: "Hola, quiero información sobre sus servicios de marketing digital"
+cta_barra: Cotizar
+logo_alt: "Since Marketing México"
+pie_texto: "Agencia de marketing digital para empresas de México: redes sociales, Google Ads, Meta Ads, SEO y páginas web."
+sass:
+  style: compressed
+  sourcemap: never
+
+# Social media
+social:
+  instagram: https://www.instagram.com/sinceagenciamarketingdigital
+  facebook: https://www.facebook.com/SinceAgenciaDigital?locale=es_LA
+  linkedin: https://www.linkedin.com/company/since-agencia-marketing-digital
+  tiktok: https://www.tiktok.com/@sincemarketingdigital
+
+# Jekyll configuración
+markdown: kramdown
+
+permalink: :slug/
+
+# Compresión HTML
+compress_html:
+  clippings: []
+  comments: []
+  endings: []
+  ignore: []
+  envs: []
+  blanklines: false
+  profile: false
+  startings: []
+
+# Colecciones
+collections:
+  servicios:
+    output: true
+    permalink: /servicios/:path/
+  posts:
+    output: true
+    permalink: /blog/:slug/
+
+# Configuración por defecto
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+      author: "Since Marketing"
+      comments: true
+
+# Categorías del blog para Liquid
+blog_categories:
+  estrategias-marketing:
+    name: "Estrategias de Marketing Digital"
+    description: "Técnicas, tendencias y optimización que transforman negocios"
+    color: "#ddb308"
+    icon: "📈"
+
+  casos-estudio:
+    name: "Casos de Éxito"
+    description: "Resultados reales de nuestros clientes"
+    color: "#2563eb"
+    icon: "🎯"
+
+# Orden de categorías
+category_order:
+  - estrategias-marketing
+  - casos-estudio
+
+# Excluir archivos
+# Plugins
+# jekyll-redirect-from: genera paginas de respaldo (meta refresh) en las URLs antiguas
+# a partir de `redirect_from:`. Los 301 reales los da Cloudflare (Bulk Redirects y _redirects).
+plugins:
+  - jekyll-redirect-from
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
+  - .jekyll-cache
+  - .jekyll-metadata
+  - .git
+  - README.md
+  - LICENSE
+  - package.json
+  - package-lock.json
+  - gulpfile.js
+  - _plans
+  - scripts
+  - .agents
+  - .claude
+  - .playwright-mcp
+  - .vscode
+  - "*.log"
+  - _site_test
+  - _site_test2
+  - "CLAUDE.md"
+  - .github
+
+# Incluir archivos
+include:
+  - .well-known
+  - _redirects
+
+# Mantener archivos
+keep_files:
+  - .git
+  - .avif
+  - .svg
+
+# Variables SEO
+logo: /img/since-logo.avif
+twitter:
+  username: since
+  card: summary_large_image
+
+# Sitemap
+sitemap:
+  filename: sitemap.xml
+  exclude:
+    - "/404.html"
+    - "/css/**/*"
+    - "/js/**/*"
+    - "/blog/optimizacion-resultados/"
+  include_posts:
+    - "/blog/"
+  change_frequency_name: "change_frequency"
+  priority_name: "priority"

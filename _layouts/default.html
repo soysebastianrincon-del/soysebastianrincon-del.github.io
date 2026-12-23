@@ -1,0 +1,21 @@
+---
+layout: tema-base
+---
+{%- comment -%}
+  Desde el 2026-12-15 el esqueleto (head, cabecera, pie y scripts) es el del tema since-tema: tema-base, con los enganches
+  seo.html, schema.html, analitica-*.html, cuerpo-atributos.html, head-extra.html, menu-extra.html, pie-extra.html y cierre-body.html.
+  Las páginas no cambian su layout: page.layout sigue decidiendo el schema y el hero.
+  tema: componentes en el front matter = página armada con los componentes del tema (sin hero viejo ni capa compat).
+  sin_hero: true quita la cabecera (la 404 usa default y heredaba el hero de la portada).
+{%- endcomment -%}
+{%- if page.tema == "componentes" -%}
+{{ content }}
+{%- else -%}
+  {% unless page.sin_hero %}{% include header.html %}{% endunless %}
+  {% if page.resumen %}
+  <section class="wrapper">
+    <p class="resumen"><strong>En resumen:</strong> {{ page.resumen }}</p>
+  </section>
+  {% endif %}
+  {{ content }}
+{%- endif %}

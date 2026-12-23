@@ -1,0 +1,18 @@
+{% assign logos = site.data.logos[include.group] %}
+{% assign total_items = logos | size %}
+<section class="slider" data-pagefind-ignore>
+  <div class="gallery-slider">
+    <div class="slide-container" style="--items-count: {{ total_items | times: 2 }};">
+      {% for logo in logos %}
+        <figure>
+          <img src="{{ logo.src | relative_url }}" alt="{{ logo.alt }}" title="{{ logo.alt }}" loading="lazy" decoding="async" width="120" height="120">
+        </figure>
+      {% endfor %}
+      {% for logo in logos %}
+        <figure>
+          <img src="{{ logo.src | relative_url }}" alt="{{ logo.alt }}" title="{{ logo.alt }}" loading="lazy" decoding="async" width="120" height="120">
+        </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>

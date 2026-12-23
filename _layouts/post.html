@@ -1,0 +1,109 @@
+---
+layout: default
+---
+
+<article class="wrapper" itemscope itemtype="http://schema.org/BlogPosting">
+  {% include blog-breadcrumbs.html %}
+  
+  <div itemprop="articleBody" class="post_content">
+    <div class="flow">
+      {{ content }}
+      {% if page.faq_visible and page.faq %}
+      <section class="post-faq flow" aria-labelledby="preguntas-frecuentes">
+        <h2 id="preguntas-frecuentes">{{ page.faq_titulo | default: "Preguntas frecuentes" }}</h2>
+        {% for item in page.faq %}
+        <h3>{{ item.pregunta | default: item.q }}</h3>
+        <p>{{ item.respuesta | default: item.a }}</p>
+        {% endfor %}
+      </section>
+      {% endif %}
+      {% include fuente-preferida.html marca="Since Marketing" lang=page.lang %}
+      <div class="highlight-card" data-pagefind-ignore>
+
+        <div class="card-content flow">
+          <p class="h3">¿Te está funcionando este contenido?</p>
+          <p>Imagina los resultados que podríamos generar trabajando directamente en tu empresa.</p>
+          <a href="{{ '/servicios/' | relative_url }}" class="btn btn-primary">Ver servicios</a>
+          <a href="{{ '/contacto/' | relative_url }}" class="btn btn-primary">Solicitar consultoría</a>
+        </div>
+      </div>
+    </div>
+    <aside class="post_aside" data-pagefind-ignore>
+      <p class="h3">¿Listo para implementar estas estrategias?</p>
+      <p>No necesitas más teoría. Necesitas ejecución profesional.</p>
+      <p class="h4">Consultoría</p>
+      <p>Análisis y plan personalizado</p>
+      {% include button.html text="Solicitar consultoría" %}
+      <p class="h4">Implementación</p>
+      <p>Ejecutamos mientras tú diriges</p>
+      <a href="{{ '/servicios/' | relative_url }}" class="btn btn-primary">Ver servicios</a>
+    </aside>
+  </div>
+  
+  <footer class="flow" data-pagefind-ignore>
+    <div>
+      <p class="h4">Comparte:</p>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ page.url | absolute_url }}" target="_blank" class="btn btn-secondary">LinkedIn</a>
+      {% capture enlace_msg %}{{ page.title | uri_escape }}%20{{ page.url | absolute_url }}{% endcapture %}{% include enlace-contacto.html tipo="compartir" msg=enlace_msg target="_blank" class="btn btn-secondary" attrs="data-wa-ignore" texto="WhatsApp" %}
+    </div>
+  </footer>
+</article>
+
+{% if page.author %}
+{% assign author = site.data.authors[page.author] %}
+<section class="wrapper author-bio" data-pagefind-ignore>
+  <div class="highlight-card">
+    <div class="card-content flow">
+      <div class="author-bio__header">
+        <img
+          src="{{ author.photo }}"
+          alt="Foto de {{ page.author }}, {{ author.job_title }}"
+          title="Foto de {{ page.author }}, {{ author.job_title }}"
+          width="80"
+          height="80"
+          loading="lazy"
+          decoding="async"
+          class="author-bio__photo"
+          onerror="this.style.display='none'"
+        >
+        <div>
+          <p class="author-bio__label">Escrito por</p>
+          <a href="{{ author.page | relative_url }}" title="Ver página de {{ page.author }}"><strong>{{ page.author }}</strong></a>
+          <p>{{ author.job_title }}</p>
+        </div>
+      </div>
+      <p>{{ author.description }}</p>
+      {% if author.linkedin %}
+      <a href="{{ author.linkedin }}" rel="nofollow noreferrer noopener" target="_blank" class="btn btn-secondary" title="Perfil de {{ page.author }} en LinkedIn">Ver perfil en LinkedIn</a>
+      {% endif %}
+      {% if author.website %}
+      <a href="{{ author.website }}" rel="noopener noreferrer" target="_blank" class="btn btn-primary" itemprop="url" title="{{ author.website_label | default: 'Ver su web' }}">{{ author.website_label | default: 'Ver su web' }}</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% include blog-related-posts.html %}
+
+{% if page.related_services and page.related_services.size > 0 %}
+<section class="related-services wrapper" data-pagefind-ignore>
+  <div class="highlighted-title text_center">
+    <h2>Servicios de marketing digital relacionados con este artículo</h2>
+  </div>
+  <div class="tarjetas-3col">
+    {% for slug in page.related_services %}
+      {% assign svc_url = "/servicios/" | append: slug | append: "/" %}
+      {% assign svc = site.servicios | where: "url", svc_url | first %}
+      {% if svc %}
+      <article class="testimonio-card">
+        <h3>{{ svc.h1 }}</h3>
+        <p>{{ svc.excerpt }}</p>
+        <a href="{{ svc.url | relative_url }}" class="service-link" title="Conocer más sobre {{ svc.h1 }}">Conocer {{ svc.h1 }}</a>
+      </article>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+

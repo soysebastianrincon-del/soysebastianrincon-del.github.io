@@ -1,0 +1,167 @@
+{% comment %} Header hero styles remain the same... {% endcomment %}
+.hero {
+  position: relative;
+  padding-block-start: 80px;
+  overflow: hidden;
+  min-height: 85dvh;
+}
+
+.hero picture,
+.hero-services picture,
+.hero-space picture {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.hero-background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.hero-services {
+  position: relative;
+  min-height: 90vh;
+  overflow: visible;
+}
+
+.img-bottom {
+  position: relative;
+  inset-block-start: 320px;
+  z-index: 2;
+  animation: astronaut-gentle-float 5s ease-in-out infinite;
+}
+
+.hero-space {
+  position: relative;
+  block-size: 90vh;
+  min-block-size: 450px;
+  overflow: hidden;
+}
+
+.text-overlay {
+  position: absolute;
+  inset-block-end: 2%;
+  inset-inline-start: 0;
+  width: 100%;
+  text-align: center;
+  z-index: 2;
+
+  h1 {
+    margin: 0;
+  }
+}
+
+.hero-content {
+  display: grid;
+  place-items: center;
+  padding-block-start: 14vh;
+
+  h1 {
+    text-align: center;
+  }
+}
+
+.hero-text {
+  display: grid;
+  place-items: center;
+}
+
+.vertical-text::before {
+  content: "Agencia de Colombia para toda latinoamérica";
+  position: absolute;
+  inset-inline-end: 20px;
+  inset-block-start: 40%;
+  rotate: -90deg;
+  transform: translateY(-20px);
+  transform-origin: right bottom;
+  color: white;
+  font-size: 16px;
+  white-space: nowrap;
+  letter-spacing: 1px;
+  transition: opacity 0.3s ease;
+}
+
+.header_general {
+  min-height: 95dvh;
+  display: grid;
+  align-content: center;
+
+  h1 {
+    margin: 0;
+    max-width: 800px;
+  }
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(circle at 25% 50%, rgb(1 1 1 / 0.8) 0%, rgb(1 1 1 / 0.3) 50%, transparent 80%),
+    linear-gradient(135deg, rgb(1 1 1 / 0.6) 0%, rgb(1 1 1 / 0.1) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-services::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgb(1 1 1 / 0.85) 0%,
+    rgb(1 1 1 / 0.4) 50%,
+    rgb(1 1 1 / 0.1) 100%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-services .wrapper {
+  position: relative;
+  z-index: 2;
+}
+
+.hero h1,
+.hero-services h1 {
+  text-shadow: 
+    1px 1px 3px rgb(0 0 0 / 0.8),
+    0 0 6px rgb(0 0 0 / 0.4);
+}
+
+.hero p,
+.hero-services p {
+  text-shadow: 1px 1px 2px rgb(0 0 0 / 0.7);
+}
+
+.hero .btn,
+.hero-services .btn {
+  box-shadow: 
+    0 4px 12px rgb(0 0 0 / 0.3),
+    0 2px 4px rgb(221 179 8 / 0.4);
+  position: relative;
+  z-index: 3;
+}
+
+.header_general > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Fecha y categoría bajo el H1 de los posts */
+.hero-services .post-date {
+  display: block;
+  text-align: center;
+  font-size: 1rem;
+}
+

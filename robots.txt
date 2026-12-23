@@ -1,0 +1,6 @@
+---
+layout: null
+---
+# Vista previa del rediseño de Since México: no indexar. El sitio real es https://agenciasincemarketing.mx
+User-agent: *
+Disallow: /

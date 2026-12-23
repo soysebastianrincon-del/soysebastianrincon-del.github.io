@@ -1,0 +1,192 @@
+/* SLIDER INFINITO - Solo fixes esenciales para Safari/Opera */
+
+.slider {
+  /* Espacio profundo — 4 capas de estrellas con tamaños primos para evitar patrón visible */
+  background-color: #060d14;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,0.92) 1px, transparent 1px),
+    radial-gradient(circle, rgba(255,255,255,0.58) 1px, transparent 1px),
+    radial-gradient(circle, rgba(200,218,255,0.38) 1px, transparent 1px),
+    radial-gradient(circle, rgba(255,255,255,0.18) 1px, transparent 1px);
+  background-size: 97px 97px, 73px 89px, 53px 67px, 37px 43px;
+  background-position: 13px 7px, 43px 61px, 17px 37px, 29px 53px;
+  min-height: 20vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  position: relative;
+  padding-block: var(--space-l);
+  -webkit-mask-image:
+    linear-gradient(to right,  transparent 0%, black 8%,  black 92%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right,  transparent 0%, black 8%,  black 92%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* Niebla nebulosa sobre las estrellas — no tapa el contenido */
+.slider::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 90% 70% at 15% 50%, rgba(22,38,46,0.65) 0%, transparent 55%),
+    radial-gradient(ellipse 55% 90% at 82% 25%, rgba(37,99,235,0.10) 0%, transparent 55%),
+    radial-gradient(ellipse 45% 55% at 55% 85%, rgba(179,149,59,0.09) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.gallery-slider {
+  width: 100%;
+  max-width: 1320px;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+.slide-container {
+  display: flex;
+  gap: 4rem;
+  width: calc(var(--items-count, 20) * 320px + var(--items-count, 20) * 4rem);
+  -webkit-animation: slide 25s linear infinite;
+  animation: slide 25s linear infinite;
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+.slide-container:hover {
+  -webkit-animation-play-state: paused;
+  animation-play-state: paused;
+}
+
+.slide-container figure {
+  flex: none;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  width: 320px;
+  position: relative;
+  padding: 20px 28px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+/* Halo nebulosa — se extiende fuera del card y queda DETRÁS del vidrio */
+.slide-container figure::before {
+  content: '';
+  position: absolute;
+  inset: -40px;
+  border-radius: 50%;
+  filter: blur(36px);
+  z-index: -1;
+  opacity: 0.55;
+  -webkit-animation: nebula-pulse 4s ease-in-out infinite alternate;
+  animation: nebula-pulse 4s ease-in-out infinite alternate;
+}
+
+/* Rotación de colores por nth-child — crea variedad visual sin JS */
+.slide-container figure:nth-child(6n+1)::before {
+  background: radial-gradient(ellipse at center, rgba(221,179,8,0.7) 0%, transparent 70%);
+}
+.slide-container figure:nth-child(6n+2)::before {
+  background: radial-gradient(ellipse at center, rgba(37,99,235,0.65) 0%, transparent 70%);
+}
+.slide-container figure:nth-child(6n+3)::before {
+  background: radial-gradient(ellipse at center, rgba(103,232,249,0.5) 0%, transparent 70%);
+}
+.slide-container figure:nth-child(6n+4)::before {
+  background: radial-gradient(ellipse at center, rgba(179,149,59,0.7) 0%, rgba(37,99,235,0.25) 60%, transparent 80%);
+}
+.slide-container figure:nth-child(6n+5)::before {
+  background: radial-gradient(ellipse at center, rgba(167,243,208,0.45) 0%, transparent 70%);
+}
+.slide-container figure:nth-child(6n+6)::before {
+  background: radial-gradient(ellipse at center, rgba(196,148,255,0.5) 0%, transparent 70%);
+}
+
+@-webkit-keyframes nebula-pulse {
+  from { transform: scale(0.75); opacity: 0.35; }
+  to   { transform: scale(1.25); opacity: 0.7; }
+}
+@keyframes nebula-pulse {
+  from { transform: scale(0.75); opacity: 0.35; }
+  to   { transform: scale(1.25); opacity: 0.7; }
+}
+
+/* Desfase de animación para que no pulsen todos al mismo tiempo */
+.slide-container figure:nth-child(2n)::before  { -webkit-animation-delay: -1.3s; animation-delay: -1.3s; }
+.slide-container figure:nth-child(3n)::before  { -webkit-animation-delay: -2.6s; animation-delay: -2.6s; }
+.slide-container figure:nth-child(5n)::before  { -webkit-animation-delay: -0.8s; animation-delay: -0.8s; }
+
+.slide-container img {
+  height: 200px;
+  width: auto;
+  max-width: 270px;
+  -o-object-fit: contain;
+  object-fit: contain;
+  image-rendering: -webkit-optimize-contrast;
+  transform: translateZ(0);
+  filter: drop-shadow(0 2px 10px rgba(0,0,0,0.65));
+  position: relative;
+  z-index: 1;
+  /* Placa clara detrás del logo: sin esto, los logos oscuros se pierden
+     contra el fondo casi negro del slider (rgba blanco al 5%). */
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 14px;
+  padding: 14px 22px;
+  box-sizing: border-box;
+}
+
+.equipo-img {
+    height: auto;
+  width: auto;
+  max-width: 320px;
+  -o-object-fit: contain;
+     object-fit: contain;
+  
+  /* FIX Safari: Mejor rendering de imágenes */
+  image-rendering: -webkit-optimize-contrast;
+  transform: translateZ(0);
+}
+/* Animación con translateZ para hardware acceleration */
+@-webkit-keyframes slide {
+  to {
+    transform: translateX(-50%) translateZ(0);
+  }
+}
+@keyframes slide {
+  to {
+    transform: translateX(-50%) translateZ(0);
+  }
+}
+
+/* Responsive */
+@media (width <= 768px) {
+  .slide-container {
+    gap: 2rem;
+    width: calc(var(--items-count, 20) * 200px + var(--items-count, 20) * 2rem);
+  }
+
+  .slide-container figure {
+    width: 200px;
+    padding: 14px 18px;
+  }
+
+  .slide-container figure::before {
+    inset: -24px;
+    filter: blur(22px);
+  }
+
+  .slide-container img {
+    height: 80px;
+    max-width: 170px;
+    padding: 8px 14px;
+    border-radius: 10px;
+  }
+}

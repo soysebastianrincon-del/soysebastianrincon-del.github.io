@@ -1,0 +1,193 @@
+---
+layout: general
+title: Blog de marketing digital en México | Since Marketing
+description: "Descubre estrategias avanzadas de marketing digital, casos de éxito reales y herramientas profesionales. Contenido exclusivo para empresarios que buscan resultados."
+hero: img/blog-since.avif
+h1: Estrategias de marketing digital que generan resultados
+excerpt: Contenido profesional para empresarios que toman en serio su crecimiento digital
+redirect_from:
+  - /categoria/
+  - /blog/guia-marketing-industrial/
+  - /blog/herramientas-analytics-marrketing-digital/
+  - /blog/welcome-to-jekyll-copy-2/
+  - /blog/welcome-to-jekyll-copy-3/
+  - /blog/welcome-to-jekyll-copy-4/
+  - /blog/welcome-to-jekyll-copy-5/
+  - /blog/welcome-to-jekyll-copy-7/
+  - /blog/welcome-to-jekyll-copy-8/
+  - /blog/welcome-to-jekyll-copy-9/
+  - /blog/welcome-to-jekyll-copy-10/
+  - /blog/welcome-to-jekyll-copy-11/
+  - /blog/welcome-to-jekyll-copy-12/
+  - /blog/categoria/optimizacion-resultados/
+---
+
+<!-- Hero Section con CTA Principal -->
+<section class="wrapper">
+  <div class="two_columns">
+    <div class="highlighted-title">
+      <h2>Blog de marketing digital escrito por especialistas</h2>
+      <p>No encontrarás contenido genérico aquí. Cada artículo está basado en nuestra experiencia directa ayudando a más de 100 empresas a crecer en el mundo digital.</p>
+      <p>Estrategias probadas, casos reales, herramientas evaluadas por profesionales.</p>
+      {% include button.html text="Hablemos de tu proyecto" %}
+    </div>
+    <div class="blog-stats">
+      <div class="stat-item">
+        <p class="h3">+57</p>
+        <p>Clientes han implementado nuestras estrategias</p>
+      </div>
+      <div class="stat-item">
+        <p class="h3">6+</p>
+        <p>Años de experiencia documentada</p>
+      </div>
+      <div class="stat-item">
+        <p class="h3">100%</p>
+        <p>Estrategias probadas en campo</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Filtros dinámicos por categoría y grid de artículos: una sola sección -->
+{% assign all_categories = site.posts | map: "category" | uniq | compact %}
+<section class="wrapper">
+  <div class="blog-filters">
+    <button class="blog-filter-btn active" data-filter="all">Todos <span class="filter-count">{{ site.posts | size }}</span></button>
+    {% for cat in all_categories %}
+    <button class="blog-filter-btn" data-filter="{{ cat }}">
+      {% case cat %}
+        {% when 'estrategias-marketing' %}Estrategias de Marketing
+        {% when 'casos-estudio' %}Casos de Éxito
+        {% else %}{{ cat | replace: '-', ' ' | capitalize }}
+      {% endcase %}
+      <span class="filter-count">{{ site.posts | where: "category", cat | size }}</span>
+    </button>
+    {% endfor %}
+  </div>
+
+  <!-- Grid de artículos -->
+  <div class="blog-posts-grid" id="blog-posts-grid">
+    {% for post in site.posts %}
+    <article class="blog-post-card" data-category="{{ post.category }}">
+      {% if post.hero %}
+      <div class="blog-card-image">
+        <a href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">
+          <img
+            src="{{ post.hero | replace: '.avif', '-440.avif' | relative_url }}"
+            srcset="{{ post.hero | replace: '.avif', '-440.avif' | relative_url }} 440w, {{ post.hero | replace: '.avif', '-768.avif' | relative_url }} 768w"
+            sizes="(max-width: 767px) 100vw, 400px"
+            alt="{{ post.alt | default: post.title }}"
+            title="{{ post.alt | default: post.title }}"
+            loading="lazy"
+            decoding="async"
+            width="400"
+            height="240"
+          />
+        </a>
+        <span class="blog-card-category">
+          {% case post.category %}
+            {% when 'estrategias-marketing' %}Estrategias de Marketing
+            {% when 'casos-estudio' %}Casos de Éxito
+            {% else %}{{ post.category | replace: '-', ' ' | capitalize }}
+          {% endcase %}
+        </span>
+      </div>
+      {% endif %}
+      <div class="blog-card-body">
+        <div class="blog-card-meta">
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d %b %Y" }}</time>
+          <span>·</span>
+          <span>{{ post.content | number_of_words | divided_by: 200 }} min lectura</span>
+        </div>
+        <h2 class="blog-card-title">
+          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+        </h2>
+        <p class="blog-card-desc">{{ post.description | truncate: 130 }}</p>
+        <div class="blog-card-footer">
+          <img
+            src="{{ '/img/sebastian-rincon-since.avif' | relative_url }}"
+            alt="Sebastián Rincón"
+            title="Sebastián Rincón"
+            width="32"
+            height="32"
+            class="blog-card-avatar"
+          />
+          <span>{{ post.author | default: "Sebastián Rincón" }}</span>
+          <a href="{{ post.url | relative_url }}" class="blog-card-link">Leer artículo →</a>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+
+  <div class="blog-load-more-wrap" id="blog-load-more-wrap">
+    <button id="btn-cargar-mas" class="btn btn-secondary" type="button">Cargar más artículos</button>
+  </div>
+</section>
+
+<!-- Newsletter y CTA Final -->
+<section class="wrapper">
+  <div class="blog-newsletter-cta">
+    <div class="newsletter-content">
+      <h2>Implementa estas estrategias de marketing con Since</h2>
+      <p class="text_center">No necesitas más contenido teórico. Necesitas a alguien que implemente estas estrategias en tu empresa y genere resultados medibles.</p>
+
+      <div class="cta-options">
+        <div class="cta-option">
+          <h3>Consultoría de marketing digital</h3>
+          <p>Análisis personalizado de tu situación actual y plan de acción específico</p>
+          <a href="{{ '/contacto/' | relative_url }}" class="cta-btn primary">Solicitar consultoría</a>
+        </div>
+
+        <div class="cta-option">
+          <h3>Ejecución completa de tu estrategia digital</h3>
+          <p>Nosotros ejecutamos la estrategia mientras tú te enfocas en dirigir tu empresa</p>
+          <a href="{{ '/servicios/' | relative_url }}" class="cta-btn secondary">Ver servicios</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var POSTS_PER_PAGE = 7;
+  var currentFilter = 'all';
+  var visibleCount = 0;
+  var grid = document.getElementById('blog-posts-grid');
+  if (!grid) return;
+  var loadMoreWrap = document.getElementById('blog-load-more-wrap');
+  var btnCargarMas = document.getElementById('btn-cargar-mas');
+  var allCards = Array.from(grid.querySelectorAll('.blog-post-card'));
+
+  function getFiltered() {
+    if (currentFilter === 'all') return allCards;
+    return allCards.filter(function (c) { return c.getAttribute('data-category') === currentFilter; });
+  }
+
+  function render(reset) {
+    if (reset) {
+      allCards.forEach(function (c) { c.classList.remove('card-visible'); });
+      visibleCount = 0;
+    }
+    var filtered = getFiltered();
+    var batch = filtered.slice(visibleCount, visibleCount + POSTS_PER_PAGE);
+    batch.forEach(function (c) { c.classList.add('card-visible'); });
+    visibleCount += batch.length;
+    loadMoreWrap.style.display = visibleCount >= filtered.length ? 'none' : '';
+  }
+
+  render(true);
+
+  document.querySelectorAll('.blog-filter-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.blog-filter-btn').forEach(function (b) { b.classList.remove('active'); });
+      this.classList.add('active');
+      currentFilter = this.getAttribute('data-filter');
+      render(true);
+    });
+  });
+
+  btnCargarMas.addEventListener('click', function () { render(false); });
+})();
+</script>

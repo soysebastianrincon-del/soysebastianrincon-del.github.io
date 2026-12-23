@@ -1,0 +1,215 @@
+{%- comment -%}
+  SEO del <head> de Since México: robots, geo, title,
+  description, canonical, feeds, favicons, Open Graph, Twitter y prefetch). Reemplaza al seo.html del tema since-tema.
+  Quedan fuera el theme-color amarillo (el tema pone el suyo), las fuentes de Google (el tema trae Roboto propia) y los estilos.
+{%- endcomment -%}
+    <meta name="robots" content="{% if site.vista_previa %}noindex, nofollow{% elsif page.robots %}{{ page.robots }}{% elsif page.noindex %}noindex, nofollow{% else %}index, follow{% endif %}" />
+    <meta name="geo.region" content="{{ page.geo_region | default: 'MX' }}" />
+    <meta name="geo.placename" content="{% if page.geo_placename %}{{ page.geo_placename }}{% else %}México{% endif %}" />
+    {% assign seo_title = page.seo_title | default: page.title %}
+    {% assign seo_title_size = seo_title | size %}
+    {% capture rendered_title %}
+      {% if seo_title %}
+        {% if seo_title contains site.title or seo_title contains 'Since' or seo_title_size > 41 %}{{ seo_title }}{% else %}{{ seo_title }} | {{ site.title }}{% endif %}
+      {% else %}
+        {{ site.title }} - {{ site.description }}
+      {% endif %}
+    {% endcapture %}
+    <title>
+      {{ rendered_title | strip }}
+    </title>
+
+    <meta
+      name="description"
+      content="{% if page.description %}{{ page.description | strip_html | strip_newlines | truncate: 155 }}{% else %}{{ site.description | strip_html | strip_newlines | truncate: 155 }}{% endif %}"
+    />
+    <link
+      rel="canonical"
+      href="{% if page.canonical %}{{ page.canonical }}{% else %}{{ page.url | replace:'index.html','' | absolute_url }}{% endif %}"
+    />
+    {% include hreflang.html %}
+
+    <!-- DNS Prefetch y Preconexiones -->
+    <link rel="dns-prefetch" href="//www.googletagmanager.com" />
+    <link rel="preconnect" href="https://www.googletagmanager.com" />
+    <link rel="dns-prefetch" href="//forms.kommo.com" />
+    {%- comment -%} Sin preconnect a Kommo/amoCRM: el formulario (_includes/formulario.html) se carga en diferido al acercarse al viewport; basta el dns-prefetch {%- endcomment -%}
+
+    <!-- Feeds RSS -->
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="{{ site.title }}"
+      href="{{ '/feed.xml' | absolute_url }}"
+    />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="{{ site.title }} - Servicios"
+      href="{{ '/servicios-feed.xml' | absolute_url }}"
+    />
+    <link
+      rel="sitemap"
+      type="application/xml"
+      title="Sitemap"
+      href="{{ '/sitemap.xml' | absolute_url }}"
+    />
+
+    <!-- Idioma -->
+    <meta
+      property="og:locale"
+      content="{{ site.lang | default: 'es' }}_MX"
+    />
+
+    <!-- Favicon y App Icons -->
+    <link
+      rel="shortcut icon"
+      href="{{ '/img/iconified/favicon.ico' | relative_url }}"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="{{ '/img/iconified/apple-touch-icon.png' | relative_url }}"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="192x192"
+      href="{{ '/img/iconified/apple-touch-icon-192x192.png' | relative_url }}"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="{{ '/img/iconified/apple-touch-icon-180x180.png' | relative_url }}"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="152x152"
+      href="{{ '/img/iconified/apple-touch-icon-152x152.png' | relative_url }}"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="144x144"
+      href="{{ '/img/iconified/apple-touch-icon-144x144.png' | relative_url }}"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="120x120"
+      href="{{ '/img/iconified/apple-touch-icon-120x120.png' | relative_url }}"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="114x114"
+      href="{{ '/img/iconified/apple-touch-icon-114x114.png' | relative_url }}"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="76x76"
+      href="{{ '/img/iconified/apple-touch-icon-76x76.png' | relative_url }}"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="72x72"
+      href="{{ '/img/iconified/apple-touch-icon-72x72.png' | relative_url }}"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="57x57"
+      href="{{ '/img/iconified/apple-touch-icon-57x57.png' | relative_url }}"
+    />
+    <link
+      rel="manifest"
+      href="{{ '/img/iconified/site.webmanifest' | relative_url }}"
+    />
+
+    <meta name="msapplication-TileColor" content="#ddb308" />
+
+    <!-- Generator -->
+    <meta name="generator" content="Jekyll v{{ jekyll.version }}" />
+
+    <!-- Author and Copyright -->
+    <meta
+      name="author"
+      content="{% if page.author %}{{ page.author }}{% else %}{{ site.title }}{% endif %}"
+    />
+    <meta
+      name="copyright"
+      content="© {{ 'now' | date: '%Y' }} {{ site.title }}"
+    />
+
+    <!-- OpenGraph tags -->
+    <meta
+      property="og:title"
+      content="{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}"
+    />
+    <meta
+      property="og:description"
+      content="{% if page.description %}{{ page.description | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description }}{% endif %}"
+    />
+    <meta property="og:url" content="{{ page.url | absolute_url }}" />
+    <meta property="og:site_name" content="{{ site.title }}" />
+
+    {% if page.hero or page.jpg or page.featured_image %}
+    <meta
+      property="og:image"
+      content="{{ site.url }}{% if page.jpg %}{{ page.jpg }}{% elsif page.featured_image %}{{ page.featured_image }}{% else %}{{ page.hero }}{% endif %}"
+    />
+    <meta
+      property="og:image:secure_url"
+      content="{{ site.url }}{% if page.jpg %}{{ page.jpg }}{% elsif page.featured_image %}{{ page.featured_image }}{% else %}{{ page.hero }}{% endif %}"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="{% if page.alt %}{{ page.alt }}{% else %}{{ page.title }}{% endif %}"
+    />
+    <meta
+      property="og:image:type"
+      content="image/{% if page.jpg %}jpeg{% elsif page.featured_image contains '.png' %}png{% elsif page.featured_image contains '.jpg' %}jpeg{% else %}avif{% endif %}"
+    />
+    {% endif %}
+
+    <meta
+      property="og:type"
+      content="{% if page.layout == 'post' %}article{% elsif page.layout == 'servicios' %}website{% else %}website{% endif %}"
+    />
+
+    {% if page.layout == 'post' %}
+    <meta
+      property="article:published_time"
+      content="{{ page.date | date_to_xmlschema }}"
+    />
+    <meta
+      property="article:modified_time"
+      content="{% if page.last_modified_at %}{{ page.last_modified_at | date_to_xmlschema }}{% else %}{{ page.date | date_to_xmlschema }}{% endif %}"
+    />
+    {% if page.category %}
+    <meta property="article:section" content="{{ page.category }}" />
+    {% endif %} {% if page.tags %}
+    <meta property="article:tag" content="{{ page.tags | join: ',' }}" />
+    {% endif %} {% endif %}
+
+    <!-- Twitter Card tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}"
+    />
+    <meta
+      name="twitter:description"
+      content="{% if page.description %}{{ page.description | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description }}{% endif %}"
+    />
+
+    {% if page.hero or page.jpg or page.featured_image %}
+    <meta
+      name="twitter:image"
+      content="{{ site.url }}{% if page.jpg %}{{ page.jpg }}{% elsif page.featured_image %}{{ page.featured_image }}{% else %}{{ page.hero }}{% endif %}"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="{% if page.alt %}{{ page.alt }}{% else %}{{ page.title }}{% endif %}"
+    />
+    {% endif %}
+
+    <!-- Prefetch páginas importantes -->
+    <link rel="prefetch" href="{{ '/servicios/' | relative_url }}" />
+    <link rel="prefetch" href="{{ '/contacto/' | relative_url }}" />

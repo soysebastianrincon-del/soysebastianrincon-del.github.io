@@ -1,0 +1,44 @@
+{%- comment -%}
+  Picture responsive reutilizable para el hero de cualquier layout.
+  Parámetros:
+    - src: ruta del hero en /img/, terminada en .avif, SIN sufijo de tamaño
+           (ej: "/img/mi-hero.avif" o page.hero)
+    - alt: texto alternativo de la imagen
+
+  Genera <source> para 440/768/1024/1440 y el <img> fallback en 1920,
+  igual que ya existía repetido 5 veces en header.html. Extraído a un
+  include único en la Fase 1.2 (2026-09) para no duplicar el markup y
+  para que los posts (que antes no tenían variantes responsive) usen el
+  mismo patrón que servicios/categoria/general.
+{%- endcomment -%}
+<picture>
+  <source
+    media="(max-width: 599px)"
+    type="image/avif"
+    srcset="{{ include.src | replace: '.avif', '-440.avif' | relative_url }}"
+    sizes="100vw">
+  <source
+    media="(min-width: 600px) and (max-width: 991px)"
+    type="image/avif"
+    srcset="{{ include.src | replace: '.avif', '-768.avif' | relative_url }}"
+    sizes="100vw">
+  <source
+    media="(min-width: 992px) and (max-width: 1439px)"
+    type="image/avif"
+    srcset="{{ include.src | replace: '.avif', '-1024.avif' | relative_url }}"
+    sizes="100vw">
+  <source
+    media="(min-width: 1440px) and (max-width: 1919px)"
+    type="image/avif"
+    srcset="{{ include.src | replace: '.avif', '-1440.avif' | relative_url }}"
+    sizes="100vw">
+  <img
+    src="{{ include.src | replace: '.avif', '-1920.avif' | relative_url }}"
+    alt="{{ include.alt }}" title="{{ include.alt }}"
+    width="1920"
+    height="1080"
+    loading="eager"
+    fetchpriority="high"
+    decoding="async"
+    class="hero-background">
+</picture>

@@ -1,0 +1,108 @@
+{% comment %} Botones {% endcomment %}
+.btn {
+  display: inline-block;
+  top: 20px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font);
+  font-weight: var(--fw-bold);
+  font-size: 16px;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+  max-width: -webkit-max-content;
+  max-width: -moz-max-content;
+  max-width: max-content;
+}
+
+{% comment %} Aire y flotacion del boton, salvo en el buscador: alli el CTA va en linea con el texto
+   y quieto, dentro de una lista que se desplaza. {% endcomment %}
+.btn:where(:not(.buscador *, .buscador-pagina *)) {
+  -webkit-animation: astronaut-gentle-float 5s ease-in-out infinite;
+          animation: astronaut-gentle-float 5s ease-in-out infinite;
+  margin-top: var(--space-l);
+}
+
+.btn:hover {
+  -webkit-animation-play-state: paused;
+          animation-play-state: paused;
+  transform: translateY(-4px) scale(1.03);
+}
+
+.btn svg {
+  width: 20px;
+  height: 20px;
+  vertical-align: -5px;
+  margin-right: 6px;
+  flex-shrink: 0;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-dark);
+}
+
+.btn-primary:hover {
+  background-color: #f0c420;
+  color: var(--color-dark);
+  box-shadow: 0 8px 28px rgba(221, 179, 8, 0.45);
+}
+
+.btn-secondary {
+  background-color: var(--text-grey-dark);
+  color: var(--color-secondary);
+}
+
+.btn-secondary:hover {
+  background-color: #ffffff;
+  color: var(--color-dark);
+  box-shadow: 0 8px 24px rgba(255, 255, 255, 0.15);
+}
+
+{% comment %} Contorno: acciones secundarias sobre fondo claro (fuente preferida al final de los posts).
+   Sin la flotación de .btn: el movimiento queda para el botón sólido. El texto largo pasa a
+   varias líneas en móvil. .btn.btn-outline:hover gana al :hover de los enlaces de .post_content. {% endcomment %}
+.btn-outline {
+  border: 2px solid currentColor;
+  background-color: transparent;
+  color: var(--text-black);
+  white-space: normal;
+  padding-inline: 16px;
+  animation: none;
+}
+
+.btn.btn-outline:hover {
+  color: var(--text-black);
+  background-color: rgb(24 24 26 / 0.06);
+  transform: none;
+}
+
+{% comment %} Botón de contacto por WhatsApp — mismo verde que .whatsapp-float {% endcomment %}
+.btn-wa {
+  background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+  color: #fff;
+}
+
+.btn-wa:hover {
+  background: linear-gradient(135deg, #2be374 0%, #12a58d 100%);
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.35);
+}
+
+{% comment %} Todo botón amarillo (btn-primary / cta-btn primary) que abre WhatsApp usa los verdes de WhatsApp,
+   los mismos de .btn-wa y .whatsapp-float. El enlace se reconoce por su destino (wa.me), así que también
+   cubre los botones que cambia buscador.js y los que se escriban a mano mañana. {% endcomment %}
+a[href*="wa.me/"].btn-primary,
+a[href*="wa.me/"].cta-btn.primary {
+  background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+  color: #fff;
+}
+
+a[href*="wa.me/"].btn-primary:hover,
+a[href*="wa.me/"].cta-btn.primary:hover {
+  background: linear-gradient(135deg, #2be374 0%, #12a58d 100%);
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.35);
+}

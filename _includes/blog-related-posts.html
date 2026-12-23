@@ -1,0 +1,59 @@
+<section class="wrapper" data-pagefind-ignore>
+  <div class="text_center">
+    <h2>Más artículos de marketing digital</h2>
+  </div>
+  
+  {% comment %}
+    3 artículos estables entre builds (antes `sample: 3` cambiaba en cada deploy):
+    1. los que comparten un servicio de `related_services`, 2. los de la misma categoría, 3. cualquiera.
+    En cada paso se recorre el blog empezando por el artículo siguiente a este y dando la vuelta,
+    para que los enlaces se repartan entre todos en vez de ir siempre a los más recientes.
+  {% endcomment %}
+  {% assign total_posts = site.posts.size %}
+  {% assign mi_posicion = 0 %}
+  {% for p in site.posts %}{% if p.url == page.url %}{% assign mi_posicion = forloop.index0 %}{% endif %}{% endfor %}
+  {% assign related_posts = "" | split: "" %}
+  {% for paso in (1..3) %}
+    {% for k in (1..total_posts) %}
+      {% if related_posts.size >= 3 %}{% break %}{% endif %}
+      {% assign i = mi_posicion | plus: k | modulo: total_posts %}
+      {% assign p = site.posts[i] %}
+      {% if p.url == page.url %}{% continue %}{% endif %}
+      {% if related_posts contains p %}{% continue %}{% endif %}
+      {% assign encaja = false %}
+      {% if paso == 1 %}
+        {% for s in page.related_services %}{% if p.related_services contains s %}{% assign encaja = true %}{% endif %}{% endfor %}
+      {% elsif paso == 2 %}
+        {% if p.category == page.category %}{% assign encaja = true %}{% endif %}
+      {% else %}
+        {% assign encaja = true %}
+      {% endif %}
+      {% if encaja %}{% assign related_posts = related_posts | push: p %}{% endif %}
+    {% endfor %}
+  {% endfor %}
+  
+  <div class="featured-posts-grid">
+    {% for post in related_posts %}
+    <article class="post-card">
+      {% if post.hero %}
+      <div class="post-image">
+        <img src="{{ post.hero | replace: '.avif', '-768.avif' | relative_url }}" srcset="{{ post.hero | replace: '.avif', '-440.avif' | relative_url }} 440w, {{ post.hero | replace: '.avif', '-768.avif' | relative_url }} 768w" sizes="(max-width: 767px) 100vw, 400px" alt="{{ post.title }}" title="{{ post.title }}" width="768" height="432" loading="lazy" decoding="async">
+      </div>
+      {% endif %}
+      <div class="post-content">
+        <div class="post-meta">
+          <small>{{ post.category | replace: '-', ' ' | capitalize }}</small>
+          <small>{{ post.date | date: "%d %b %Y" }}</small>
+        </div>
+        <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+        <p>{{ post.description | default: post.excerpt | strip_html | truncate: 100 }}</p>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  
+  <div class="text_center">
+    <p>¿Te gustaría que implementáramos estas estrategias en tu empresa?</p>
+    <a href="{{ '/contacto/' | relative_url }}" class="btn btn-primary">Hablemos de tu proyecto</a>
+  </div>
+</section>

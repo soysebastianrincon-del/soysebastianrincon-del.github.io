@@ -1,0 +1,553 @@
+{% comment %} Fallback con las metricas de Roboto (hhea 1900/-500, unitsPerEm 2048) sobre Arial/Liberation Sans:
+   el cambio a Roboto (display=swap) no mueve el texto. En Android se usa la Roboto del sistema. {% endcomment %}
+@font-face {
+  font-family: "Roboto Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo");
+  size-adjust: 100.3%;
+  ascent-override: 92.49%;
+  descent-override: 24.34%;
+  line-gap-override: 0%;
+}
+
+:root {
+  --color-primary: #ddb308;
+  --color-primary-dark: #7d6300; {% comment %} dorado con contraste AA (>=4.5:1) sobre fondos claros #f8f6f2/#edebe8 {% endcomment %}
+  --color-secondary: #525151;
+  --color-dark: #0d1117;
+  --bg-main: #141820;
+  --bg-content: #f8f6f2;
+  --bg-grey: #1c2030;
+  --color-white: #f8f6f2;
+  --text-primary: #fefefe;
+  --text-grey: #f3f3f3;
+  --text-grey-dark: #e7e7e7;
+  --text-black: #18181a;
+  --shadow-card: rgba(0, 0, 0, 0.15) 0px 6px 20px 2px;
+  --radius-sm: 12px;
+  --radius-card: 20px;
+  --radius-lg: 6rem;
+  {% comment %} Escala de espacio negativo: unico origen del aire vertical y de los gap.
+     xl = padding de seccion (.wrapper), l = cabecera de seccion -> contenido y pila .section,
+     m = gap de rejillas y tarjetas, s = ritmo de texto (.flow). {% endcomment %}
+  --space-s: 1rem;
+  --space-m: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  --space-l: clamp(2rem, 1.5rem + 2vw, 3rem);
+  --space-xl: clamp(3.5rem, 2rem + 5vw, 6rem);
+  --font: "Roboto", "Roboto Fallback", sans-serif;
+  --fw-bold: 700;
+  --fw-black: 900;
+}
+
+{% comment %} Orden de capas. El CSS del sitio va sin capa; solo el reset (base) y el buscador
+   (componentes, _includes/css/buscador*.css) van en capa. El reset es la primera regla y la de menor
+   especificidad, asi que en capa se comporta igual para el sitio y deja ganar al buscador. {% endcomment %}
+@layer base, componentes;
+
+@layer base {
+  *,
+  *::after,
+  *::before {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+}
+
+html {
+  {% comment %} clip (no hidden): evita scroll horizontal por animaciones slide-from-* y menus 100dvw sin crear contenedor de scroll {% endcomment %}
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 6em;
+}
+
+body {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  font-family: var(--font);
+  background-color: var(--color-dark);
+  width: min(100%, 1920px);
+  margin-inline: auto;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  text-transform: none;
+  overflow-wrap: anywhere;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  margin-bottom: 1em;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 1.2rem + 4.4vw, 5rem);
+  font-weight: var(--fw-black);
+  font-stretch: 88%;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+  text-wrap: balance;
+  color: var(--text-primary);
+  width: min(100%, 992px);
+  margin-inline: auto;
+}
+
+h2 {
+  position: relative;
+  display: inline-block;
+  font-size: clamp(2.125rem, 1.7rem + 1.9vw, 3.5rem);
+  font-weight: var(--fw-black);
+  font-stretch: 88%;
+  letter-spacing: -0.012em;
+  line-height: 1.04;
+  color: var(--text-primary);
+  width: min(100%, 20ch);
+  text-wrap: balance;
+}
+
+h3 {
+  font-size: clamp(1.8rem, 2.5vw, 2.5rem);
+  color: var(--text-grey-dark);
+}
+
+{% comment %} Utilidades de apariencia de encabezado: permiten usar el nivel semantico correcto (orden h1>h2>h3) sin cambiar el diseno {% endcomment %}
+.h3 {
+  display: block;
+  width: auto;
+  max-width: none;
+  font-size: clamp(1.8rem, 2.5vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  margin-bottom: 1em;
+  color: var(--text-grey-dark);
+}
+
+.h4 {
+  max-width: none;
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  margin-bottom: 1em;
+  color: inherit;
+}
+
+{% comment %} :where(:not(...)) deja fuera el buscador sin cambiar la especificidad (0,0,1) {% endcomment %}
+p:where(:not(.buscador *, .buscador-pagina *)),
+li:where(:not(.buscador *, .buscador-pagina *)) {
+  font-size: clamp(1.125rem, 1.085rem + 0.2vw, 1.25rem);
+  max-width: 70ch;
+  margin-bottom: 1rem;
+  color: var(--text-grey-dark);
+  list-style: none;
+  letter-spacing: 0.05em;
+}
+
+a:where(:not(.buscador *, .buscador-pagina *, .buscador-boton)) {
+  font-size: clamp(1.5rem, 1.1vw, 1.8rem);
+  color: var(--text-grey-dark);
+  text-decoration: underline;
+  text-decoration-thickness: 2.4px;
+  text-underline-offset: 0.4em;
+  font-weight: 700;
+  transition: all 0.3s ease;
+  overflow-wrap: anywhere;
+
+  &:hover {
+    color: var(--color-primary);
+    transform: translateY(-2px);
+  }
+}
+
+/* Enlaces dentro de texto corrido y listas: mismo tamaño que el texto que los rodea */
+:is(p, small, blockquote, li) a:where(:not(.buscador *, .buscador-pagina *, .buscador-boton)) {
+  font-size: inherit;
+}
+
+address {
+  font-style: normal;
+}
+
+{% comment %} Navegación base {% endcomment %}
+.nav {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 1000;
+  background-color: var(--color-dark);
+  border-block-end: 1px solid rgb(255 255 255 / 0.1);
+  backdrop-filter: blur(10px);
+  max-width: 100dvw;
+}
+
+.main-menu {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  width: min(calc(100% - 2rem), 1320px);
+  margin-inline: auto;
+  padding-block: 1rem;
+}
+
+.logo img {
+  display: block;
+  width: 148px;
+  aspect-ratio: 148/48;
+  object-fit: contain;
+}
+
+{% comment %} Navegación desktop {% endcomment %}
+.navegacion {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  justify-self: end;
+}
+
+.navegacion > li > a:where(:not(.buscador-boton)) {
+  color: var(--color-primary);
+  font-weight: var(--fw-bold);
+  font-size: 16px;
+  text-decoration: none;
+  padding: 0.75rem 1.25rem;
+  border-radius: 8px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  white-space: nowrap;
+
+  &:hover {
+    background-color: rgb(221 179 8 / 0.1);
+    transform: translateY(-2px);
+  }
+}
+
+{% comment %} Dropdown functionality {% endcomment %}
+.dropdown {
+  position: relative;
+
+  &:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  &:hover .arrow {
+    rotate: 180deg;
+  }
+}
+
+.dropdown-toggle {
+  all: unset;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  color: var(--color-primary);
+  font-weight: var(--fw-bold);
+  font-size: 16px;
+  padding: 0.75rem 1.25rem;
+  border-radius: 8px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  white-space: nowrap;
+
+  &:hover {
+    background-color: rgb(221 179 8 / 0.1);
+    transform: translateY(-2px);
+  }
+}
+
+.arrow {
+  width: 12px;
+  height: 8px;
+  fill: var(--color-primary);
+  transition: rotate 0.2s ease;
+}
+
+.dropdown-menu {
+  position: absolute;
+  inset-block-start: calc(100% + 8px);
+  inset-inline-start: 0;
+  min-width: max-content;
+  padding: 1.5rem;
+  background-color: rgb(254 254 254 / 0.98);
+  backdrop-filter: blur(12px);
+  border-radius: var(--radius-sm);
+  box-shadow: 
+    0 8px 24px rgb(0 0 0 / 0.12),
+    0 4px 8px rgb(0 0 0 / 0.08);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), visibility 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  list-style: none;
+  margin: 0;
+
+  li {
+    border-block-end: 1px solid rgb(82 81 81 / 0.1);
+
+    &:last-child {
+      border-block-end: none;
+    }
+  }
+
+  a {
+    display: block;
+    color: var(--color-secondary);
+    padding-block: 0.75rem;
+    font-size: 15px;
+    text-decoration: none;
+    transition: color 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+      color: var(--color-primary);
+      transform: translateX(4px);
+    }
+  }
+}
+
+{% comment %} Toggle móvil {% endcomment %}
+.nav-toggle {
+  display: none;
+}
+
+.menu-icon {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 4px;
+  grid-area: 1 / 3;
+  justify-self: end;
+
+  span {
+    width: 28px;
+    height: 3px;
+    background-color: var(--text-primary);
+    border-radius: 2px;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+}
+
+{% comment %} Responsive. Menu hamburguesa hasta 1023px: entre 768 y 1023 el menu de escritorio no cabia
+   (el logo se encogia hasta desaparecer y "Nosotros" quedaba cortado), y con la lupa del buscador menos. {% endcomment %}
+@media (width < 1024px) {
+  .menu-icon {
+    display: flex;
+  }
+
+  .nav-toggle:checked ~ .menu-icon span:nth-child(1) {
+    rotate: 45deg;
+    translate: 0 7px;
+  }
+
+  .nav-toggle:checked ~ .menu-icon span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav-toggle:checked ~ .menu-icon span:nth-child(3) {
+    rotate: -45deg;
+    translate: 0 -7px;
+  }
+
+  .navegacion {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline: 0;
+    flex-direction: column;
+    background-color: var(--color-dark);
+    padding-block: 2rem;
+    gap: 0;
+    transform: translateY(-100%);
+    opacity: 0;
+    visibility: hidden;
+    transition: transform 0.3s ease, opacity 0.3s ease, visibility 0.3s ease;
+    justify-self: stretch;
+    width: 100dvw;
+  }
+
+  .nav-toggle:checked ~ .navegacion {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .dropdown {
+    width: 100%;
+
+    &:hover .dropdown-menu {
+      position: static;
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      background-color: rgb(0 0 0 / 0.1);
+      backdrop-filter: none;
+      box-shadow: none;
+      margin-block-start: 0.5rem;
+    }
+  }
+
+  .dropdown-toggle,
+  .navegacion > li > a:where(:not(.buscador-boton)) {
+    padding-block: 1rem;
+    padding-inline: 2rem;
+    justify-content: space-between;
+    white-space: normal;
+    color: var(--text-primary);
+  }
+  
+  .dropdown-menu {
+    padding-inline: 3rem;
+    min-width: auto;
+    
+    li a{
+      color: var(--color-primary);
+    }
+  }
+}
+
+{% comment %} Estados focus para accesibilidad {% endcomment %}
+.dropdown-toggle:focus-visible,
+.navegacion a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+{% comment %} Sección activa (aria-current en nav.html): dorado de marca con subrayado de 2 px sobre la barra
+   oscura. En el desplegable blanco de escritorio el dorado no llega a 3:1 y va --color-primary-dark
+   (5,7:1) en texto y barra lateral; en el móvil el desplegable es oscuro y vuelve el dorado. {% endcomment %}
+.navegacion > li > :is(a, .dropdown-toggle)[aria-current] {
+  color: var(--color-primary);
+  text-decoration: underline 2px;
+  text-underline-offset: 0.35em;
+}
+.dropdown-menu a[aria-current] {
+  color: var(--color-primary-dark);
+  box-shadow: inset 2px 0 0 currentColor;
+  padding-inline-start: 0.75rem;
+}
+@media (width < 1024px) {
+  .dropdown-menu li a[aria-current] { color: var(--color-primary); }
+}
+
+img {
+  border-style: none;
+  max-width: 100%;
+  -o-object-fit: cover;
+  object-fit: cover;
+}
+
+{% comment %} Seccion: el mismo aire arriba y abajo en todo el sitio {% endcomment %}
+.wrapper {
+  padding-block: var(--space-xl);
+  width: min(calc(100% - 2rem), 1320px);
+  margin-inline: auto;
+  position: relative;
+
+  &:not:has(.post_content){
+    overflow: hidden;
+  }
+
+}
+
+.wrapper_no_padding {
+  padding-block: 0 var(--space-xl);
+  width: min(calc(100% - 2rem), 1320px);
+  margin-inline: auto;
+  position: relative;
+}
+
+{% comment %} Ningun ultimo hijo (a cualquier profundidad) suma margen al cierre de una seccion o tarjeta de seccion {% endcomment %}
+:is(.wrapper, .wrapper_no_padding, .highlight-card) :last-child {
+  margin-block-end: 0;
+}
+
+{% comment %} Bandas con fondo propio: el aire lo pone la banda, el .wrapper interior solo centra {% endcomment %}
+:is(.bg_cta, .space-services, .contact-options-section, .recursos-section, .recursos-por-que, .recursos-para-quien, .recursos-contenido, .recursos-faq, .recursos-cta) > .wrapper {
+  padding-block: 0;
+}
+
+{% comment %} Ritmo de texto dentro de un bloque {% endcomment %}
+.flow > * + * {
+  margin-top: var(--space-s);
+}
+
+{% comment %} Pila de bloques dentro de una seccion (cabecera, contenido, CTA): el gap manda, no los margenes {% endcomment %}
+.section {
+  display: grid;
+  gap: var(--space-l);
+
+  > * { margin-block: 0; }
+}
+
+{% comment %} Layout con Container Queries support {% endcomment %}
+.two_columns {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-l);
+  align-items: center;
+  z-index: 0;
+  
+  & > * {
+    flex: 1 0 280px;
+    inline-size: min(100%, 680px);
+    margin-block: 0;
+  }
+
+  iframe{width: min(100%, 600px); border: 0;}
+}
+
+.two_columns_left {
+  flex-direction: row-reverse;
+}
+
+{% comment %} Botones flotantes (WhatsApp, tooltip, volver arriba): su CSS está en widgets.css (desde 2026-12-15) {% endcomment %}
+
+{% comment %} Utilidades de texto {% endcomment %}
+.text_center {
+  display: grid;
+  gap: 1em;
+  place-items: center;
+  inline-size: min(100%, 720px);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.center_content {
+  display: grid;
+  place-content: center;
+}
+
+.lista-desordenada li {
+  color: var(--text-primary);
+  list-style-type: disc;
+  -webkit-margin-start: 2em;
+          margin-inline-start: 2em;
+}
+
+.text-black {
+  color: var(--text-black);
+}
+
+.text-primary {
+  color: var(--color-primary);
+}
+
+.center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.highlight {
+  color: var(--color-primary);
+  text-transform: uppercase;
+  font-weight: 900;
+}

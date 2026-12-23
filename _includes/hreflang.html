@@ -1,0 +1,8 @@
+{%- comment -%} hreflang entre sedes: el conjunto sale de _data/versiones.yml según page.version (mismo include en since-web y since-ecuador). {%- endcomment -%}
+{%- assign _versiones = site.data.versiones[page.version] -%}
+{%- if _versiones %}
+{%- for _alt in _versiones %}
+    <link rel="alternate" hreflang="{{ _alt[0] }}" href="{{ _alt[1] }}" />
+{%- endfor %}
+    <link rel="alternate" hreflang="x-default" href="{{ _versiones['es-CO'] }}" />
+{%- endif %}

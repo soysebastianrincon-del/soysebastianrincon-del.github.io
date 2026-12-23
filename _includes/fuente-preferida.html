@@ -1,0 +1,9 @@
+{%- comment -%}
+  Botón "fuente preferida en Google" al final del post (deeplink oficial, sin JS de
+  terceros). Cuenta en Noticias destacadas, Modo IA y AI Overviews.
+  Contorno (.btn-outline): el sólido es la conversión. ↗ porque abre Google en otra
+  pestaña. El clic lo mide GA4 como clic saliente (link_url); data-location lo
+  distingue si se crea un activador en GTM. Params: include.marca, include.lang.
+{%- endcomment -%}
+{%- assign fp_host = site.url | remove: 'https://' | remove: 'http://' | remove: '/' -%}
+<p data-pagefind-ignore><a class="btn btn-outline" href="https://www.google.com/preferences/source?q={{ fp_host }}" target="_blank" rel="noopener" data-location="post-fuente-preferida">{%- if include.lang == "en" -%}Add {{ include.marca }} as a preferred source on Google{%- else -%}Añade a {{ include.marca }} como fuente preferida en Google{%- endif -%}&nbsp;<span aria-hidden="true">↗</span></a></p>

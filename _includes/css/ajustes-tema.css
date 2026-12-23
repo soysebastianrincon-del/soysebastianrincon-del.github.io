@@ -1,0 +1,90 @@
+{% comment %}
+  Ajustes de Colombia sobre la piel del tema (capa compat.sitio, después de compat.tema). El CSS viejo se diseñó para un fondo oscuro:
+  lo que compat.css del tema no traduce se corrige aquí. Si se repite en otro país, pasa a compat.css del tema.
+{% endcomment %}
+/* La foto del hero va debajo del texto: el picture viejo era absoluto y quedaba detrás del fondo */
+.hero--pagina .hero__foto picture {
+  position: static;
+  z-index: auto;
+  display: block;
+}
+
+/* Tarjetas oscuras (testimonios, preguntas, servicios relacionados, precios, videos): texto claro y acento amarillo */
+:is(.testimonio-card, .precio-card, .video-testimonio, .recurso-card, .pq-card, .contenido-card, .excerpt-overlay) {
+  --color-primary: var(--amarillo);
+  --bg-main: var(--negro-2);
+  --text-primary: var(--blanco-d);
+  --text-black: var(--blanco-d);
+  --text-grey: var(--texto-d);
+  --text-grey-dark: var(--texto-d);
+  color: var(--blanco-d);
+}
+
+:is(.testimonio-card, .precio-card, .video-testimonio, .recurso-card, .pq-card, .contenido-card, .excerpt-overlay) :is(h2, h3, h4, p, li, blockquote, i, em, strong, small, summary, span, div:not([class*="monograma"])) {
+  color: inherit;
+}
+
+:is(.testimonio-card, .precio-card, .video-testimonio, .recurso-card, .pq-card, .contenido-card, .excerpt-overlay) :is(.testimonio-monograma, .testimonio-estrellas, .video-testimonio-monograma, .video-testimonio-estrellas, .precio-valor, .testimonio-datos span) {
+  color: var(--amarillo);
+}
+
+:is(.testimonio-card, .precio-card, .video-testimonio, .recurso-card, .pq-card, .contenido-card, .excerpt-overlay) a:not(.btn) {
+  color: var(--amarillo);
+}
+/* El enlace a la opinión original no es conversión: va en blanco, sin el amarillo */
+.testimonio-card a.testimonio-enlace {
+  color: var(--blanco-d);
+}
+
+:is(.testimonio-card, .precio-card, .video-testimonio, .recurso-card, .pq-card, .contenido-card, .excerpt-overlay) .btn-secondary {
+  color: var(--blanco-d);
+}
+
+/* Subtítulo de sección: el viejo era gris claro para fondo oscuro; en secciones oscuras se queda */
+.highlighted-title p:not(:where(:is(.bg_cta, .space-services-individual, .herramientas-marketing, .bg-blog, .blog-stats, .segunda-categoria-de-el-blog) *)) {
+  color: var(--texto-2);
+}
+
+/* Enlace «Ver más» de las tarjetas de servicio de la portada: era gris claro sobre blanco */
+.service-individual-content .service-individual-link {
+  color: var(--negro);
+}
+
+/* Tarjetas del blog (/blog/ y categorías): el texto viejo era claro para fondo oscuro */
+.blog-card-meta,
+.blog-card-meta :is(time, span),
+.blog-card-desc,
+.blog-card-footer span {
+  color: var(--texto-2);
+}
+
+.blog-card-link {
+  color: var(--negro);
+}
+
+/* Filas de testimonios sobre fondo claro: la cita y el nombre eran blancos */
+.testimonio-fila-contenido :is(.testimonio-texto, .testimonio-datos strong) {
+  color: var(--negro);
+}
+
+/* Botón de WhatsApp de contacto: verde con texto oscuro (el color claro viejo no se lee sobre el verde) */
+.contact-option--whatsapp .contact-option__cta {
+  color: var(--negro);
+}
+
+/* Demo de chat de la página del agente de IA: cabecera oscura y avatar amarillo con texto negro */
+.chat-demo__header {
+  background: var(--negro);
+}
+
+.chat-demo__avatar {
+  background: var(--amarillo);
+  color: var(--negro);
+}
+
+/* critical.css viejo da letter-spacing a todo p y li: el menú y el pie del tema van sin él */
+:is(.cabecera, .pie) :is(p, li) { letter-spacing: normal; }
+
+/* Los botones viejos flotaban con astronaut-gentle-float; con la piel del tema se veían inclinados */
+:is(.btn, .cta-btn) { animation: none; }
+

@@ -1,0 +1,71 @@
+<!-- Archivo: _includes/cookie-banner.html -->
+<div id="cookie-banner" class="cookie-banner" data-pagefind-ignore>
+  <div class="cookie-content">
+      <p>Este sitio web utiliza cookies propias y de terceros para mejorar la experiencia de usuario y obtener estadísticas de navegación. 
+          <a href="{{'/politica-privacidad/'|relative_url}}">Consulta nuestra política de privacidad</a>
+      </p>
+      <div class="cookie-buttons">
+          <button onclick="acceptCookies()" class="button-accept">Aceptar todas</button>
+          <button onclick="rejectCookies()" class="button-reject">Solo esenciales</button>
+      </div>
+  </div>
+</div>
+
+
+<script>
+function setCookie(name, value, days) {
+  var expires = "";
+  if (days) {
+      var date = new Date();
+      date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+      expires = "; expires=" + date.toUTCString();
+  }
+  document.cookie = name + "=" + (value || "") + expires + "; path=/";
+}
+
+function getCookie(name) {
+  var nameEQ = name + "=";
+  var ca = document.cookie.split(';');
+  for(var i=0; i < ca.length; i++) {
+      var c = ca[i];
+      while (c.charAt(0)==' ') c = c.substring(1,c.length);
+      if (c.indexOf(nameEQ) == 0) return c.substring(nameEQ.length,c.length);
+  }
+  return null;
+}
+
+function updateConsent(status) {
+  gtag('consent', 'update', {
+    'ad_storage':         status,
+    'ad_user_data':       status,
+    'ad_personalization': status,
+    'analytics_storage':  status
+  });
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({
+    event:  'cookie_consent_choice',
+    choice: status
+  });
+}
+
+function acceptCookies() {
+  setCookie('cookie-consent', 'granted', 365);
+  document.getElementById('cookie-banner').style.display = 'none';
+  updateConsent('granted');
+}
+
+function rejectCookies() {
+  setCookie('cookie-consent', 'denied', 365);
+  document.getElementById('cookie-banner').style.display = 'none';
+  updateConsent('denied');
+}
+
+window.onload = function() {
+  var saved = getCookie('cookie-consent');
+  if (!saved) {
+    document.getElementById('cookie-banner').style.display = 'block';
+  } else {
+    updateConsent(saved);
+  }
+};
+</script>

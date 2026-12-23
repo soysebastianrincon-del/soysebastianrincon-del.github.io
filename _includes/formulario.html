@@ -1,0 +1,28 @@
+<div id="kommo-form-placeholder"></div>
+<script>
+(function() {
+  var loaded = false;
+  function loadKommo() {
+    if (loaded) return;
+    loaded = true;
+    !function(a,m,o,c,r,m){a[o+c]=a[o+c]||{setMeta:function(p){this.params=(this.params||[]).concat([p])}},a[o+r]=a[o+r]||function(f){a[o+r].f=(a[o+r].f||[]).concat([f])},a[o+m]=a[o+m]||function(f,k){a[o+m].f=(a[o+m].f||[]).concat([[f,k]])}}(window,0,"amo_forms_","params","load","loaded");
+    var s = document.createElement('script');
+    s.async = true;
+    s.charset = 'utf-8';
+    s.src = 'https://forms.kommo.com/forms/assets/js/amoforms.js?1753714270';
+    document.getElementById('kommo-form-placeholder').appendChild(s);
+  }
+  var target = document.getElementById('kommo-form-placeholder');
+  if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function(entries) {
+      if (entries[0].isIntersecting) {
+        loadKommo();
+        observer.disconnect();
+      }
+    }, { rootMargin: '200px' });
+    observer.observe(target);
+  } else {
+    loadKommo();
+  }
+})();
+</script>

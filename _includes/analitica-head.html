@@ -1,0 +1,56 @@
+{%- comment -%} Consent Mode v2 y GTM de México, copiados de head.html (2026-12-15). Reemplaza al analitica-head.html del tema. La condición de GTM es la de siempre: solo el dominio real, comparado en el navegador (no jekyll.environment). {%- endcomment -%}
+    <!-- Consent Mode v2 — DEBE IR ANTES DEL SNIPPET DE GTM -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      /* Si el visitante ya eligió en una visita anterior, se aplica su elección
+         desde el primer hit (antes se restauraba en window.onload, tarde para GTM). */
+      /* Analítica activa por defecto (el aviso informa del uso de estadísticas) salvo que el visitante
+         haya elegido "Solo esenciales"; publicidad solo con "Aceptar todas". En el EEE, Reino Unido
+         y Suiza todo arranca denegado hasta aceptar (RGPD). Antes la analítica arrancaba denegada
+         para todos y GA4 veía menos de la mitad de las visitas que reporta Search Console. */
+      var savedConsent = (document.cookie.match(/(?:^|; )cookie-consent=(granted|denied)/) || [])[1] || '';
+      var adsConsent = savedConsent === 'granted' ? 'granted' : 'denied';
+      gtag('consent', 'default', {
+        'ad_storage':         'denied',
+        'analytics_storage':  'denied',
+        'ad_user_data':       'denied',
+        'ad_personalization': 'denied',
+        'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT',
+                   'NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],
+        'wait_for_update':    500
+      });
+      gtag('consent', 'default', {
+        'ad_storage':         adsConsent,
+        'analytics_storage':  savedConsent === 'denied' ? 'denied' : 'granted',
+        'ad_user_data':       adsConsent,
+        'ad_personalization': adsConsent,
+        'wait_for_update':    500
+      });
+      if (savedConsent) gtag('consent', 'update', {
+        'ad_storage': adsConsent, 'analytics_storage': savedConsent,
+        'ad_user_data': adsConsent, 'ad_personalization': adsConsent
+      });
+    </script>
+
+    {%- comment -%}
+      GTM solo en el dominio real (tarjeta https://trello.com/c/LGyHiMC7, 2026-12-13). GA4 recibía
+      visitas de localhost, 127.0.0.1 y since-web.pages.dev (vistas previas de Cloudflare Pages).
+      Se compara el host en el navegador y no `jekyll.environment` porque el comando y las
+      variables del build de Cloudflare Pages están en el panel, no en el repo: si ese build no
+      usa JEKYLL_ENV=production, una condición de Liquid apagaría la medición en producción.
+    {%- endcomment %}
+    <!-- Google Tag Manager -->
+    <script>
+      if (location.hostname.replace(/^www\./, "") === "agenciasincemarketing.mx") (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != "dataLayer" ? "&l=" + l : "";
+        j.async = true;
+        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, "script", "dataLayer", "GTM-M4VNX5ZP");
+    </script>
+    <!-- End Google Tag Manager -->

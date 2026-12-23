@@ -1,0 +1,59 @@
+.footer-since{
+  position: relative;
+  background-image: url("../img/footer-since-marketing-digital.avif");
+  background-size: cover;
+  background-position: center;
+  min-height: 596px;
+    
+  section{
+    display: grid;
+    gap: 2em;
+    z-index: 2;
+
+    .logo-footer{
+      width: 240px;
+      height: 240px;
+      margin-inline: auto;
+      display: block;
+    }
+  
+  ul{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: space-evenly;
+
+    a{font-size: 16px;}
+  }
+
+  div{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2em;
+    margin-inline: auto;
+    text-align: center;
+    justify-content: center;
+  }
+
+  /* Dirección, reseña, copyright: un dato por línea */
+  div.text_center{
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75em;
+  }
+
+}
+  &::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 25% 50%, rgba(1, 1, 1, 0.8) 0%, rgba(1, 1, 1, 0.3) 50%, transparent 80%),
+    linear-gradient(135deg, rgba(1, 1, 1, 0.6) 0%, rgba(1, 1, 1, 0.1) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+}
