@@ -258,3 +258,19 @@ main > section:nth-of-type(even):not(.dif):not(.cie) .faq__item--plegable summar
 .faq__item--plegable[open] .faq__signo { rotate: 45deg; }
 .faq__item--plegable > p { margin: 0; padding: 0 56px 22px 0; color: var(--texto-2); }
 @media (prefers-reduced-motion: reduce) { .faq__signo { transition: none; } }
+
+/* ===== Portafolio: capturas reales en marco de navegador ===== */
+.portafolio__rejilla { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin: 0; padding: 0; list-style: none; }
+.portafolio__item--grande { grid-column: span 2; grid-row: span 2; }
+.portafolio__item a { display: grid; gap: 12px; color: inherit; text-decoration: none; }
+.navegador { overflow: hidden; border-radius: 14px; background: #1B1B1F; box-shadow: 0 0 0 1px rgba(127,127,127,.25), 0 24px 50px -28px rgba(0,0,0,.6); transition: translate .25s ease, box-shadow .25s ease; }
+.portafolio__item a:hover .navegador { translate: 0 -4px; box-shadow: 0 0 0 2px var(--amarillo), 0 30px 60px -28px rgba(0,0,0,.7); }
+.navegador__barra { display: flex; align-items: center; gap: 6px; padding: 9px 12px; background: #26262B; }
+.navegador__barra i { width: 9px; height: 9px; border-radius: 50%; background: #5C5C66; }
+.navegador__barra i:nth-child(1) { background: #FF5F57; } .navegador__barra i:nth-child(2) { background: #FEBC2E; } .navegador__barra i:nth-child(3) { background: #28C840; }
+.navegador__barra span { margin-left: 10px; padding: 2px 12px; border-radius: 99px; background: #141416; color: #BDBAB2; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.navegador img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; object-position: top; }
+.portafolio__texto { display: grid; gap: 2px; }
+.portafolio__texto small { color: var(--texto-2); font-size: 14px; }
+@media (max-width: 900px) { .portafolio__rejilla { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .portafolio__item--grande { grid-column: span 2; grid-row: auto; } }
+@media (max-width: 560px) { .portafolio__rejilla { grid-template-columns: minmax(0, 1fr); } .portafolio__item--grande { grid-column: auto; } }

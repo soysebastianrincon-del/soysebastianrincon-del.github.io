@@ -1,0 +1,23 @@
+{%- comment -%} Galería de webs reales hechas por Since (capturas en vivo). Parámetros: titulo, intro, limite. {%- endcomment -%}
+{%- assign pw_lista = site.data.portafolio_webs -%}{%- if include.limite -%}{%- assign pw_lista = pw_lista | slice: 0, include.limite -%}{%- endif -%}
+<section class="banda portafolio" id="{{ include.id | default: 'portafolio' }}" aria-labelledby="{{ include.id | default: 'portafolio' }}-t">
+  <div class="ancho pila">
+    <div class="cabeza">
+      <h2 id="{{ include.id | default: 'portafolio' }}-t">{{ include.titulo | default: "Webs y tiendas que hemos hecho" }}</h2>
+      <p>{{ include.intro | default: "Capturas reales de sitios que diseñó y programó el equipo de Since. Puedes entrar a cada uno." }}</p>
+    </div>
+    <ul class="portafolio__rejilla">
+      {%- for w in pw_lista %}
+      <li class="portafolio__item{% if forloop.first %} portafolio__item--grande{% endif %}">
+        <a href="{{ w.url }}" target="_blank" rel="noopener" title="Ver {{ w.nombre }} en vivo">
+          <div class="navegador">
+            <div class="navegador__barra" aria-hidden="true"><i></i><i></i><i></i><span>{{ w.dominio }}</span></div>
+            <img src="{{ '/img/portafolio/web-' | append: w.clave | append: '-1200.avif' | relative_url }}" srcset="{{ '/img/portafolio/web-' | append: w.clave | append: '-600.avif' | relative_url }} 600w, {{ '/img/portafolio/web-' | append: w.clave | append: '-1200.avif' | relative_url }} 1200w" sizes="{% if forloop.first %}(min-width: 900px) 760px, 100vw{% else %}(min-width: 900px) 380px, 100vw{% endif %}" width="1200" height="600" alt="Página de inicio de {{ w.nombre }}, hecha por Since" loading="lazy" decoding="async">
+          </div>
+          <span class="portafolio__texto"><b>{{ w.nombre }}</b><small>{{ w.tipo }}</small></span>
+        </a>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
