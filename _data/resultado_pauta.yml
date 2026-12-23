@@ -1,16 +1,18 @@
-# Ventas mensuales 2026 de un cliente ecommerce (no se publica el nombre por decisión de Sebastián) en COP, tomadas del resumen de su hoja «VENTAS 2026» (Drive, 22-dic-2026).
+# Ventas mensuales 2026 de un cliente ecommerce (sin nombre por decisión de Sebastián), tomadas del resumen de su hoja «VENTAS 2026» (Drive, 22-dic-2026).
+# Originales en COP; en este sitio se muestran en MXN a 0.005773 MXN por COP (referencia del 19-dic-2026). cop: valor original.
 cliente: "Cliente del sector ecommerce"
-giro: "Tienda en línea de productos para el hogar · Colombia"
-moneda: "COP"
+giro: "Tienda en línea de productos para el hogar"
+moneda: "MXN"
+tasa: "0.005773"
 meses:
-  - { mes: "Ene", ventas: 8849000 }
-  - { mes: "Feb", ventas: 8720000 }
-  - { mes: "Mar", ventas: 10374000 }
-  - { mes: "Abr", ventas: 9343000 }
-  - { mes: "May", ventas: 9650000 }
-  - { mes: "Jun", ventas: 11148000 }
-  - { mes: "Jul", ventas: 10032000 }
-  - { mes: "Ago", ventas: 8602000 }
-  - { mes: "Sep", ventas: 7838000 }
-  - { mes: "Oct", ventas: 5823000, marca: malo }
-  - { mes: "Nov", ventas: 13162000, marca: bueno }
+  - { mes: "Ene", ventas: 51085, cop: 8849000 }
+  - { mes: "Feb", ventas: 50341, cop: 8720000 }
+  - { mes: "Mar", ventas: 59889, cop: 10374000 }
+  - { mes: "Abr", ventas: 53937, cop: 9343000 }
+  - { mes: "May", ventas: 55709, cop: 9650000 }
+  - { mes: "Jun", ventas: 64357, cop: 11148000 }
+  - { mes: "Jul", ventas: 57915, cop: 10032000 }
+  - { mes: "Ago", ventas: 49659, cop: 8602000 }
+  - { mes: "Sep", ventas: 45249, cop: 7838000 }
+  - { mes: "Oct", ventas: 33616, cop: 5823000, marca: malo }
+  - { mes: "Nov", ventas: 75984, cop: 13162000, marca: bueno }

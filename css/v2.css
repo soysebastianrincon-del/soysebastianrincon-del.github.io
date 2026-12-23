@@ -446,3 +446,32 @@ main > section:nth-of-type(even):not(.dif):not(.cie) .faq__item--plegable summar
 .retrato img, .retrato:is(:hover, :focus-visible) img { filter: none !important; mix-blend-mode: normal !important; animation: none !important; }
 .retrato { transform: none !important; animation-name: aparecer !important; }
 .muro__campo { min-height: 0 !important; align-content: start; }
+
+/* Casos de pauta */
+.casos-pauta { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.caso-pauta { background: #fff; color: #161616; border-radius: 18px; padding: 22px; display: grid; gap: 10px; align-content: start; box-shadow: 0 0 0 1px rgba(127,127,127,.25); }
+.caso-pauta--ventas { background: #FFC302; }
+.caso-pauta__giro { margin: 0; font-size: 13px; color: #555; font-weight: 600; }
+.caso-pauta--ventas .caso-pauta__giro { color: #3a2f00; }
+.caso-pauta__grande { margin: 0; font-size: clamp(28px, 1rem + 1.6vw, 38px); font-weight: 900; line-height: 1.05; letter-spacing: -.02em; }
+.caso-pauta__grande span { font-size: 16px; font-weight: 700; letter-spacing: 0; }
+.caso-pauta dl { margin: 0; display: grid; gap: 6px; }
+.caso-pauta dl div { display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid rgba(0,0,0,.1); padding-top: 6px; font-size: 14px; }
+.caso-pauta dt { color: #555; }
+.caso-pauta--ventas dt { color: #3a2f00; }
+.caso-pauta dd { margin: 0; font-weight: 800; font-variant-numeric: tabular-nums; }
+.caso-pauta__nota { margin: 0; font-size: 12px; color: #6b6b6b; }
+.caso-pauta--ventas .caso-pauta__nota { color: #3a2f00; }
+.caso-pauta--ventas { background: #fff; }
+.caso-pauta--ventas .caso-pauta__giro, .caso-pauta--ventas dt, .caso-pauta--ventas .caso-pauta__nota { color: #555; }
+.caso-pauta--ventas .caso-pauta__grande { display: inline; justify-self: start; background: #FFC302; padding: 2px 10px; border-radius: 8px; }
+.casos-pauta { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+
+/* Menú sólido blanco (se lee igual al bajar sobre cualquier fondo) */
+.menu { background: #fff !important; border-bottom: 1px solid #e6e3dc !important; box-shadow: 0 8px 24px -18px rgba(0,0,0,.5); }
+.menu a, .menu button { color: #3b3b3b !important; }
+.menu a[aria-current] { color: #111 !important; font-weight: 800; box-shadow: 0 -3px 0 #FFC302 inset !important; }
+.menu a:hover, .menu button:hover { color: #111 !important; }
+.menu svg { color: #111; }
+.menu__sub { background: #fff !important; }
+.menu__sub a { color: #111 !important; }

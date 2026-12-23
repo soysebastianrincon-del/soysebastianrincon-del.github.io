@@ -5,27 +5,27 @@
   <div class="ancho pila">
     <div class="cabeza">
       <h2 id="resultados-t">Del peor mes al mejor mes del año</h2>
-      <p>Ventas reales de un cliente del sector ecommerce en Colombia al que Since le maneja la pauta, tomadas de su propia hoja de ventas. En octubre vendió $5.823.000 y en noviembre $13.162.000 pesos colombianos: un 126&nbsp;% más.</p>
+      <p>Ventas reales de un cliente del sector ecommerce al que Since le maneja la pauta, tomadas de su propia hoja de ventas. En octubre vendió $33,616 y en noviembre $75,984 pesos mexicanos: un 126&nbsp;% más.</p>
     </div>
     <div class="resultado-grid">
     <figure class="tablero">
       <div class="tablero__barra"><b>{{ rp.cliente }}</b><span>{{ rp.giro }}</span><span>Ventas por mes · 2026 · {{ rp.moneda }}</span></div>
       <div class="tablero__kpis">
-        <div class="tablero__kpi tablero__kpi--malo"><small>Octubre</small><b>$5.823.000</b><span>Mes más bajo del año</span></div>
+        <div class="tablero__kpi tablero__kpi--malo"><small>Octubre</small><b>$33,616</b><span>Mes más bajo del año</span></div>
         <div class="tablero__flecha" aria-hidden="true">→</div>
-        <div class="tablero__kpi tablero__kpi--bueno"><small>Noviembre</small><b>$13.162.000</b><span>+126&nbsp;% frente a octubre</span></div>
+        <div class="tablero__kpi tablero__kpi--bueno"><small>Noviembre</small><b>$75,984</b><span>+126&nbsp;% frente a octubre</span></div>
       </div>
       <ol class="tablero__grafica" aria-label="Ventas por mes de enero a noviembre de 2026">
         {%- for m in rp.meses %}
         {%- assign rp_alto = m.ventas | times: 100.0 | divided_by: rp_max | round: 1 %}
-        <li class="{% if m.marca %}tablero__mes--{{ m.marca }}{% endif %}"><span class="tablero__col" style="height: {{ rp_alto }}%"><em>${{ m.ventas | plus: 50000 | divided_by: 100000 | divided_by: 10.0 }} M</em></span><small>{{ m.mes }}</small></li>
+        <li class="{% if m.marca %}tablero__mes--{{ m.marca }}{% endif %}"><span class="tablero__col" style="height: {{ rp_alto }}%"><em>${{ m.ventas | plus: 500 | divided_by: 1000 }} mil</em></span><small>{{ m.mes }}</small></li>
         {%- endfor %}
       </ol>
-      <figcaption>Fuente: resumen mensual de la hoja de ventas del cliente. Cifras en pesos colombianos, sin IVA desglosado.</figcaption>
+      <figcaption>Fuente: resumen mensual de la hoja de ventas del cliente. Cifras convertidas de pesos colombianos a pesos mexicanos (0.005773 MXN por COP, 19-dic-2026), sin IVA desglosado.</figcaption>
     </figure>
     <figure class="excel">
       <img src="{{ '/img/portafolio/excel-ventas-ecommerce.avif' | relative_url }}" width="620" height="732" alt="Captura real del resumen mensual de ventas 2026 en la hoja de cálculo del cliente, con noviembre resaltado" loading="lazy" decoding="async">
-      <figcaption>Captura real de su hoja de ventas. Ocultamos el nombre del cliente.</figcaption>
+      <figcaption>Captura real de su hoja de ventas, en pesos colombianos. Ocultamos el nombre del cliente.</figcaption>
     </figure>
     </div>
   </div>

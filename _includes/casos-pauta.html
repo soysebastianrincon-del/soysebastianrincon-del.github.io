@@ -1,0 +1,32 @@
+{%- comment -%} Casos de pauta en Meta Ads (_data/casos_pauta.yml): inversión, ventas y ROAS o conversaciones y costo por conversación. Sin nombres de cliente. {%- endcomment -%}
+<section class="banda" id="casos-pauta" aria-labelledby="casos-pauta-t">
+  <div class="ancho pila">
+    <div class="cabeza">
+      <h2 id="casos-pauta-t">Algunas de las más de 50 cuentas que administramos, en números</h2>
+      <p>Cuánto invirtió cada cliente en anuncios, cuánto vendió y su ROAS: las ventas divididas entre la inversión. Ocultamos los nombres de los clientes.</p>
+    </div>
+    <ul class="casos-pauta">
+      {%- for c in site.data.casos_pauta %}
+      <li class="caso-pauta{% if c.ventas %} caso-pauta--ventas{% endif %}">
+        <p class="caso-pauta__giro">{{ c.giro }} · {{ c.periodo }}</p>
+        {%- if c.ventas %}
+        <p class="caso-pauta__grande">ROAS {{ c.roas }}</p>
+        <dl>
+          <div><dt>Invirtió</dt><dd>${{ c.inversion }}</dd></div>
+          <div><dt>Vendió</dt><dd>${{ c.ventas }}</dd></div>
+        </dl>
+        <p class="caso-pauta__nota">{{ c.nota }}</p>
+        {%- else %}
+        <p class="caso-pauta__grande">{{ c.conversaciones }} <span>conversaciones</span></p>
+        <dl>
+          <div><dt>Invirtió</dt><dd>${{ c.inversion }}</dd></div>
+          <div><dt>Costo por conversación</dt><dd>${{ c.costo }}</dd></div>
+        </dl>
+        <p class="caso-pauta__nota">{{ c.nota }}</p>
+        {%- endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+    <p class="nota">Fuente: seguimientos diarios de cada cuenta y Meta Ads. Montos en pesos mexicanos; los que estaban en pesos colombianos se convirtieron a 0.005773 MXN por COP (19 de diciembre de 2026).</p>
+  </div>
+</section>

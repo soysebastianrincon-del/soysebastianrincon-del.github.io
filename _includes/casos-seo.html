@@ -9,7 +9,7 @@
       {%- for c in site.data.casos_seo %}
       <li class="caso-seo">
         <div class="caso-seo__datos">
-          <small>{{ c.nombre }} · {{ c.giro }}</small>
+          <small>{{ c.nombre }}{% if c.giro != "" %} · {{ c.giro }}{% endif %}</small>
           <b>{{ c.titular }}</b>
           <p><span>{{ c.antes }}</span> <span aria-hidden="true">→</span> <strong>{{ c.despues }}</strong></p>
           <p class="caso-seo__pos">{{ c.posicion }}</p>
