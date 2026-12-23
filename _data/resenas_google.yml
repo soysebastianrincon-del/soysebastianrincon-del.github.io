@@ -1,5 +1,6 @@
 # Reseñas de la ficha de Google de Since (5,0 · 8 opiniones), copiadas tal cual el 22-dic-2026.
 - nombre: "Pastelería Dulcíta"
+  servicios: [redes,seo]
   meta: "Local Guide · 4 opiniones"
   url: "https://maps.app.goo.gl/S4Ju89ratZcPpjBz8"
   texto: |
@@ -9,6 +10,7 @@
 
     Además, valoro muchísimo su apertura para escuchar, recibir observaciones y realizar ajustes siempre con la mejor actitud. Es un equipo que transmite confianza, profesionalismo y, sobre todo, un verdadero interés por sus clientes. ¡Los recomiendo totalmente!
 - nombre: "Laura Alejandra Perez"
+  servicios: [pauta,seo]
   meta: "3 opiniones"
   url: "https://maps.app.goo.gl/ETt29LiwK3GaAwJu8"
   texto: |
@@ -19,7 +21,7 @@
     Valoro mucho su compromiso, la disposición, la creatividad y el interés que siempre demuestran mes a mes. Se nota cuando hay un equipo que trabaja con estrategia, dedicación y amor por lo que hace.
     Sin duda, ha sido la mejor decisión y una excelente experiencia trabajar con ustedes. Los recomiendo con total confianza a quienes estén buscando un equipo de marketing que no solo prometa resultados, sino que trabaje para conseguirlos. Muchas gracias por ser parte del crecimiento de mi consultorio y espero que sigamos construyendo muchos éxitos juntos ☺️🙏🏼
 - nombre: "Steffanny Camargo"
-  corta: true
+  servicios: [pauta,web]
   meta: "Camargo & Fonseca"
   url: "https://maps.app.goo.gl/y7A1qtRuJ1dyhNcQ9"
   texto: |
@@ -27,24 +29,26 @@
 
     Son organizados, escuchan mis ideas y las llevan a la práctica. Y cuando algo se complica, sé que puedo contar con Sebastián para encontrar una solución. ¡Gracias a Sebastián, Laura, Natalia, Michael y a todo el equipo! Los recomiendo de corazón.
 - nombre: "AMADA 2025"
-  corta: true
+  servicios: [web,branding,ia]
   meta: "1 opinión"
   url: "https://www.google.com/maps?cid=432875832094201644"
   texto: |
     Excelente agencia marketing. Se destacan por su profesionalismo, compromiso, creatividad y calidad en el trabajo. Cuenta con un equipo muy competente, que entiende las necesidades del cliente y ofrece resultados con una excelente atención.
     Super recomendado!!!
 - nombre: "Carlos Alberto Mazo Velez"
-  corta: true
+  servicios: [redes,seo,branding]
   meta: "7 opiniones"
   url: "https://maps.app.goo.gl/zbZqaGTM1jmAhuhp7"
   texto: |
     Lo que más puedo destacar de Since es su calidez humana y el ecosistema de trabajo que se hace sentir como estar en familia, su disposición y profesionalismo se destacan en cada reunión semanal buscando acomodarse a las necesidades de tu negocio. 100% recomendados
 - nombre: "Juan Escobar"
+  servicios: [pauta,web,branding,ia]
   meta: "3 opiniones"
   url: "https://maps.app.goo.gl/nu7chvQWueYjoW1t5"
   texto: |
     Llevo trabajando con la agencia varios años, me ha gustado la metodología de trabajo, el enfoque y me parece que se estan actualizando constantemente con las tendencias del mercado.
 - nombre: "Tatiana Leal"
+  servicios: [redes,ia]
   meta: "2 opiniones"
   url: "https://www.google.com/maps?cid=432875832094201644"
   texto: |
