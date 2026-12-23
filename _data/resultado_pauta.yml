@@ -1,0 +1,16 @@
+# Ventas mensuales 2026 de Por el Planeta en COP, tomadas del resumen de su hoja «VENTAS 2026» (Drive, 22-dic-2026).
+cliente: "Por el Planeta"
+giro: "Tienda de productos de limpieza ecológicos"
+moneda: "COP"
+meses:
+  - { mes: "Ene", ventas: 8849000 }
+  - { mes: "Feb", ventas: 8720000 }
+  - { mes: "Mar", ventas: 10374000 }
+  - { mes: "Abr", ventas: 9343000 }
+  - { mes: "May", ventas: 9650000 }
+  - { mes: "Jun", ventas: 11148000 }
+  - { mes: "Jul", ventas: 10032000 }
+  - { mes: "Ago", ventas: 8602000 }
+  - { mes: "Sep", ventas: 7838000 }
+  - { mes: "Oct", ventas: 5823000, marca: malo }
+  - { mes: "Nov", ventas: 13162000, marca: bueno }

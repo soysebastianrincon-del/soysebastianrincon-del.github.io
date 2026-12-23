@@ -300,3 +300,27 @@ main > section:nth-of-type(even):not(.dif):not(.cie) .faq__item--plegable summar
 @media (max-width: 800px) { .marca-caso { grid-template-columns: minmax(0, 1fr); } .marca-caso__texto { position: static; } .marca-caso__paginas { grid-template-columns: repeat(2, minmax(0, 1fr)); } .marca-caso__grande { grid-column: span 2; } }
 .marca-caso__grande { grid-column: span 2; grid-row: span 2; }
 @media (max-width: 800px) { .marca-caso__grande { grid-column: span 2; grid-row: auto; } }
+
+/* ===== Anuncios: resultado real en forma de tablero ===== */
+.tablero { margin: 0; padding: clamp(18px, 3vw, 32px); border-radius: 20px; background: #111114; color: #F4F2EC; box-shadow: 0 0 0 1px #2A2A30, 0 30px 70px -40px rgba(0,0,0,.8); display: grid; gap: 24px; }
+.tablero__barra { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-bottom: 14px; border-bottom: 1px solid #2A2A30; }
+.tablero__barra span { color: #8E8E98; font-size: 14px; }
+.tablero__kpis { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; }
+.tablero__kpi { display: grid; gap: 4px; padding: 18px 20px; border-radius: 14px; background: #1C1C20; }
+.tablero__kpi small { color: #8E8E98; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
+.tablero__kpi b { font-family: var(--titulo); font-size: clamp(26px, 3.4vw, 40px); font-weight: 900; line-height: 1.05; }
+.tablero__kpi span { font-size: 14px; color: #BDBAB2; }
+.tablero__kpi--malo b { color: #FF7A6B; }
+.tablero__kpi--bueno { background: #FFC302; color: #0E0E10; }
+.tablero__kpi--bueno small, .tablero__kpi--bueno span { color: #3A300A; }
+.tablero__flecha { font-size: 28px; color: #FFC302; }
+.tablero__grafica { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); align-items: end; gap: 8px; height: 240px; margin: 0; padding: 0; list-style: none; }
+.tablero__grafica li { display: grid; grid-template-rows: 1fr auto; height: 100%; gap: 6px; text-align: center; }
+.tablero__col { position: relative; align-self: end; display: block; border-radius: 6px 6px 2px 2px; background: #3A3A42; }
+.tablero__col em { position: absolute; bottom: calc(100% + 4px); left: 50%; translate: -50% 0; font-style: normal; font-size: 11px; color: #8E8E98; white-space: nowrap; }
+.tablero__grafica small { font-size: 12px; color: #8E8E98; }
+.tablero__mes--malo .tablero__col { background: #FF7A6B; }
+.tablero__mes--bueno .tablero__col { background: #FFC302; }
+.tablero__mes--malo em, .tablero__mes--bueno em { color: #F4F2EC; font-weight: 700; }
+.tablero figcaption { font-size: 13px; color: #8E8E98; }
+@media (max-width: 640px) { .tablero__kpis { grid-template-columns: 1fr; } .tablero__flecha { display: none; } .tablero__col em { display: none; } .tablero__mes--malo em, .tablero__mes--bueno em { display: block; } .tablero__grafica { gap: 4px; height: 180px; } }

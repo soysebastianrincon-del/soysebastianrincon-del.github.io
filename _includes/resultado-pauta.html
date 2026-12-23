@@ -1,0 +1,26 @@
+{%- comment -%} Resultado real de pauta: mes malo vs mes bueno de un cliente (datos de su hoja de ventas, _data/resultado_pauta.yml). {%- endcomment -%}
+{%- assign rp = site.data.resultado_pauta -%}
+{%- assign rp_max = 0 -%}{%- for m in rp.meses -%}{%- if m.ventas > rp_max -%}{%- assign rp_max = m.ventas -%}{%- endif -%}{%- endfor -%}
+<section class="banda portafolio" id="resultados" aria-labelledby="resultados-t">
+  <div class="ancho pila">
+    <div class="cabeza">
+      <h2 id="resultados-t">Del peor mes al mejor mes del año</h2>
+      <p>Ventas reales de {{ rp.cliente }}, cliente de anuncios de Since, tomadas de su propia hoja de ventas. En octubre vendió $5.823.000 y en noviembre $13.162.000 pesos colombianos: un 126&nbsp;% más.</p>
+    </div>
+    <figure class="tablero">
+      <div class="tablero__barra"><b>{{ rp.cliente }}</b><span>Ventas por mes · 2026 · {{ rp.moneda }}</span></div>
+      <div class="tablero__kpis">
+        <div class="tablero__kpi tablero__kpi--malo"><small>Octubre</small><b>$5.823.000</b><span>Mes más bajo del año</span></div>
+        <div class="tablero__flecha" aria-hidden="true">→</div>
+        <div class="tablero__kpi tablero__kpi--bueno"><small>Noviembre</small><b>$13.162.000</b><span>+126&nbsp;% frente a octubre</span></div>
+      </div>
+      <ol class="tablero__grafica" aria-label="Ventas por mes de enero a noviembre de 2026">
+        {%- for m in rp.meses %}
+        {%- assign rp_alto = m.ventas | times: 100.0 | divided_by: rp_max | round: 1 %}
+        <li class="{% if m.marca %}tablero__mes--{{ m.marca }}{% endif %}"><span class="tablero__col" style="height: {{ rp_alto }}%"><em>${{ m.ventas | plus: 50000 | divided_by: 100000 | divided_by: 10.0 }} M</em></span><small>{{ m.mes }}</small></li>
+        {%- endfor %}
+      </ol>
+      <figcaption>Fuente: resumen mensual de la hoja de ventas del cliente. Cifras en pesos colombianos, sin IVA desglosado.</figcaption>
+    </figure>
+  </div>
+</section>
